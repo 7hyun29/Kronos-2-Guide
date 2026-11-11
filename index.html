@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KRONOS 2 첫걸음 가이드</title>
+<meta name="description" content="KORG KRONOS 2 입문자를 위한 5단계 인터랙티브 가이드 (시스템 v3.1 기준, 비공식)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  if (window.tailwind) tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          metal: { 950: '#0B0C0E', 900: '#111316', 800: '#131518', 700: '#15171A', 600: '#1B1E22', 500: '#23262B' },
+          line: { DEFAULT: '#2A2E34', strong: '#3A4048' },
+          ink: { DEFAULT: '#ECEEF1', soft: '#D5D9DE', sub: '#A2A8B0' },
+          led: { blue: '#3DB8FF', 'blue-soft': '#8FD6FF', orange: '#FF9A3C', 'orange-soft': '#FFC08A' },
+          wood: { light: '#6E4529', dark: '#3F2414' }
+        },
+        fontFamily: {
+          sans: ['"Noto Sans KR"', 'system-ui', 'sans-serif'],
+          display: ['"Space Grotesk"', '"Noto Sans KR"', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+        }
+      }
+    }
+  };
+</script>
+<style>
+  :root { color-scheme: dark; }
+  html { scroll-behavior: smooth; }
+  body { background: #0B0C0E; color: #ECEEF1; font-family: 'Noto Sans KR', system-ui, sans-serif; line-height: 1.6; }
+  :focus-visible { outline: 2px solid #3DB8FF; outline-offset: 2px; }
+
+  /* 우드 사이드 패널 */
+  .wood {
+    background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,.16) 0 2px, rgba(255,255,255,.03) 2px 5px),
+      linear-gradient(180deg, #6E4529, #3F2414);
+  }
+  .wood-l { box-shadow: inset -6px 0 10px rgba(0,0,0,.55); }
+  .wood-r { box-shadow: inset 6px 0 10px rgba(0,0,0,.55); }
+
+  /* 메탈 표면 */
+  .metal-card { background: linear-gradient(180deg, #1A1D21, #121417); border: 1px solid #2A2E34; }
+  .metal-brushed {
+    background:
+      repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 1px, transparent 1px 3px),
+      linear-gradient(180deg, #1E2125, #0F1113);
+    border: 1px solid #2F343A;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.07), 0 18px 40px rgba(0,0,0,.5);
+  }
+
+  /* LED */
+  .led-b { background: #3DB8FF; box-shadow: 0 0 10px 2px rgba(61,184,255,.7); }
+  .led-o { background: #FF9A3C; box-shadow: 0 0 10px 2px rgba(255,154,60,.7); }
+  .led-off { background: #3A4048; }
+  .led-blink { animation: blink 1s steps(2, start) infinite; }
+  @keyframes blink { to { visibility: hidden; } }
+
+  /* 버튼 이름 칩 (실제 패널 글자처럼) */
+  .kbd {
+    font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: .8em; letter-spacing: .04em;
+    padding: .1em .45em; border-radius: 5px; background: #23262B; border: 1px solid #3A3F46; color: #8FD6FF;
+    white-space: nowrap;
+  }
+  .kbd-o { color: #FFC08A; border-color: rgba(255,154,60,.5); }
+
+  /* 단계 번호 */
+  .num {
+    flex: none; width: 30px; height: 30px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px; background: #3DB8FF; color: #04141F;
+  }
+  .num-o { background: #FF9A3C; color: #1A1004; }
+
+  /* 탭 */
+  .tab-btn[aria-selected="true"] {
+    background: linear-gradient(180deg, #123248, #0C2030); border-color: #3DB8FF; color: #E8F6FF;
+    box-shadow: 0 0 18px rgba(61,184,255,.35);
+  }
+  .tab-btn[aria-selected="true"] .tab-num { background: #3DB8FF; color: #04141F; }
+
+  /* 검색 결과로 이동했을 때 깜빡임 */
+  .flash { animation: flash 1.6s ease-out; }
+  @keyframes flash {
+    0% { box-shadow: 0 0 0 3px #3DB8FF, 0 0 30px rgba(61,184,255,.6); }
+    100% { box-shadow: 0 0 0 0 transparent; }
+  }
+  mark { background: rgba(61,184,255,.25); color: #E8F6FF; border-radius: 3px; padding: 0 2px; }
+
+  /* 하드웨어 다이어그램 */
+  .knob { border-radius: 9999px; background: radial-gradient(circle at 35% 30%, #5A5F67, #1B1D21 70%); border: 1px solid #3A3F46; position: relative; }
+  .fader-track { position: relative; width: 16px; height: 96px; }
+  .fader-track::before { content: ''; position: absolute; left: 7px; top: 0; width: 2px; height: 100%; background: #000; box-shadow: 0 0 0 1px #2F343A; border-radius: 1px; }
+  .fader-cap { position: absolute; left: 0; width: 16px; height: 20px; border-radius: 3px; background: linear-gradient(180deg, #666B73, #2B2F35); box-shadow: inset 0 1px 0 #8A9098; }
+  .hw-pad { height: 22px; border-radius: 4px; background: #23262B; border: 1px solid #3A3F46; font-family: 'JetBrains Mono', monospace; font-size: 9px; line-height: 20px; text-align: center; color: #C3C8CE; }
+  .hw-zone { position: relative; border-radius: 12px; background: #131518; border: 1px solid #262A30; transition: border-color .2s, box-shadow .2s; cursor: pointer; text-align: left; }
+  .hw-zone:hover { border-color: #3A4048; }
+  .hw-zone[aria-pressed="true"] { border-color: #FF9A3C; box-shadow: 0 0 0 1px #FF9A3C, 0 0 22px rgba(255,154,60,.25); }
+  .hw-badge { position: absolute; top: -10px; left: -6px; width: 24px; height: 24px; border-radius: 9999px; display: inline-flex; align-items: center; justify-content: center; background: #FF9A3C; color: #1A1004; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; }
+
+  /* TouchView 화면 */
+  .lcd { background: #05080B; border: 2px solid #1E5F86; box-shadow: 0 0 22px rgba(61,184,255,.35), inset 0 0 18px rgba(61,184,255,.12); }
+
+  /* 건반 (레이어/스플릿) */
+  .keys { display: flex; height: 120px; position: relative; }
+  .wkey { flex: 1; border: 1px solid #0B0C0E; border-radius: 0 0 5px 5px; background: #E9ECEF; position: relative; transition: background .3s; }
+  .bkey { position: absolute; top: 0; width: 3.2%; height: 62%; background: #15171A; border-radius: 0 0 3px 3px; z-index: 2; border: 1px solid #000; }
+
+  /* KARMA 패턴 미리보기 */
+  .bar { width: 100%; border-radius: 3px 3px 0 0; background: linear-gradient(180deg, #FFB46B, #FF9A3C); transform-origin: bottom; opacity: .25; transition: opacity .1s, transform .1s; }
+  .bar.on { opacity: 1; box-shadow: 0 0 10px rgba(255,154,60,.6); }
+
+  /* 체크리스트 */
+  .chk input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; border-radius: 6px; border: 2px solid #3A4048; background: #0F1113; flex: none; display: grid; place-content: center; cursor: pointer; margin-top: 3px; }
+  .chk input:checked { background: #3DB8FF; border-color: #3DB8FF; box-shadow: 0 0 10px rgba(61,184,255,.6); }
+  .chk input:checked::after { content: ''; width: 10px; height: 6px; border-left: 2.5px solid #04141F; border-bottom: 2.5px solid #04141F; transform: rotate(-45deg) translate(1px, -1px); }
+  .chk input:checked ~ .chk-text { color: #A2A8B0; text-decoration: line-through; text-decoration-color: rgba(162,168,176,.5); }
+
+  details > summary { list-style: none; cursor: pointer; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .chev { transform: rotate(180deg); }
+  details[open] .faq-led { background: #3DB8FF; box-shadow: 0 0 10px 2px rgba(61,184,255,.7); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .led-blink, .flash { animation: none; }
+  }
+</style>
+</head>
+<body class="min-h-screen">
+
+<div class="flex min-h-screen">
+  <div class="wood wood-l hidden md:block w-7 flex-none" aria-hidden="true"></div>
+
+  <div class="flex-1 min-w-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 pb-16">
+
+      <!-- ================= 헤더 + 검색 ================= -->
+      <header class="flex flex-wrap gap-6 items-end justify-between pt-8 pb-6">
+        <div class="flex flex-col gap-1.5 min-w-[260px]">
+          <div class="flex items-center gap-2.5 font-display font-bold text-xs tracking-[.22em] text-led-orange">
+            <span class="w-2 h-2 rounded-full led-b" aria-hidden="true"></span>
+            KORG KRONOS 2 · 시스템 v3.1 기준
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">크로노스2, 5단계로 끝내는 첫걸음</h1>
+          <p class="text-ink-sub text-[15px]">방대한 메뉴는 잠시 잊으세요. 지금 필요한 것만 순서대로.</p>
+        </div>
+
+        <div class="relative flex-1 basis-[360px] max-w-xl flex flex-col gap-2.5">
+          <label for="search" class="text-[13px] text-ink-sub">하고 싶은 걸 검색하세요</label>
+          <div class="flex items-center gap-3 h-[52px] px-4 rounded-xl bg-metal-700 border border-line-strong shadow-[inset_0_2px_6px_rgba(0,0,0,.5)] focus-within:border-led-blue focus-within:shadow-[inset_0_2px_6px_rgba(0,0,0,.5),0_0_0_3px_rgba(61,184,255,.18)] transition">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3DB8FF" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input id="search" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list"
+              placeholder="예: 음색 합치기, 세트리스트 저장, 화면 터치 보정"
+              class="flex-1 min-w-0 h-full bg-transparent outline-none text-ink text-[15px] placeholder:text-[#7D848D]">
+            <button id="search-clear" type="button" class="hidden text-ink-sub hover:text-ink text-sm px-1" aria-label="검색어 지우기">✕</button>
+          </div>
+          <div id="search-results" role="listbox" aria-label="검색 결과"
+            class="hidden absolute left-0 right-0 top-[86px] z-30 rounded-xl overflow-hidden bg-metal-700 border border-line-strong shadow-[0_20px_40px_rgba(0,0,0,.6)] max-h-[60vh] overflow-y-auto"></div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="quick-q min-h-[36px] px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-ink-soft text-[13px] hover:border-led-blue">음색 합치기</button>
+            <button type="button" class="quick-q min-h-[36px] px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-ink-soft text-[13px] hover:border-led-blue">세트리스트 저장</button>
+            <button type="button" class="quick-q min-h-[36px] px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-ink-soft text-[13px] hover:border-led-blue">화면 터치 보정</button>
+            <button type="button" class="quick-q min-h-[36px] px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-ink-soft text-[13px] hover:border-led-blue">소리가 안 나요</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- ================= 단계 탭 ================= -->
+      <nav aria-label="학습 단계" class="sticky top-0 z-20 -mx-4 sm:mx-0 px-4 sm:px-0 py-2 bg-metal-950/90 backdrop-blur">
+        <div role="tablist" class="flex gap-2.5 p-2.5 rounded-2xl bg-gradient-to-b from-[#1C1F23] to-metal-900 border border-line overflow-x-auto">
+          <button role="tab" id="tab-1" aria-controls="step-1" aria-selected="true" data-tab="1" class="tab-btn flex-1 basis-[180px] min-w-[170px] min-h-[56px] flex items-center gap-3 px-4 rounded-[10px] text-left bg-[#181B1F] border border-line text-[#B7BDC5] transition">
+            <span class="tab-num flex-none w-7 h-7 inline-flex items-center justify-center rounded-full font-mono font-bold text-[13px] bg-line text-ink-soft">1</span>
+            <span class="text-sm font-bold leading-snug">전원 켜기 &amp; 기본 화면</span>
+          </button>
+          <button role="tab" id="tab-2" aria-controls="step-2" aria-selected="false" data-tab="2" class="tab-btn flex-1 basis-[180px] min-w-[170px] min-h-[56px] flex items-center gap-3 px-4 rounded-[10px] text-left bg-[#181B1F] border border-line text-[#B7BDC5] transition">
+            <span class="tab-num flex-none w-7 h-7 inline-flex items-center justify-center rounded-full font-mono font-bold text-[13px] bg-line text-ink-soft">2</span>
+            <span class="text-sm font-bold leading-snug">9개 사운드 엔진</span>
+          </button>
+          <button role="tab" id="tab-3" aria-controls="step-3" aria-selected="false" data-tab="3" class="tab-btn flex-1 basis-[180px] min-w-[170px] min-h-[56px] flex items-center gap-3 px-4 rounded-[10px] text-left bg-[#181B1F] border border-line text-[#B7BDC5] transition">
+            <span class="tab-num flex-none w-7 h-7 inline-flex items-center justify-center rounded-full font-mono font-bold text-[13px] bg-line text-ink-soft">3</span>
+            <span class="text-sm font-bold leading-snug">합주 · 공연 준비</span>
+          </button>
+          <button role="tab" id="tab-4" aria-controls="step-4" aria-selected="false" data-tab="4" class="tab-btn flex-1 basis-[180px] min-w-[170px] min-h-[56px] flex items-center gap-3 px-4 rounded-[10px] text-left bg-[#181B1F] border border-line text-[#B7BDC5] transition">
+            <span class="tab-num flex-none w-7 h-7 inline-flex items-center justify-center rounded-full font-mono font-bold text-[13px] bg-line text-ink-soft">4</span>
+            <span class="text-sm font-bold leading-snug">KARMA &amp; 아르페지에이터</span>
+          </button>
+          <button role="tab" id="tab-5" aria-controls="step-5" aria-selected="false" data-tab="5" class="tab-btn flex-1 basis-[180px] min-w-[170px] min-h-[56px] flex items-center gap-3 px-4 rounded-[10px] text-left bg-[#181B1F] border border-line text-[#B7BDC5] transition">
+            <span class="tab-num flex-none w-7 h-7 inline-flex items-center justify-center rounded-full font-mono font-bold text-[13px] bg-line text-ink-soft">5</span>
+            <span class="text-sm font-bold leading-snug">문제 해결 FAQ</span>
+          </button>
+        </div>
+      </nav>
+
+      <main>
+
+      <!-- =====================================================
+           STEP 1 · 전원 켜기 & 기본 화면
+           ===================================================== -->
+      <section id="step-1" role="tabpanel" aria-labelledby="tab-1" class="tab-panel pt-8">
+
+        <div class="flex flex-wrap gap-6">
+          <div class="flex-1 basis-[480px] flex flex-col gap-3.5 p-7 sm:p-8 rounded-[18px] border border-line bg-[radial-gradient(120%_140%_at_0%_0%,rgba(61,184,255,.12),transparent_55%),linear-gradient(180deg,#181B1F,#101214)]">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">STEP 1 · 핵심</div>
+            <h2 class="text-2xl sm:text-[30px] font-bold leading-snug tracking-tight">전원을 켜고, 4가지 모드만 구분하면 바로 시작할 수 있어요</h2>
+            <p class="text-ink-soft text-base">소리를 고르는 곳은 <b>Program</b>, 소리를 겹치는 곳은 <b>Combination</b>, 녹음은 <b>Sequencer</b>, 공연용 목록은 <b>Set List</b>예요. 그리고 바꾼 설정은 <b class="text-led-orange-soft">Write(저장)</b>해야 남아요.</p>
+          </div>
+
+          <!-- 켜기 -->
+          <div id="power-on" class="flex-1 basis-[340px] flex flex-col gap-3.5 p-7 rounded-[18px] bg-metal-700 border border-line">
+            <h3 class="text-lg font-bold">전원 켜는 순서</h3>
+            <div class="flex items-start gap-3.5"><span class="num">1</span><span class="pt-0.5">뒤쪽 <span class="kbd">POWER</span> 스위치를 눌러요</span></div>
+            <div class="flex items-start gap-3.5"><span class="num">2</span><span class="pt-0.5">그다음 앰프 · 모니터 스피커를 켜요</span></div>
+            <div class="flex items-start gap-3.5"><span class="num">3</span><span class="pt-0.5"><span class="kbd">MAIN VOLUME</span>을 천천히 올려요</span></div>
+            <p class="text-sm text-ink-sub">부팅이 끝나 화면이 나올 때까지 잠시 기다려 주세요. 컴퓨터처럼 시스템이 올라오는 시간이 필요해요.</p>
+            <div class="flex gap-2.5 items-start p-3 rounded-[10px] bg-led-orange/10 border border-led-orange/40 text-sm text-led-orange-soft">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF9A3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-none mt-0.5"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>
+              <span>껐다가 다시 켤 때는 <b>약 10초</b> 기다린 뒤 켜세요.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 끄기 -->
+        <div id="power-off" class="mt-6 grid md:grid-cols-[1.1fr_1fr] gap-6">
+          <div class="p-7 rounded-[18px] bg-metal-700 border border-line flex flex-col gap-3.5">
+            <h3 class="text-lg font-bold">전원 끄는 순서 <span class="text-ink-sub font-normal text-sm">— 켤 때의 반대</span></h3>
+            <div class="flex items-start gap-3.5"><span class="num num-o">1</span><span class="pt-0.5"><span class="kbd">MAIN VOLUME</span>을 왼쪽 끝까지 내려요</span></div>
+            <div class="flex items-start gap-3.5"><span class="num num-o">2</span><span class="pt-0.5">앰프 · 모니터 스피커를 먼저 꺼요</span></div>
+            <div class="flex items-start gap-3.5"><span class="num num-o">3</span><span class="pt-0.5">마지막으로 <span class="kbd">POWER</span> 스위치를 꺼요</span></div>
+          </div>
+          <div class="p-7 rounded-[18px] border border-led-orange/40 bg-gradient-to-b from-[#2A1F14] to-[#17120D] flex flex-col gap-3">
+            <h3 class="text-lg font-bold text-led-orange-soft">끄기 전에 꼭 확인</h3>
+            <ul class="flex flex-col gap-2.5 text-[15px] text-[#E6DACB]">
+              <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full led-o flex-none"></span><span>Write하지 않은 Program · Combination 편집은 <b>전원을 끄면 원래대로</b> 돌아가요.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full led-o flex-none"></span><span>Song(시퀀서 곡)과 직접 녹음한 샘플은 Write가 아니라 <b>디스크에 저장</b>해야 해요.</span></li>
+              <li class="flex gap-2.5"><span class="mt-2 w-1.5 h-1.5 rounded-full led-o flex-none"></span><span>화면에 <span class="kbd kbd-o">Now writing into internal memory</span>가 보이거나 <span class="kbd kbd-o">DISK</span> LED가 켜져 있으면 <b>절대 끄지 마세요.</b></span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-4 p-4 rounded-xl bg-led-blue/10 border border-led-blue/40 text-sm text-[#BFE6FF]">
+          <b>TIP</b> · <span class="kbd">GLOBAL</span> → Basic Setup의 <b>Power On Mode</b>를 바꾸면, 껐을 때 보던 모드와 페이지에서 다시 시작할 수 있어요.
+        </div>
+
+        <!-- 4가지 모드 -->
+        <div id="modes" class="mt-10">
+          <h3 class="text-xl font-bold">4가지 모드, 이렇게 달라요</h3>
+          <p class="text-sm text-ink-sub mt-1 mb-4">패널 오른쪽 모드 버튼(<span class="kbd">SET LIST</span> <span class="kbd">PROG</span> <span class="kbd">COMBI</span> <span class="kbd">SEQ</span>)으로 옮겨 다녀요.</p>
+          <div class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
+            <div class="metal-card rounded-2xl p-5 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between"><span class="font-mono font-bold text-xs tracking-[.12em] px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">PROG</span><span class="w-2.5 h-2.5 rounded-full led-b" aria-hidden="true"></span></div>
+              <h4 class="text-xl font-bold">Program</h4>
+              <p class="text-[15px] text-ink-soft">소리 1개. 크로노스의 가장 기본 단위예요.</p>
+              <p class="text-sm text-ink-sub">이럴 때 → 피아노나 오르간 한 가지 음색으로 연주할 때</p>
+            </div>
+            <div class="metal-card rounded-2xl p-5 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between"><span class="font-mono font-bold text-xs tracking-[.12em] px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">COMBI</span><span class="w-2.5 h-2.5 rounded-full led-off" aria-hidden="true"></span></div>
+              <h4 class="text-xl font-bold">Combination</h4>
+              <p class="text-[15px] text-ink-soft">최대 16개 Program을 한꺼번에 울려요.</p>
+              <p class="text-sm text-ink-sub">이럴 때 → 피아노에 스트링을 겹치거나, 건반을 왼손 · 오른손으로 나눌 때</p>
+            </div>
+            <div class="metal-card rounded-2xl p-5 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between"><span class="font-mono font-bold text-xs tracking-[.12em] px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">SEQ</span><span class="w-2.5 h-2.5 rounded-full led-off" aria-hidden="true"></span></div>
+              <h4 class="text-xl font-bold">Sequencer</h4>
+              <p class="text-[15px] text-ink-soft">MIDI 16트랙과 오디오를 녹음 · 재생해요.</p>
+              <p class="text-sm text-ink-sub">이럴 때 → 내 연주를 녹음하거나 반주를 만들 때</p>
+            </div>
+            <div class="rounded-2xl p-5 flex flex-col gap-2.5 border border-led-orange/45 bg-gradient-to-b from-[#2A1F14] to-[#17120D]">
+              <div class="flex items-center justify-between"><span class="font-mono font-bold text-xs tracking-[.12em] px-2.5 py-1 rounded-md bg-led-orange text-[#1A1004]">SET LIST</span><span class="text-xs font-bold text-led-orange-soft">공연 필수</span></div>
+              <h4 class="text-xl font-bold">Set List</h4>
+              <p class="text-[15px] text-[#E6DACB]">곡 순서대로 소리를 모아 둔 목록이에요.</p>
+              <p class="text-sm text-[#BDAE9C]">이럴 때 → 공연에서 큰 화면 버튼이나 풋스위치로 소리를 바꿀 때</p>
+            </div>
+          </div>
+          <p class="mt-3 text-sm text-ink-sub">이 밖에 <span class="kbd">SAMPLING</span>(샘플 녹음), <span class="kbd">GLOBAL</span>(기기 전체 설정), <span class="kbd">DISK</span>(파일 저장 · 불러오기)까지 모두 7개 모드가 있어요. 처음엔 위 4개만 알면 충분해요.</p>
+        </div>
+
+        <!-- 하드웨어 다이어그램 -->
+        <div id="panel" class="mt-12">
+          <h3 class="text-xl font-bold">눈으로 보는 KRONOS 2 앞면</h3>
+          <p class="text-sm text-ink-sub mt-1 mb-4">위치를 잡아 주는 단순화 그림이에요. <b class="text-ink-soft">구역을 누르면</b> 무엇을 하는 곳인지 아래에 설명이 나와요.</p>
+
+          <div class="metal-brushed rounded-2xl p-5 overflow-x-auto">
+            <div class="flex gap-4 min-w-[1040px]">
+
+              <!-- 1 연주 컨트롤러 -->
+              <button type="button" class="hw-zone w-[160px] flex-none flex flex-col items-center gap-3 pt-6 pb-3 px-2.5" data-hw="1" aria-pressed="false">
+                <span class="hw-badge">1</span>
+                <div class="flex gap-3.5 items-center">
+                  <div class="knob w-11 h-11" style="border:2px solid #3DB8FF; box-shadow:0 0 12px rgba(61,184,255,.45)"></div>
+                  <div class="knob w-11 h-11"></div>
+                </div>
+                <div class="flex gap-2 font-mono text-[10px] text-[#9AA1AA]"><span>VECTOR</span><span>JOYSTICK</span></div>
+                <div class="flex gap-2.5"><div class="hw-pad w-9">SW1</div><div class="hw-pad w-9">SW2</div></div>
+                <div class="w-[130px] h-4 rounded-lg border border-[#3A3F46] bg-gradient-to-r from-[#0A0B0D] via-[#1F2328] to-[#0A0B0D] shadow-[inset_0_0_8px_rgba(61,184,255,.25)]"></div>
+                <div class="font-mono text-[10px] text-[#9AA1AA]">RIBBON</div>
+              </button>
+
+              <!-- 2 컨트롤 서피스 -->
+              <button type="button" class="hw-zone w-[320px] flex-none flex flex-col gap-3 pt-6 pb-3 px-3.5" data-hw="2" aria-pressed="false">
+                <span class="hw-badge">2</span>
+                <div class="flex gap-1.5 flex-wrap">
+                  <span class="hw-pad px-1.5" style="color:#8FD6FF;border-color:#1E5F86">TIMBRE/TRACK</span><span class="hw-pad px-1.5">AUDIO</span><span class="hw-pad px-1.5" style="color:#FFC08A;border-color:rgba(255,154,60,.5)">RT KNOBS/KARMA</span><span class="hw-pad px-1.5">TONE ADJ/EQ</span>
+                </div>
+                <div class="flex justify-between w-full" id="hw-knobs"></div>
+                <div class="flex justify-between w-full py-1" id="hw-faders"></div>
+                <div class="grid grid-cols-8 gap-x-2 gap-y-2.5 w-full" id="hw-switches"></div>
+                <div class="font-mono text-[10px] text-[#9AA1AA] text-center w-full">CONTROL SURFACE · 슬라이더 9 · 노브 8 · 스위치 16</div>
+              </button>
+
+              <!-- 3 KARMA · Drum Track · Tempo -->
+              <button type="button" class="hw-zone w-[132px] flex-none flex flex-col gap-2.5 pt-6 pb-3 px-3" data-hw="3" aria-pressed="false">
+                <span class="hw-badge">3</span>
+                <div class="font-mono font-bold text-[11px] tracking-[.14em] text-led-orange">KARMA</div>
+                <div class="flex items-center gap-2 w-full"><span class="w-2 h-2 rounded-full led-o flex-none"></span><span class="hw-pad flex-1" style="height:26px;line-height:24px">ON/OFF</span></div>
+                <div class="flex items-center gap-2 w-full"><span class="w-2 h-2 rounded-full led-off flex-none"></span><span class="hw-pad flex-1" style="height:26px;line-height:24px">LATCH</span></div>
+                <div class="flex items-center gap-2 w-full"><span class="w-2 h-2 rounded-full led-off flex-none"></span><span class="hw-pad flex-1 text-[8px]" style="height:26px;line-height:24px">MODULE CTRL</span></div>
+                <div class="font-mono font-bold text-[11px] tracking-[.14em] text-led-blue-soft mt-1">DRUM TRACK</div>
+                <div class="flex items-center gap-2 w-full"><span class="w-2 h-2 rounded-full led-b led-blink flex-none"></span><span class="hw-pad flex-1" style="height:26px;line-height:24px">ON/OFF</span></div>
+                <div class="flex items-center gap-2 w-full mt-1"><div class="knob w-7 h-7 flex-none"></div><span class="hw-pad flex-1 text-[8px]">TAP TEMPO</span></div>
+              </button>
+
+              <!-- 4 TouchView -->
+              <button type="button" class="hw-zone w-[330px] flex-none flex flex-col gap-2 pt-6 pb-3 px-3" data-hw="4" aria-pressed="false">
+                <span class="hw-badge">4</span>
+                <div class="lcd rounded-lg p-2.5 flex flex-col gap-2 w-full">
+                  <div class="flex justify-between items-center font-mono text-[10px] text-led-blue-soft"><span>Program P0: Play</span><span>♩ = 120</span></div>
+                  <div class="h-[52px] rounded-md flex items-center px-3 text-[15px] font-bold text-[#E8F6FF] border border-[#1E5F86] bg-gradient-to-b from-[#0E2A3D] to-[#08141D]">프로그램 이름이 크게 보여요</div>
+                  <div class="grid grid-cols-4 gap-1.5">
+                    <div class="h-6 rounded text-[10px] leading-[22px] text-center bg-[#0C1A24] border border-[#1E5F86] text-led-blue-soft">Main</div>
+                    <div class="h-6 rounded text-[10px] leading-[22px] text-center bg-[#0C1A24] border border-[#1E3A4D] text-[#7D93A3]">Ctrl</div>
+                    <div class="h-6 rounded text-[10px] leading-[22px] text-center bg-[#0C1A24] border border-[#1E3A4D] text-[#7D93A3]">KARMA</div>
+                    <div class="h-6 rounded text-[10px] leading-[22px] text-center bg-[#0C1A24] border border-[#1E3A4D] text-[#7D93A3]">Perf</div>
+                  </div>
+                  <div class="flex gap-2">
+                    <div class="flex-1 h-[30px] rounded-[5px] text-xs font-bold leading-[30px] text-center bg-led-orange text-[#1A1004]">Quick Layer</div>
+                    <div class="flex-1 h-[30px] rounded-[5px] text-xs font-bold leading-[30px] text-center bg-led-blue text-[#04141F]">Quick Split</div>
+                  </div>
+                </div>
+                <div class="font-mono text-[10px] text-[#9AA1AA] text-center w-full">TOUCHVIEW 터치스크린</div>
+              </button>
+
+              <!-- 5 모드 · 데이터 입력 -->
+              <button type="button" class="hw-zone w-[170px] flex-none flex flex-col items-center gap-2.5 pt-6 pb-3 px-2.5" data-hw="5" aria-pressed="false">
+                <span class="hw-badge">5</span>
+                <div class="grid grid-cols-2 gap-1.5 w-full">
+                  <div class="hw-pad" style="color:#FFC08A;border-color:#FF9A3C">SET LIST</div>
+                  <div class="hw-pad" style="color:#8FD6FF;border-color:#3DB8FF">PROG</div>
+                  <div class="hw-pad">COMBI</div><div class="hw-pad">SEQ</div>
+                  <div class="hw-pad">SAMPLING</div><div class="hw-pad">GLOBAL</div>
+                </div>
+                <div class="knob w-14 h-14"></div>
+                <div class="font-mono text-[10px] text-[#9AA1AA]">VALUE DIAL</div>
+                <div class="grid grid-cols-3 gap-1.5 w-full" id="hw-keypad"></div>
+                <div class="grid grid-cols-2 gap-1.5 w-full"><div class="hw-pad" style="color:#FFC08A">EXIT</div><div class="hw-pad" style="color:#8FD6FF">ENTER</div></div>
+              </button>
+            </div>
+          </div>
+
+          <div id="hw-info" class="mt-4 p-5 rounded-xl bg-metal-700 border border-line min-h-[96px]" aria-live="polite">
+            <p class="text-ink-sub text-[15px]">위 그림에서 번호가 붙은 구역을 눌러 보세요.</p>
+          </div>
+        </div>
+
+        <!-- 저장(Write) 체크리스트 -->
+        <div id="write" class="mt-12">
+          <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
+            <div>
+              <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">꼭 알아야 할 것</div>
+              <h3 class="text-xl font-bold mt-1">저장(Write) 순서 체크리스트</h3>
+              <p class="text-sm text-ink-sub mt-1">핵심: <b class="text-ink-soft">Memory Protect 끄기 → Write 메뉴 → 위치 고르기 → OK 두 번.</b> 실제 기기를 보며 하나씩 체크해 보세요.</p>
+            </div>
+            <div role="tablist" aria-label="저장할 대상" class="flex flex-wrap gap-2" id="write-kinds"></div>
+          </div>
+
+          <div class="metal-card rounded-2xl p-5 sm:p-6">
+            <div class="flex items-center gap-4 mb-5">
+              <div class="flex-1 h-2 rounded-full bg-metal-500 overflow-hidden"><div id="write-bar" class="h-full rounded-full bg-gradient-to-r from-[#1E8CC8] to-led-blue shadow-[0_0_8px_rgba(61,184,255,.5)] transition-all duration-300" style="width:0%"></div></div>
+              <span id="write-count" class="font-mono text-sm text-ink-soft w-14 text-right">0 / 0</span>
+              <button id="write-reset" type="button" class="min-h-[40px] px-3.5 rounded-lg bg-metal-600 border border-[#343A42] text-sm text-ink-soft hover:border-led-blue">처음부터</button>
+            </div>
+            <ol id="write-list" class="flex flex-col gap-2.5"></ol>
+            <div id="write-done" class="hidden mt-5 p-4 rounded-xl bg-led-blue/10 border border-led-blue/40 text-[15px] text-[#BFE6FF]">
+              <b>저장 완료!</b> 저장 직후 <b>약 10초</b>는 전원을 끄지 마세요. 내부 디스크에 백업까지 끝내는 시간이에요.
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 flex justify-end">
+          <button type="button" data-goto="2" class="min-h-[48px] px-6 rounded-[10px] bg-led-blue text-[#04141F] font-bold shadow-[0_0_20px_rgba(61,184,255,.45)] hover:brightness-110">다음 단계: 9개 사운드 엔진 →</button>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           STEP 2 · 9개 사운드 엔진
+           ===================================================== -->
+      <section id="step-2" role="tabpanel" aria-labelledby="tab-2" class="tab-panel pt-8 hidden">
+        <div class="flex flex-col gap-3">
+          <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">STEP 2 · 핵심</div>
+          <h2 class="text-2xl sm:text-[30px] font-bold leading-snug tracking-tight">9개 엔진은 소리를 만드는 방식만 달라요.<br class="hidden sm:block"> 피아노는 SGX-2, 신스는 AL-1부터 시작하세요</h2>
+          <p class="text-ink-soft">엔진은 Program마다 정해져 있어요. 엔진 이름을 몰라도 Program을 고르면 알아서 그 엔진이 울려요.</p>
+        </div>
+
+        <div id="engine-pick" class="mt-6 flex flex-wrap gap-3 items-center p-5 rounded-2xl bg-metal-700 border border-line">
+          <span class="font-bold mr-1">어떤 소리가 필요해요?</span>
+          <button type="button" class="pick min-h-[40px] inline-flex items-center gap-2 px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-sm text-ink-soft hover:border-led-blue" data-engine="SGX-2">어쿠스틱 피아노 <span class="text-led-blue" aria-hidden="true">→</span><b class="font-mono text-[13px] text-led-blue-soft">SGX-2</b></button>
+          <button type="button" class="pick min-h-[40px] inline-flex items-center gap-2 px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-sm text-ink-soft hover:border-led-blue" data-engine="EP-1">전기 피아노 <span class="text-led-blue" aria-hidden="true">→</span><b class="font-mono text-[13px] text-led-blue-soft">EP-1</b></button>
+          <button type="button" class="pick min-h-[40px] inline-flex items-center gap-2 px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-sm text-ink-soft hover:border-led-blue" data-engine="CX-3">오르간 <span class="text-led-blue" aria-hidden="true">→</span><b class="font-mono text-[13px] text-led-blue-soft">CX-3</b></button>
+          <button type="button" class="pick min-h-[40px] inline-flex items-center gap-2 px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-sm text-ink-soft hover:border-led-blue" data-engine="AL-1">신스 리드 · 패드 <span class="text-led-blue" aria-hidden="true">→</span><b class="font-mono text-[13px] text-led-blue-soft">AL-1</b></button>
+          <button type="button" class="pick min-h-[40px] inline-flex items-center gap-2 px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-sm text-ink-soft hover:border-led-blue" data-engine="HD-1">스트링 · 브라스 · 드럼 <span class="text-led-blue" aria-hidden="true">→</span><b class="font-mono text-[13px] text-led-blue-soft">HD-1</b></button>
+        </div>
+
+        <div id="engines" class="mt-7">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="엔진 종류 필터" id="engine-filters"></div>
+          <div id="engine-grid" class="mt-4 grid gap-4 grid-cols-[repeat(auto-fit,minmax(290px,1fr))]"></div>
+          <p class="mt-5 text-[13px] text-ink-sub">동시 발음 수는 엔진 하나만 쓸 때의 최대치예요. 이펙트를 아주 많이 쓰면 조금 줄 수 있어요. SGX-2는 듀얼 스테레오 음 기준이에요.</p>
+        </div>
+
+        <div class="mt-8 p-5 rounded-xl bg-led-blue/10 border border-led-blue/40 text-sm text-[#BFE6FF]">
+          <b>TIP</b> · Program 화면에서 카테고리(Keyboard, Organ, Strings…)로 고르면 엔진을 신경 쓰지 않고도 원하는 소리를 빨리 찾을 수 있어요.
+        </div>
+
+        <div class="mt-10 flex flex-wrap justify-between gap-3">
+          <button type="button" data-goto="1" class="min-h-[48px] px-5 rounded-[10px] bg-metal-600 border border-[#343A42] text-ink-soft font-bold hover:border-led-blue">← 이전: 전원 &amp; 기본 화면</button>
+          <button type="button" data-goto="3" class="min-h-[48px] px-6 rounded-[10px] bg-led-blue text-[#04141F] font-bold shadow-[0_0_20px_rgba(61,184,255,.45)] hover:brightness-110">다음 단계: 합주 · 공연 준비 →</button>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           STEP 3 · 합주 및 공연 준비
+           ===================================================== -->
+      <section id="step-3" role="tabpanel" aria-labelledby="tab-3" class="tab-panel pt-8 hidden">
+        <div class="flex flex-col gap-3">
+          <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">STEP 3 · 핵심</div>
+          <h2 class="text-2xl sm:text-[30px] font-bold leading-snug tracking-tight">음색 합치기는 Quick Layer, 건반 나누기는 Quick Split.<br class="hidden sm:block"> 공연 순서는 Set List에 담고 풋스위치로 넘겨요</h2>
+        </div>
+
+        <!-- 레이어 vs 스플릿 시각화 -->
+        <div id="layer-split" class="mt-7 metal-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="text-lg font-bold">레이어와 스플릿, 한눈에</h3>
+            <div class="flex gap-2" role="group" aria-label="보기 전환">
+              <button type="button" id="ls-layer" aria-pressed="true" class="ls-btn min-h-[40px] px-4 rounded-full border text-sm font-bold">레이어 (겹치기)</button>
+              <button type="button" id="ls-split" aria-pressed="false" class="ls-btn min-h-[40px] px-4 rounded-full border text-sm font-bold">스플릿 (나누기)</button>
+            </div>
+          </div>
+          <div class="rounded-xl bg-metal-950 border border-line p-4">
+            <div id="ls-legend" class="flex flex-wrap gap-4 mb-3 text-sm"></div>
+            <div class="keys" id="ls-keys" aria-hidden="true"></div>
+          </div>
+          <p id="ls-desc" class="mt-4 text-[15px] text-ink-soft"></p>
+        </div>
+
+        <div class="mt-6 grid lg:grid-cols-2 gap-6">
+          <!-- Quick Layer -->
+          <div id="quick-layer" class="p-6 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3.5">
+            <div class="flex items-center gap-2"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-led-orange text-[#1A1004]">QUICK LAYER</span><span class="text-sm text-ink-sub">예: 피아노 + 스트링</span></div>
+            <h3 class="text-lg font-bold">두 음색 겹치기</h3>
+            <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><span class="kbd">PROG</span>에서 피아노 Program을 골라요</span></div>
+            <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">P0: Play 화면의 <b>Quick Layer</b> 버튼을 눌러요</span></div>
+            <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">LAYER PROG의 카테고리 팝업에서 <b>Strings</b> 계열을 골라 OK</span></div>
+            <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">Volume · Octave로 두 소리의 균형을 맞춰요 <span class="text-ink-sub text-sm">(예: 스트링을 작게, 한 옥타브 위로)</span></span></div>
+            <div class="flex items-start gap-3"><span class="num">5</span><span class="pt-0.5"><b>Write Combination</b>을 눌러 저장 위치와 이름을 정하고 OK → 한 번 더 OK</span></div>
+            <p class="text-sm text-ink-sub">결과는 <b class="text-ink-soft">새 Combination</b>으로 저장되고, 저장 후 Combination 모드로 바뀌어요.</p>
+          </div>
+
+          <!-- Quick Split -->
+          <div id="quick-split" class="p-6 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3.5">
+            <div class="flex items-center gap-2"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-led-blue text-[#04141F]">QUICK SPLIT</span><span class="text-sm text-ink-sub">예: 왼손 베이스 + 오른손 피아노</span></div>
+            <h3 class="text-lg font-bold">건반 나누기</h3>
+            <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><span class="kbd">PROG</span>에서 피아노 Program을 골라요</span></div>
+            <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">P0: Play 화면의 <b>Quick Split</b> 버튼을 눌러요</span></div>
+            <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">SPLIT PROG에서 베이스 Program을 골라요</span></div>
+            <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5"><b>Split Point</b>(나누는 건반)와 어느 쪽에 둘지 <b>Split Mode</b>를 정해요</span></div>
+            <div class="flex items-start gap-3"><span class="num">5</span><span class="pt-0.5"><b>Write Combination</b> → 위치 · 이름 정하고 OK → 한 번 더 OK</span></div>
+            <p class="text-sm text-ink-sub">더하는 소리는 <b class="text-ink-soft">항상 Program</b>이어야 해요. 시작은 Program, Combination 둘 다 돼요.</p>
+          </div>
+        </div>
+
+        <div class="mt-4 p-4 rounded-xl bg-led-orange/10 border border-led-orange/40 text-sm text-led-orange-soft">
+          <b>알아두기</b> · 합친 뒤에는 Master · Total 이펙트가 <b>메인 소리 것</b>을 따라가요. 그래서 더한 소리가 원래와 조금 다르게 들릴 수 있어요. Drum Track도 두 소리 중 <b>하나만</b> 쓸 수 있어요.
+        </div>
+
+        <!-- Set List -->
+        <div class="mt-12">
+          <h3 class="text-xl font-bold">Set List로 공연 순서 만들기</h3>
+          <p class="text-sm text-ink-sub mt-1">Set List 1개에 Slot(칸) 128개. 각 칸에 Program · Combination · Song 중 무엇이든 넣을 수 있어요. 같은 소리를 여러 칸에 넣어도 돼요.</p>
+
+          <!-- Set List 화면 미니 모형 -->
+          <div class="mt-4 lcd rounded-xl p-3 sm:p-4 max-w-3xl" aria-hidden="true">
+            <div class="flex justify-between font-mono text-[11px] text-led-blue-soft mb-2"><span>Set List 000: 토요일 공연</span><span>16 · 8 · 4</span></div>
+            <div class="rounded-md border border-[#1E5F86] bg-gradient-to-b from-[#0E2A3D] to-[#08141D] px-3 py-2 mb-2">
+              <div class="font-mono text-[10px] text-[#7D93A3]">Slot 002</div>
+              <div class="text-lg font-bold text-[#E8F6FF]">3곡 · 발라드 피아노 + 스트링</div>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5" id="sl-slots"></div>
+          </div>
+
+          <div class="mt-5 grid lg:grid-cols-3 gap-5">
+            <div id="setlist-add" class="p-6 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3">
+              <h4 class="font-bold">① 칸에 소리 넣기</h4>
+              <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><span class="kbd kbd-o">SET LIST</span>를 누르고 <b>Edit</b> 페이지로 가요</span></div>
+              <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">넣을 Slot 버튼을 눌러 골라요</span></div>
+              <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">왼쪽 위 <b>Type</b>에서 Program / Combination / Song 선택</span></div>
+              <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">Bank &amp; Number 또는 Category 팝업으로 소리를 골라요</span></div>
+              <p class="text-sm text-ink-sub"><b class="text-ink-soft">더 쉬운 방법:</b> PROG · COMBI · SEQ 화면의 페이지 메뉴에서 <b>Add To Set List</b>를 고르면, 지금 소리를 바로 원하는 칸에 넣어요.</p>
+            </div>
+
+            <div id="setlist-save" class="p-6 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3">
+              <h4 class="font-bold">② Set List 저장하기</h4>
+              <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">페이지 메뉴에서 <b>Write Set List</b> <span class="text-ink-sub text-sm">(또는 <span class="kbd">ENTER</span> + <span class="kbd">0</span>)</span></span></div>
+              <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5"><b>T</b> 버튼으로 이름을 입력하고 OK</span></div>
+              <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">아래 <b>To</b>에서 저장할 Set List 번호를 골라요</span></div>
+              <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">OK → 확인창에서 한 번 더 OK</span></div>
+              <p class="text-sm text-ink-sub">Set List에 저장되는 건 <b class="text-ink-soft">칸 구성과 그래픽 EQ</b>뿐이에요. 노브로 바꾼 음색은 페이지 메뉴의 <b>Update Program / Update Combination</b>으로 따로 저장해요.</p>
+            </div>
+
+            <div id="footswitch" class="p-6 rounded-2xl border border-led-orange/45 bg-gradient-to-b from-[#2A1F14] to-[#17120D] flex flex-col gap-3">
+              <h4 class="font-bold text-led-orange-soft">③ 풋스위치로 다음 곡 넘기기</h4>
+              <div class="flex items-start gap-3"><span class="num num-o">1</span><span class="pt-0.5 text-[#E6DACB]">풋스위치를 뒷면 <span class="kbd kbd-o">ASSIGNABLE SWITCH</span> 단자에 연결</span></div>
+              <div class="flex items-start gap-3"><span class="num num-o">2</span><span class="pt-0.5 text-[#E6DACB]"><span class="kbd kbd-o">GLOBAL</span> → Controllers/Scales → <b>Controllers</b> 탭</span></div>
+              <div class="flex items-start gap-3"><span class="num num-o">3</span><span class="pt-0.5 text-[#E6DACB]"><b>Foot Switch Polarity</b>를 내 페달에 맞추기</span></div>
+              <div class="flex items-start gap-3"><span class="num num-o">4</span><span class="pt-0.5 text-[#E6DACB]"><b>Foot Switch Assign</b> = <b>Program Up</b></span></div>
+              <div class="flex items-start gap-3"><span class="num num-o">5</span><span class="pt-0.5 text-[#E6DACB]">메뉴의 <b>Write Global Setting</b> → OK → OK <span class="text-[#BDAE9C] text-sm">(안 하면 껐다 켤 때 사라져요)</span></span></div>
+              <p class="text-sm text-[#BDAE9C]">이제 페달을 밟을 때마다 다음 칸으로 넘어가요. 마지막 칸(127)에서 밟으면 다음 Set List의 첫 칸으로 이어져요.</p>
+            </div>
+          </div>
+
+          <div id="sst" class="mt-5 p-4 rounded-xl bg-led-blue/10 border border-led-blue/40 text-sm text-[#BFE6FF]">
+            <b>공연 꿀팁 · Smooth Sound Transitions</b> — 소리를 바꿔도 이전 소리와 딜레이 · 리버브 꼬리가 자연스럽게 남아요. Set List에서는 칸마다 여운 길이를 따로 정할 수 있어요.
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-wrap justify-between gap-3">
+          <button type="button" data-goto="2" class="min-h-[48px] px-5 rounded-[10px] bg-metal-600 border border-[#343A42] text-ink-soft font-bold hover:border-led-blue">← 이전: 9개 사운드 엔진</button>
+          <button type="button" data-goto="4" class="min-h-[48px] px-6 rounded-[10px] bg-led-blue text-[#04141F] font-bold shadow-[0_0_20px_rgba(61,184,255,.45)] hover:brightness-110">다음 단계: KARMA →</button>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           STEP 4 · KARMA & 아르페지에이터
+           ===================================================== -->
+      <section id="step-4" role="tabpanel" aria-labelledby="tab-4" class="tab-panel pt-8 hidden">
+        <div class="flex flex-col gap-3">
+          <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">STEP 4 · 핵심</div>
+          <h2 class="text-2xl sm:text-[30px] font-bold leading-snug tracking-tight">KARMA <span class="kbd kbd-o text-[.7em]">ON/OFF</span> 하나 켜고 화음을 누르면,<br class="hidden sm:block"> 아르페지오와 반주 패턴이 자동으로 나와요</h2>
+          <p class="text-ink-soft">KARMA는 아르페지에이터 · 드럼 그루브 · 프레이즈를 만들어 주는 크로노스의 자동 연주 엔진이에요. 따로 된 아르페지에이터 버튼 대신 KARMA가 그 역할을 해요.</p>
+        </div>
+
+        <!-- 미니 시뮬레이터 -->
+        <div id="karma-sim" class="mt-7 metal-brushed rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="text-lg font-bold">눌러 보며 감 잡기 <span class="text-sm font-normal text-ink-sub">— 화면 속 모형이에요 (소리는 나지 않아요)</span></h3>
+          </div>
+          <div class="flex flex-wrap gap-5">
+            <div class="flex flex-col gap-3 w-full sm:w-[220px]">
+              <button type="button" id="k-on" aria-pressed="false" class="flex items-center gap-3 min-h-[48px] px-4 rounded-lg bg-metal-500 border border-[#3A3F46] font-mono font-bold text-sm text-ink-soft"><span class="k-led w-2.5 h-2.5 rounded-full led-off"></span>KARMA ON/OFF</button>
+              <button type="button" id="k-latch" aria-pressed="false" class="flex items-center gap-3 min-h-[48px] px-4 rounded-lg bg-metal-500 border border-[#3A3F46] font-mono font-bold text-sm text-ink-soft"><span class="k-led w-2.5 h-2.5 rounded-full led-off"></span>LATCH</button>
+              <button type="button" id="k-hold" class="min-h-[48px] px-4 rounded-lg border border-led-blue/60 bg-[#0C2030] text-[#E8F6FF] font-bold text-sm select-none">화음 누르기 (꾹)</button>
+              <label class="flex flex-col gap-1 text-sm text-ink-sub">템포 <span class="font-mono text-ink-soft">♩ = <span id="k-bpm">120</span></span>
+                <input id="k-tempo" type="range" min="60" max="200" value="120" class="accent-[#FF9A3C]">
+              </label>
+            </div>
+            <div class="flex-1 min-w-[260px] flex flex-col gap-3">
+              <div class="rounded-xl bg-metal-950 border border-line p-4 h-[150px] flex items-end gap-1.5" id="k-bars" aria-hidden="true"></div>
+              <div class="flex flex-wrap gap-1.5 items-center">
+                <span class="text-sm text-ink-sub mr-1">SCENE</span>
+                <div id="k-scenes" class="flex flex-wrap gap-1.5"></div>
+              </div>
+              <p id="k-status" class="text-[15px] text-ink-soft" aria-live="polite">KARMA가 꺼져 있어요. <b>ON/OFF</b>부터 눌러 보세요.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid lg:grid-cols-2 gap-6">
+          <div id="karma-start" class="p-6 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3.5">
+            <h3 class="text-lg font-bold">버튼 하나로 반주 시작</h3>
+            <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><span class="kbd">PROG</span>에서 Program을 골라요. <span class="text-ink-sub text-sm">KARMA <span class="kbd kbd-o">ON/OFF</span> LED가 저절로 켜지는 Program은 KARMA용으로 준비된 소리예요.</span></span></div>
+            <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">LED가 꺼져 있으면 <span class="kbd kbd-o">ON/OFF</span>를 눌러 켜요</span></div>
+            <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">건반에서 화음을 누르면 패턴이 시작돼요</span></div>
+            <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5"><span class="kbd kbd-o">LATCH</span>를 켜면 손을 떼도 계속 연주돼요</span></div>
+            <div class="flex items-start gap-3"><span class="num">5</span><span class="pt-0.5"><span class="kbd">TEMPO</span> 노브나 <span class="kbd">TAP TEMPO</span>로 빠르기를 맞춰요 <span class="text-ink-sub text-sm">(40~300)</span></span></div>
+          </div>
+
+          <div id="karma-controls" class="p-6 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3.5">
+            <h3 class="text-lg font-bold">패턴 바꾸기 · 저장하기</h3>
+            <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">CONTROL ASSIGN에서 <span class="kbd kbd-o">RT KNOBS/KARMA</span>를 눌러요. 슬라이더 · 스위치가 KARMA 조절용으로 바뀌어요.</span></div>
+            <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">KARMA 슬라이더 1~8 · 스위치 1~8을 움직이면 패턴이 바로 바뀌어요</span></div>
+            <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5"><b>SCENE 1~8</b>을 누르면 미리 저장된 슬라이더 · 스위치 설정으로 한 번에 바뀌어요</span></div>
+            <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">마음에 들면 <b>Write Program</b>. 슬라이더 · 스위치 상태도 함께 저장돼요.</span></div>
+            <p class="text-sm text-ink-sub">Program에서는 KARMA 모듈 1개, Combination · Sequencer에서는 최대 4개를 써요. <span class="kbd kbd-o">MODULE CONTROL</span>로 조절할 모듈을 골라요.</p>
+          </div>
+        </div>
+
+        <div class="mt-6 grid lg:grid-cols-2 gap-6">
+          <div id="drumtrack" class="p-6 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3">
+            <h3 class="text-lg font-bold">드럼까지 함께: Drum Track</h3>
+            <p class="text-[15px] text-ink-soft"><span class="kbd">DRUM TRACK</span> 버튼은 내장 드럼 머신을 켜고 꺼요.</p>
+            <ul class="flex flex-col gap-2 text-[15px] text-ink-soft">
+              <li class="flex gap-2.5 items-center"><span class="w-2.5 h-2.5 rounded-full led-b flex-none"></span><span><b>LED가 계속 켜짐</b> → 바로 드럼이 시작돼요</span></li>
+              <li class="flex gap-2.5 items-center"><span class="w-2.5 h-2.5 rounded-full led-b led-blink flex-none"></span><span><b>LED가 깜빡임</b> → 건반을 치는 순간 시작돼요</span></li>
+            </ul>
+            <p class="text-sm text-ink-sub"><b class="text-ink-soft">LINKED</b> LED와 KARMA ON/OFF가 함께 켜져 있으면 KARMA와 드럼이 같이 시작 · 정지해요.</p>
+          </div>
+
+          <div id="arp" class="p-6 rounded-2xl border border-led-orange/45 bg-gradient-to-b from-[#2A1F14] to-[#17120D] flex flex-col gap-3">
+            <h3 class="text-lg font-bold text-led-orange-soft">'아르페지에이터'는 어디 있나요?</h3>
+            <p class="text-[15px] text-[#E6DACB]">크로노스에는 일반 신스 같은 <b>별도 아르페지에이터 버튼이 없어요.</b> KARMA가 아르페지오를 포함해 드럼 그루브, 프레이즈까지 만들어요.</p>
+            <p class="text-[15px] text-[#E6DACB]">단, <b>PolysixEX</b> 엔진 Program에는 원래 Polysix처럼 <b>자체 아르페지에이터</b>(Range · Mode · Latch)가 들어 있어요.</p>
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-wrap justify-between gap-3">
+          <button type="button" data-goto="3" class="min-h-[48px] px-5 rounded-[10px] bg-metal-600 border border-[#343A42] text-ink-soft font-bold hover:border-led-blue">← 이전: 합주 · 공연 준비</button>
+          <button type="button" data-goto="5" class="min-h-[48px] px-6 rounded-[10px] bg-led-blue text-[#04141F] font-bold shadow-[0_0_20px_rgba(61,184,255,.45)] hover:brightness-110">다음 단계: 문제 해결 FAQ →</button>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           STEP 5 · FAQ
+           ===================================================== -->
+      <section id="step-5" role="tabpanel" aria-labelledby="tab-5" class="tab-panel pt-8 hidden">
+        <div class="flex flex-col gap-3">
+          <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">STEP 5 · 핵심</div>
+          <h2 class="text-2xl sm:text-[30px] font-bold leading-snug tracking-tight">문제 대부분은 볼륨 · 저장 · 설정 세 가지에서 풀려요</h2>
+          <p class="text-ink-soft">증상을 눌러 해결 순서를 확인하세요. 위에서부터 차례로 점검하면 돼요.</p>
+        </div>
+
+        <div class="mt-6 flex flex-wrap gap-2" id="faq-filters" role="group" aria-label="FAQ 분류"></div>
+        <div id="faq-list" class="mt-4 flex flex-col gap-3"></div>
+
+        <div class="mt-10 flex justify-start">
+          <button type="button" data-goto="4" class="min-h-[48px] px-5 rounded-[10px] bg-metal-600 border border-[#343A42] text-ink-soft font-bold hover:border-led-blue">← 이전: KARMA</button>
+        </div>
+      </section>
+
+      </main>
+
+      <footer class="mt-16 pt-6 border-t border-line text-[13px] text-ink-sub flex flex-wrap gap-3 justify-between">
+        <span>비공식 학습 가이드 · KORG KRONOS 시스템 소프트웨어 v3.1 매뉴얼(Operation Guide · Parameter Guide)을 바탕으로 정리했어요.</span>
+        <span>자세한 내용은 Korg 공식 매뉴얼을 확인하세요. KORG, KRONOS, KARMA는 각 소유자의 상표예요.</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="wood wood-r hidden md:block w-7 flex-none" aria-hidden="true"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  /* ---------------- 탭 ---------------- */
+  const tabs = $$('.tab-btn');
+  function showTab(n, opts = {}) {
+    n = String(n);
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === n)));
+    $$('.tab-panel').forEach((p) => p.classList.toggle('hidden', p.id !== 'step-' + n));
+    if (opts.updateHash !== false) {
+      try { history.replaceState(null, '', '#step-' + n); } catch (e) { location.hash = 'step-' + n; }
+    }
+    if (opts.scroll !== false) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  tabs.forEach((t) => t.addEventListener('click', () => showTab(t.dataset.tab)));
+  $('[role="tablist"]').addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0) return;
+    let j = null;
+    if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+    if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+    if (j !== null) { e.preventDefault(); tabs[j].focus(); showTab(tabs[j].dataset.tab, { scroll: false }); }
+  });
+  $$('[data-goto]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.goto)));
+  function fromHash() {
+    const m = /^#step-([1-5])$/.exec(location.hash);
+    showTab(m ? m[1] : '1', { updateHash: false, scroll: false });
+  }
+  window.addEventListener('hashchange', fromHash);
+
+  /* ---------------- 하드웨어 다이어그램 ---------------- */
+  const knobRot = [-120, -60, 0, 40, 90, -30, 60, 120];
+  $('#hw-knobs').innerHTML = knobRot.map((r) =>
+    `<div class="knob w-6 h-6"><div style="position:absolute;left:10px;top:2px;width:2px;height:8px;border-radius:1px;background:#FF9A3C;transform-origin:50% 9px;transform:rotate(${r}deg)"></div></div>`).join('');
+  $('#hw-faders').innerHTML = [10, 38, 24, 4, 56, 30, 18, 46, 12].map((t) =>
+    `<div class="fader-track"><div class="fader-cap" style="top:${t}px"></div></div>`).join('');
+  const lit = [0, 2, 5, 9, 12];
+  $('#hw-switches').innerHTML = Array.from({ length: 16 }, (_, i) => {
+    const on = lit.includes(i), o = i >= 8;
+    const led = on ? (o ? 'background:#FF9A3C;box-shadow:0 0 6px 1px rgba(255,154,60,.8)' : 'background:#3DB8FF;box-shadow:0 0 6px 1px rgba(61,184,255,.8)') : 'background:#2F343A';
+    return `<div style="position:relative;height:12px;border-radius:2px;background:#23262B;border:1px solid #3A3F46"><div style="position:absolute;top:-6px;left:50%;margin-left:-4px;width:8px;height:3px;border-radius:1px;${led}"></div></div>`;
+  }).join('');
+  $('#hw-keypad').innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map((k) => `<div class="hw-pad">${k}</div>`).join('');
+
+  const HW = {
+    1: { t: '연주 컨트롤러 · 조이스틱 · 리본 · SW1/SW2 · 벡터 조이스틱', d: '<b>조이스틱</b>은 음을 휘게(피치 벤드) 하거나 떨림(모듈레이션)을 줘요. <b>리본</b>은 손가락으로 쓸어서 표현을 더하고, <b>SW1/SW2</b>는 소리마다 정해진 기능을 켜고 꺼요. <b>벡터 조이스틱</b>은 소리 요소들의 섞임이나 이펙트를 움직여요. 소리가 갑자기 작아졌다면 벡터 조이스틱을 움직여 보세요.' },
+    2: { t: '컨트롤 서피스 (슬라이더 9 · 노브 8 · 스위치 16)', d: '믹서처럼 생겼지만 하는 일이 여러 가지예요. <span class="kbd">CONTROL ASSIGN</span> 버튼으로 역할을 바꿔요. <span class="kbd">TIMBRE/TRACK</span> = 음량 · 팬 믹스, <span class="kbd kbd-o">RT KNOBS/KARMA</span> = 노브로 음색 조절 · 슬라이더로 KARMA 조절, <span class="kbd">TONE ADJ/EQ</span> = 음색 편집(Set List에서는 9밴드 EQ).' },
+    3: { t: 'KARMA · Drum Track · Tempo', d: '<span class="kbd kbd-o">ON/OFF</span>로 KARMA 자동 연주를 켜고, <span class="kbd kbd-o">LATCH</span>를 켜면 손을 떼도 계속 연주돼요. <span class="kbd">DRUM TRACK</span>은 내장 드럼 머신이에요. LED가 깜빡이면 건반을 칠 때 시작돼요. 템포는 <span class="kbd">TEMPO</span> 노브나 <span class="kbd">TAP TEMPO</span>로 맞춰요. 자세한 건 4단계에서!' },
+    4: { t: 'TouchView 터치스크린', d: '거의 모든 설정을 손가락으로 누르고 끌어서 바꿔요. Program 화면의 <b>Quick Layer · Quick Split</b> 버튼으로 음색을 합치거나 나눌 수 있어요. 터치 위치가 어긋나면 5단계 FAQ의 <b>화면 터치 보정</b>을 보세요.' },
+    5: { t: '모드 버튼 · 데이터 입력', d: '<span class="kbd kbd-o">SET LIST</span> <span class="kbd">PROG</span> <span class="kbd">COMBI</span> <span class="kbd">SEQ</span> 등으로 모드를 옮겨요. <b>VALUE 다이얼</b>과 숫자 키로 값을 입력하고, <span class="kbd">ENTER</span>로 확정, <span class="kbd">EXIT</span>으로 빠져나와요. <span class="kbd">ENTER</span> + <span class="kbd">0</span>은 Write(저장) 단축키예요.' }
+  };
+  const zones = $$('.hw-zone');
+  zones.forEach((z) => z.addEventListener('click', () => {
+    zones.forEach((o) => o.setAttribute('aria-pressed', String(o === z)));
+    const h = HW[z.dataset.hw];
+    $('#hw-info').innerHTML = `<div class="flex items-start gap-3"><span class="num num-o">${z.dataset.hw}</span><div><h4 class="font-bold text-[17px]">${h.t}</h4><p class="mt-1.5 text-[15px] text-ink-soft">${h.d}</p></div></div>`;
+  }));
+
+  /* ---------------- 저장(Write) 체크리스트 ---------------- */
+  const WRITE = {
+    prog: {
+      label: 'Program · Combination',
+      steps: [
+        '<span class="kbd">GLOBAL</span> → Basic Setup에서 <b>Memory Protect</b>의 Program/Combination 체크가 꺼져 있는지 확인 (처음 한 번만)',
+        '저장할 Program 또는 Combination 화면으로 돌아오기',
+        '오른쪽 위 페이지 메뉴에서 <b>Write Program</b> / <b>Write Combination</b> 선택 <span class="text-ink-sub">(단축키: <span class="kbd">ENTER</span> + <span class="kbd">0</span>)</span>',
+        '이름을 바꾸려면 텍스트 편집 버튼을 눌러 입력 → OK',
+        '<b>Category</b>와 <b>Sub Category</b> 고르기 (나중에 찾기 쉬워요)',
+        '<b>To</b>에서 저장할 뱅크 · 번호 정하기 <span class="text-ink-sub">— 기존 소리를 덮어쓰지 않게 빈 자리(USER 뱅크 등)를 추천</span>',
+        '<b>OK</b> → "Are you sure?"에서 <b>OK</b> 한 번 더',
+        '저장 후 <b>약 10초</b>는 전원을 끄지 않기'
+      ]
+    },
+    setlist: {
+      label: 'Set List',
+      steps: [
+        '<span class="kbd kbd-o">SET LIST</span> 모드에서 저장할 Set List 열기',
+        '페이지 메뉴에서 <b>Write Set List</b> 선택 <span class="text-ink-sub">(단축키: <span class="kbd">ENTER</span> + <span class="kbd">0</span>)</span>',
+        '<b>T</b> 버튼으로 Set List 이름 입력 → OK',
+        '아래 <b>To</b>에서 저장할 Set List 번호 고르기',
+        '<b>OK</b> → 확인창에서 <b>OK</b> 한 번 더',
+        '노브로 바꾼 음색도 남기려면 페이지 메뉴의 <b>Update Program / Update Combination</b>도 실행'
+      ]
+    },
+    global: {
+      label: 'Global 설정',
+      steps: [
+        '<span class="kbd">GLOBAL</span>에서 풋스위치 · 페달 등 원하는 설정 바꾸기',
+        '페이지 메뉴에서 <b>Write Global Setting</b> 선택',
+        '<b>OK</b> → 확인창에서 <b>OK</b> 한 번 더',
+        '저장 후 <b>약 10초</b>는 전원을 끄지 않기'
+      ]
+    }
+  };
+  let writeKind = 'prog';
+  const checked = { prog: new Set(), setlist: new Set(), global: new Set() };
+  const kindWrap = $('#write-kinds');
+  kindWrap.innerHTML = Object.entries(WRITE).map(([k, v]) =>
+    `<button type="button" role="tab" data-kind="${k}" class="w-kind min-h-[40px] px-4 rounded-full border text-sm font-bold">${v.label}</button>`).join('');
+  function renderWrite() {
+    $$('.w-kind', kindWrap).forEach((b) => {
+      const on = b.dataset.kind === writeKind;
+      b.setAttribute('aria-selected', String(on));
+      b.className = 'w-kind min-h-[40px] px-4 rounded-full border text-sm font-bold ' + (on ? 'bg-led-blue border-led-blue text-[#04141F]' : 'bg-metal-600 border-[#343A42] text-ink-soft hover:border-led-blue');
+    });
+    const st = WRITE[writeKind].steps, set = checked[writeKind];
+    $('#write-list').innerHTML = st.map((s, i) => {
+      const on = set.has(i);
+      const isNext = !on && [...Array(i).keys()].every((j) => set.has(j));
+      const box = on ? 'bg-led-blue/[.06] border-led-blue/35' : (isNext ? 'bg-[#12293A] border-led-blue' : 'bg-[#181B1F] border-line');
+      return `<li><label class="chk flex items-start gap-3.5 p-3.5 rounded-xl border ${box} cursor-pointer transition">
+        <input type="checkbox" data-i="${i}" ${on ? 'checked' : ''} aria-label="${i + 1}단계 완료">
+        <span class="font-mono font-bold text-sm mt-0.5 ${on || isNext ? 'text-led-blue' : 'text-ink-sub'}">${String(i + 1).padStart(2, '0')}</span>
+        <span class="chk-text text-[15px] leading-relaxed">${s}</span></label></li>`;
+    }).join('');
+    const n = set.size, total = st.length;
+    $('#write-bar').style.width = (n / total * 100) + '%';
+    $('#write-count').textContent = n + ' / ' + total;
+    $('#write-done').classList.toggle('hidden', n !== total);
+  }
+  kindWrap.addEventListener('click', (e) => { const b = e.target.closest('.w-kind'); if (b) { writeKind = b.dataset.kind; renderWrite(); } });
+  $('#write-list').addEventListener('change', (e) => {
+    const i = Number(e.target.dataset.i), set = checked[writeKind];
+    e.target.checked ? set.add(i) : set.delete(i);
+    renderWrite();
+    const el = $(`#write-list input[data-i="${i}"]`); if (el) el.focus();
+  });
+  $('#write-reset').addEventListener('click', () => { checked[writeKind].clear(); renderWrite(); });
+  renderWrite();
+
+  /* ---------------- 9개 엔진 ---------------- */
+  const ENGINES = [
+    { name: 'SGX-2', kind: 'piano', tag: '어쿠스틱 피아노', line: '최상급 어쿠스틱 피아노', when: '그랜드 피아노 소리로 연주할 때', v: 100, core: true },
+    { name: 'EP-1', kind: 'piano', tag: '전기 피아노', line: '클래식 전기 피아노 6종을 재현', when: '로즈 · 와일리처 같은 따뜻한 건반 소리가 필요할 때', v: 104, core: true },
+    { name: 'AL-1', kind: 'synth', tag: '아날로그 모델링 신스', line: '현대적인 버추얼 아날로그 신스', when: '리드 · 패드 · 베이스 신스 소리를 쓸 때', v: 80, core: true },
+    { name: 'HD-1', kind: 'pcm', tag: 'PCM 샘플', line: '실제 악기 샘플로 만드는 기본 엔진', when: '스트링 · 브라스 · 드럼 등 다양한 소리가 필요할 때', v: 140, core: false },
+    { name: 'CX-3', kind: 'organ', tag: '톤휠 오르간', line: '드로바를 직접 만지는 톤휠 오르간', when: '해먼드 스타일 오르간을 연주할 때', v: 200, core: false },
+    { name: 'MS-20EX', kind: 'synth', tag: '아날로그 모델링 신스', line: '거칠고 공격적인 패치 케이블 신스', when: '개성 강한 베이스 · 리드가 필요할 때', v: 40, core: false },
+    { name: 'PolysixEX', kind: 'synth', tag: '아날로그 모델링 신스', line: '풍성하고 쓰기 쉬운 폴리 신스', when: '코러스가 어우러진 넓은 패드가 필요할 때 (자체 아르페지에이터 내장)', v: 180, core: false },
+    { name: 'STR-1', kind: 'pcm', tag: '현 물리 모델링', line: '현을 뜯는 소리를 물리 모델링', when: '기타 · 하프처럼 튕기는 소리를 만들 때', v: 40, core: false },
+    { name: 'MOD-7', kind: 'synth', tag: 'VPM 신스', line: '파형을 비틀어 만드는 VPM(FM 계열) 신스', when: '맑고 금속성 있는 독특한 소리가 필요할 때', v: 52, core: false }
+  ];
+  const EF = [['all', '전체'], ['piano', '피아노'], ['organ', '오르간'], ['synth', '신스'], ['pcm', '샘플 · 모델링']];
+  let engFilter = 'all', engFocus = null;
+  function renderEngines() {
+    $('#engine-filters').innerHTML = EF.map(([k, l]) => {
+      const on = k === engFilter;
+      return `<button type="button" data-f="${k}" aria-pressed="${on}" class="min-h-[40px] px-4 rounded-full border text-sm font-medium ${on ? 'bg-led-blue border-led-blue text-[#04141F]' : 'bg-metal-600 border-[#343A42] text-ink-soft hover:border-led-blue'}">${l}</button>`;
+    }).join('');
+    $('#engine-grid').innerHTML = ENGINES.filter((e) => engFilter === 'all' || e.kind === engFilter).map((e) => {
+      const hl = engFocus === e.name;
+      const cls = hl ? 'border-led-orange shadow-[0_0_0_1px_#FF9A3C,0_0_24px_rgba(255,154,60,.25)]' : (e.core ? 'border-led-blue/50' : 'border-line');
+      const bg = e.core ? 'bg-gradient-to-b from-[#1B2630] to-[#121417]' : 'bg-gradient-to-b from-[#1A1D21] to-[#121417]';
+      return `<article id="engine-${e.name}" class="rounded-2xl p-5 flex flex-col gap-2.5 border ${cls} ${bg} transition">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">${e.tag}</span>
+          ${e.core ? '<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-led-orange text-[#1A1004]">입문 추천</span>' : ''}
+        </div>
+        <h3 class="font-display text-[26px] font-bold tracking-tight">${e.name}</h3>
+        <p class="font-medium text-[#E3E6EA]">${e.line}</p>
+        <p class="text-sm text-ink-sub">이럴 때 → ${e.when}</p>
+        <div class="mt-auto pt-2">
+          <div class="flex justify-between font-mono text-[11px] text-[#9AA1AA] mb-1.5"><span>동시 발음 수(최대)</span><span>${e.v}음</span></div>
+          <div class="h-1.5 rounded bg-metal-500"><div class="h-1.5 rounded bg-gradient-to-r from-[#1E8CC8] to-led-blue shadow-[0_0_8px_rgba(61,184,255,.5)]" style="width:${Math.round(e.v / 200 * 100)}%"></div></div>
+        </div>
+      </article>`;
+    }).join('');
+  }
+  $('#engine-filters').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { engFilter = b.dataset.f; engFocus = null; renderEngines(); } });
+  $$('.pick').forEach((b) => b.addEventListener('click', () => {
+    engFilter = 'all'; engFocus = b.dataset.engine; renderEngines();
+    const el = $('#engine-' + CSS.escape(engFocus)); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+  renderEngines();
+
+  /* ---------------- 레이어 / 스플릿 ---------------- */
+  const WHITE = 22; // 약 3옥타브
+  const blackAfter = [0, 1, 3, 4, 5]; // C D F G A 뒤
+  function buildKeys() {
+    const wrap = $('#ls-keys');
+    let html = '';
+    for (let i = 0; i < WHITE; i++) html += `<div class="wkey" data-w="${i}"></div>`;
+    for (let i = 0; i < WHITE - 1; i++) {
+      if (blackAfter.includes(i % 7)) html += `<div class="bkey" style="left:calc(${(i + 1) / WHITE * 100}% - 1.6%)"></div>`;
+    }
+    html += '<div id="ls-point" class="hidden absolute -top-1 bottom-0 w-0.5 bg-led-orange shadow-[0_0_10px_#FF9A3C] z-10"></div>';
+    wrap.innerHTML = html;
+  }
+  function setLS(mode) {
+    const layer = mode === 'layer';
+    $$('.ls-btn').forEach((b) => {
+      const on = (b.id === 'ls-layer') === layer;
+      b.setAttribute('aria-pressed', String(on));
+      b.className = 'ls-btn min-h-[40px] px-4 rounded-full border text-sm font-bold ' + (on ? 'bg-led-blue border-led-blue text-[#04141F]' : 'bg-metal-600 border-[#343A42] text-ink-soft');
+    });
+    const splitAt = 8;
+    $$('.wkey').forEach((k) => {
+      const i = Number(k.dataset.w);
+      k.style.background = layer
+        ? 'linear-gradient(180deg, #F2D2B0 0 50%, #CDE9FA 50% 100%)'
+        : (i < splitAt ? '#CDE9FA' : '#F2D2B0');
+    });
+    const p = $('#ls-point');
+    p.classList.toggle('hidden', layer);
+    p.style.left = (splitAt / WHITE * 100) + '%';
+    $('#ls-legend').innerHTML = layer
+      ? '<span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-[#F2D2B0]"></span>피아노</span><span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-[#CDE9FA]"></span>스트링</span><span class="text-ink-sub">→ 모든 건반에서 둘 다 울려요</span>'
+      : '<span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-[#CDE9FA]"></span>왼손: 베이스</span><span class="flex items-center gap-2"><span class="w-0.5 h-4 bg-led-orange"></span>Split Point</span><span class="flex items-center gap-2"><span class="w-3.5 h-3.5 rounded bg-[#F2D2B0]"></span>오른손: 피아노</span>';
+    $('#ls-desc').innerHTML = layer
+      ? '<b>레이어</b>는 건반 하나를 누르면 두 소리가 <b>동시에</b> 나는 거예요. 피아노 + 스트링처럼 소리를 두껍게 만들 때 써요. → <b>Quick Layer</b>'
+      : '<b>스플릿</b>은 건반을 <b>나눠서</b> 왼쪽 · 오른쪽에 다른 소리를 두는 거예요. 왼손 베이스 + 오른손 피아노가 대표적이에요. → <b>Quick Split</b>';
+  }
+  buildKeys();
+  $('#ls-layer').addEventListener('click', () => setLS('layer'));
+  $('#ls-split').addEventListener('click', () => setLS('split'));
+  setLS('layer');
+
+  /* Set List 미니 화면 */
+  const SLOTS = ['1곡 · 오프닝 패드', '2곡 · 록 오르간', '3곡 · 발라드 피아노 + 스트링', '4곡 · 펑크 EP', '5곡 · 신스 리드', '6곡 · 브라스 섹션', '7곡 · 어쿠스틱 피아노', '8곡 · 앙코르'];
+  $('#sl-slots').innerHTML = SLOTS.map((s, i) =>
+    `<div class="rounded-md px-2 py-2 text-[11px] leading-tight min-h-[44px] border ${i === 2 ? 'bg-led-orange text-[#1A1004] border-led-orange font-bold' : 'bg-[#0C1A24] border-[#1E3A4D] text-[#BFD3E0]'}"><span class="font-mono opacity-70">${String(i).padStart(3, '0')}</span><br>${s}</div>`).join('');
+
+  /* ---------------- KARMA 미니 시뮬레이터 ---------------- */
+  const SCENES = [
+    [1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0],
+    [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0],
+    [1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 1, 1, 0, 1, 1, 1],
+    [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0],
+    [1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1, 1, 0, 1],
+    [1, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0, 1, 0, 1],
+    [1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0]
+  ];
+  const HEIGHT = [30, 55, 80, 100, 80, 55, 30, 55, 80, 100, 80, 55, 30, 55, 80, 100];
+  const k = { on: false, latch: false, held: false, scene: 0, step: 0, timer: null, bpm: 120 };
+  $('#k-bars').innerHTML = HEIGHT.map((h) => `<div class="flex-1 h-full flex items-end"><div class="bar" style="height:${h}%"></div></div>`).join('');
+  $('#k-scenes').innerHTML = SCENES.map((_, i) => `<button type="button" data-s="${i}" class="k-scene w-11 h-11 rounded-md font-mono text-sm font-bold border">${i + 1}</button>`).join('');
+  const bars = $$('#k-bars .bar');
+  function playing() { return k.on && (k.held || k.latch); }
+  function kRender() {
+    const setBtn = (el, on, orange) => {
+      el.setAttribute('aria-pressed', String(on));
+      el.querySelector('.k-led').className = 'k-led w-2.5 h-2.5 rounded-full ' + (on ? (orange ? 'led-o' : 'led-b') : 'led-off');
+    };
+    setBtn($('#k-on'), k.on, true);
+    setBtn($('#k-latch'), k.latch, true);
+    $$('.k-scene').forEach((b) => {
+      const on = Number(b.dataset.s) === k.scene;
+      b.className = 'k-scene w-11 h-11 rounded-md font-mono text-sm font-bold border ' + (on ? 'bg-led-orange text-[#1A1004] border-led-orange' : 'bg-metal-500 text-ink-soft border-[#3A3F46]');
+      b.setAttribute('aria-pressed', String(on));
+    });
+    let msg;
+    if (!k.on) msg = 'KARMA가 꺼져 있어요. <b>ON/OFF</b>부터 눌러 보세요.';
+    else if (playing()) msg = k.latch && !k.held ? '<b>LATCH</b> 덕분에 손을 떼도 계속 연주 중! SCENE 버튼으로 패턴을 바꿔 보세요.' : '연주 중이에요. 손을 떼면 멈춰요. <b>LATCH</b>를 켜면 계속돼요.';
+    else msg = 'KARMA가 켜졌어요. 이제 <b>화음 누르기</b>를 꾹 눌러 보세요.';
+    $('#k-status').innerHTML = msg;
+    if (playing() && !k.timer) kStart();
+    if (!playing() && k.timer) kStop();
+  }
+  function tick() {
+    const pat = SCENES[k.scene];
+    bars.forEach((b, i) => b.classList.toggle('on', i === k.step && pat[i] === 1));
+    k.step = (k.step + 1) % 16;
+  }
+  function kStart() { k.step = 0; tick(); k.timer = setInterval(tick, 60000 / k.bpm / 4); }
+  function kStop() { clearInterval(k.timer); k.timer = null; bars.forEach((b) => b.classList.remove('on')); }
+  $('#k-on').addEventListener('click', () => { k.on = !k.on; kRender(); });
+  $('#k-latch').addEventListener('click', () => { k.latch = !k.latch; kRender(); });
+  const hold = $('#k-hold');
+  const press = (e) => { e.preventDefault(); k.held = true; hold.classList.add('bg-led-blue/30'); kRender(); };
+  const release = () => { if (!k.held) return; k.held = false; hold.classList.remove('bg-led-blue/30'); kRender(); };
+  hold.addEventListener('pointerdown', press);
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach((ev) => hold.addEventListener(ev, release));
+  hold.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !k.held) press(e); });
+  hold.addEventListener('keyup', (e) => { if (e.key === ' ' || e.key === 'Enter') release(); });
+  $('#k-scenes').addEventListener('click', (e) => { const b = e.target.closest('.k-scene'); if (b) { k.scene = Number(b.dataset.s); kRender(); } });
+  $('#k-tempo').addEventListener('input', (e) => {
+    k.bpm = Number(e.target.value); $('#k-bpm').textContent = k.bpm;
+    if (k.timer) { clearInterval(k.timer); k.timer = setInterval(tick, 60000 / k.bpm / 4); }
+  });
+  kRender();
+
+  /* ---------------- FAQ ---------------- */
+  const FAQ = [
+    { id: 'faq-nosound', cat: 'sound', q: '소리가 안 나요', a: '위에서부터 순서대로 확인하세요.', steps: [
+      '<span class="kbd">MAIN VOLUME</span> 노브가 올라가 있나요? 앰프 · 스피커 전원과 볼륨도 확인',
+      '컨트롤 서피스의 <b>MASTER</b> 슬라이더가 올라가 있나요?',
+      '<b>벡터 조이스틱</b>이 음량을 줄이고 있을 수 있어요. 움직여 보세요',
+      '<span class="kbd">GLOBAL</span> → P1: MIDI에서 <b>Local Control On</b>이 체크되어 있나요?',
+      'Combination에서 특정 소리만 안 나면 그 Timbre의 <b>Play/Mute</b>가 Play인지, <b>Solo</b>가 켜져 있지 않은지 확인 (Solo 버튼이 깜빡이면 Solo 중)',
+      '"Samples Not Loaded" 메시지가 뜨면 필요한 샘플 데이터를 불러와야 해요',
+      'Global의 System Clock이 S/P DIF로 되어 있는데 외부 신호가 없으면 소리가 안 나요'
+    ] },
+    { id: 'faq-touch', cat: 'screen', q: '화면 터치 위치가 어긋나요 (화면 터치 보정)', a: 'Touch Panel Calibration으로 다시 맞추면 돼요.', steps: [
+      '<span class="kbd">GLOBAL</span> → P0: Basic Setup 페이지로 가기',
+      '페이지 메뉴에서 <b>Touch Panel Calibration</b> 선택',
+      '화면 안내에 따라 표시되는 지점을 차례로 누르기',
+      '메뉴조차 누를 수 없다면: <span class="kbd">GLOBAL</span> → <span class="kbd">EXIT</span> 두 번 → <span class="kbd">ENTER</span>를 누른 채 <span class="kbd">3</span>'
+    ] },
+    { id: 'faq-backup', cat: 'data', q: '데이터를 백업하고 싶어요 (USB 저장)', a: 'Disk 모드의 Save All로 소리 · 곡 · 샘플 · KARMA를 한 번에 저장해요.', steps: [
+      'USB 메모리를 연결하고 <span class="kbd">DISK</span>를 눌러 Disk 모드로',
+      '<b>File</b> 탭 → <b>Save</b> 탭으로 이동',
+      '<b>Drive Select</b>에서 USB 드라이브 선택 (필요하면 폴더 열기)',
+      '페이지 메뉴에서 <b>Save All</b> 선택',
+      '텍스트 편집 버튼으로 파일 이름 입력 (모든 파일이 같은 이름을 써요)',
+      '체크 박스는 처음엔 <b>모두 체크된 그대로</b> 두고 OK',
+      '저장이 끝난 뒤 <b>약 10초</b>는 전원을 끄지 않기'
+    ] },
+    { id: 'faq-protect', cat: 'data', q: 'Write(저장)가 안 돼요', a: '대부분 Memory Protect가 켜져 있어서 그래요.', steps: [
+      '<span class="kbd">GLOBAL</span> → Basic Setup의 <b>Basic</b> 탭',
+      '<b>Memory Protect</b>에서 저장하려는 항목(Program, Combination 등) 체크를 끄기',
+      '다시 Write 실행 (1단계의 저장 체크리스트 참고)'
+    ] },
+    { id: 'faq-lost', cat: 'data', q: '껐다 켰더니 편집한 소리가 사라졌어요', a: 'Write하지 않은 편집은 전원을 끄면 원래대로 돌아가요.', steps: [
+      'Program · Combination · Set List · Global은 각각 <b>Write</b>로 저장해야 해요',
+      'Song(시퀀서 곡)과 Sampling 모드의 샘플은 Write가 아니라 <b>Disk 모드에서 저장</b>해야 해요',
+      '샘플은 디스크에 저장한 뒤, 켤 때 자동으로 불러오도록 설정할 수 있어요'
+    ] },
+    { id: 'faq-setlist-knob', cat: 'data', q: 'Set List에서 노브로 바꾼 음색이 저장되지 않아요', a: 'Set List에는 칸 구성과 그래픽 EQ만 저장돼요.', steps: [
+      '노브 · 슬라이더로 바꾼 상태에서 페이지 메뉴를 열기',
+      '<b>Update Program</b> 또는 <b>Update Combination</b> 실행 → 원래 소리에 저장돼요'
+    ] },
+    { id: 'faq-factory', cat: 'data', q: '공장 초기 소리로 되돌리고 싶어요', a: 'PRELOAD.PCG 파일을 불러오면 돼요. 단, 지금 내부 소리는 전부 지워지니 먼저 백업하세요!', steps: [
+      '먼저 <b>Save All</b>로 내 소리 백업 (위 "데이터 백업" 참고)',
+      '<span class="kbd">GLOBAL</span> → Basic Setup에서 <b>Memory Protect</b> 체크 모두 끄기',
+      '<span class="kbd">DISK</span> → File 페이지의 <b>Load</b> 탭 → Drive Select = <b>HDD</b>',
+      '<b>FACTORY</b> 폴더를 열고 <b>PRELOAD.PCG</b> 선택 → Load',
+      '.PCG Contents = <b>All</b>, .KSC Allocation = <b>Clear All</b>로 설정 후 실행'
+    ] },
+    { id: 'faq-blank', cat: 'screen', q: '화면이 어둡거나 아무것도 안 보여요', a: '연주는 되는데 화면만 안 보이면 밝기 문제일 수 있어요.', steps: [
+      '<span class="kbd">GLOBAL</span>을 눌러 LED가 켜지는지 확인 (안 켜지면 재생 · 녹음을 멈추고 <span class="kbd">EXIT</span>을 몇 번 누른 뒤 다시)',
+      '<span class="kbd">EXIT</span> 두 번 → <span class="kbd">ENTER</span>를 누른 채 <span class="kbd">6</span> → LCD Setup 창',
+      'VALUE 슬라이더나 다이얼로 밝기 올리기 → OK',
+      '연주도 안 되고 오류만 뜨면 시스템 복구가 필요할 수 있어요. Korg 서비스에 문의하세요'
+    ] },
+    { id: 'faq-boot', cat: 'power', q: '부팅이 끝나지 않아요', a: '연결된 USB 저장 장치 때문일 수 있어요.', steps: [
+      'USB 장치를 모두 빼기',
+      '전원을 끄고 <b>약 10초</b> 기다린 뒤 다시 켜기',
+      '해결되면 그 USB 장치를 크로노스에서 포맷해서 쓰면 나아질 수 있어요'
+    ] },
+    { id: 'faq-autooff', cat: 'power', q: '가만히 두면 전원이 저절로 꺼져요', a: 'Auto Power-Off 기능이 켜져 있어서예요.', steps: [
+      '<span class="kbd">GLOBAL</span> → P0: Basic Setup 페이지로 가기',
+      '페이지 메뉴에서 <b>Auto Power-Off Setting…</b> 선택',
+      '시간을 늘리거나 <b>Disabled</b>로 바꿔 자동 꺼짐 끄기',
+      '환기가 안 되는 곳에서는 과열 보호로 꺼질 수도 있어요. 통풍을 확인하세요'
+    ] },
+    { id: 'faq-pedal', cat: 'sound', q: '페달을 안 밟았는데 소리가 계속 이어져요', a: '댐퍼 페달 극성(Polarity)이 맞지 않을 때 생겨요.', steps: [
+      '<span class="kbd">GLOBAL</span> → P2: Controllers/Scales에서 <b>Damper Polarity</b>를 페달에 맞게 바꾸기',
+      '하프 댐퍼 페달이면 Basic Setup 메뉴의 <b>Half Damper Calibration</b> 실행',
+      '<b>Write Global Setting</b>으로 저장'
+    ] }
+  ];
+  const FC = [['all', '전체'], ['sound', '소리'], ['screen', '화면'], ['data', '저장 · 백업'], ['power', '전원']];
+  let faqCat = 'all';
+  function renderFaq(openId) {
+    $('#faq-filters').innerHTML = FC.map(([c, l]) => {
+      const on = c === faqCat;
+      return `<button type="button" data-c="${c}" aria-pressed="${on}" class="min-h-[40px] px-4 rounded-full border text-sm font-medium ${on ? 'bg-led-blue border-led-blue text-[#04141F]' : 'bg-metal-600 border-[#343A42] text-ink-soft hover:border-led-blue'}">${l}</button>`;
+    }).join('');
+    $('#faq-list').innerHTML = FAQ.filter((f) => faqCat === 'all' || f.cat === faqCat).map((f) => `
+      <details id="${f.id}" class="group rounded-2xl bg-metal-700 border border-line open:border-led-blue/50" ${openId === f.id ? 'open' : ''}>
+        <summary class="flex items-center gap-3 p-5 min-h-[60px]">
+          <span class="faq-led w-2.5 h-2.5 rounded-full led-off flex-none" aria-hidden="true"></span>
+          <span class="flex-1 font-bold text-[16px]">${f.q}</span>
+          <svg class="chev transition-transform flex-none" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A2A8B0" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="px-5 pb-5 -mt-1">
+          <p class="text-[15px] text-led-blue-soft font-medium mb-3">핵심: ${f.a}</p>
+          <ol class="flex flex-col gap-2.5">${f.steps.map((s, i) => `<li class="flex items-start gap-3"><span class="num" style="width:26px;height:26px;font-size:12px">${i + 1}</span><span class="pt-0.5 text-[15px] text-ink-soft">${s}</span></li>`).join('')}</ol>
+        </div>
+      </details>`).join('');
+  }
+  $('#faq-filters').addEventListener('click', (e) => { const b = e.target.closest('[data-c]'); if (b) { faqCat = b.dataset.c; renderFaq(); } });
+  renderFaq();
+
+  /* ---------------- 실시간 검색 ---------------- */
+  const INDEX = [
+    { tab: 1, id: 'power-on', title: '전원 켜는 순서', desc: 'POWER → 앰프 → MAIN VOLUME', kw: '전원 켜기 부팅 시작 파워 켜는법 power on' },
+    { tab: 1, id: 'power-off', title: '전원 끄는 순서 · 끄기 전 확인', desc: '볼륨 내리기 → 앰프 끄기 → POWER', kw: '전원 끄기 종료 파워 off 꺼짐' },
+    { tab: 1, id: 'modes', title: 'Program / Combination / Sequencer / Set List 차이', desc: '4가지 모드 한눈에', kw: '모드 프로그램 콤비 콤비네이션 시퀀서 세트리스트 차이 mode prog combi seq' },
+    { tab: 1, id: 'panel', title: '앞면 버튼 위치 (조이스틱 · 리본 · 페이더 · KARMA)', desc: '하드웨어 다이어그램', kw: '버튼 위치 패널 조이스틱 리본 페이더 슬라이더 노브 컨트롤 서피스 터치뷰 touchview 다이어그램' },
+    { tab: 1, id: 'write', title: '저장(Write) 순서 체크리스트', desc: 'Memory Protect → Write → OK 두 번', kw: '저장 write 세이브 save 쓰기 저장하기 저장법 메모리 프로텍트' },
+    { tab: 2, id: 'engines', title: '9개 사운드 엔진 카드', desc: 'SGX-2 · EP-1 · AL-1 · HD-1 · CX-3 …', kw: '엔진 음원 사운드엔진 sgx sgx-2 ep-1 al-1 hd-1 cx-3 ms-20 polysix mod-7 str-1 신스 피아노' },
+    { tab: 2, id: 'engine-pick', title: '원하는 소리로 엔진 고르기', desc: '피아노 · 전기 피아노 · 오르간 · 신스', kw: '피아노 소리 오르간 소리 전자 피아노 일렉 로즈 신스 리드 패드 스트링' },
+    { tab: 3, id: 'layer-split', title: '레이어와 스플릿 차이', desc: '겹치기 vs 나누기 그림', kw: '레이어 스플릿 겹치기 나누기 차이' },
+    { tab: 3, id: 'quick-layer', title: 'Quick Layer로 두 음색 겹치기', desc: '피아노 + 스트링 → 새 Combination', kw: '음색 합치기 음색합치기 두 음색 겹치기 레이어 layer 피아노 스트링 섞기' },
+    { tab: 3, id: 'quick-split', title: 'Quick Split으로 건반 나누기', desc: '왼손 베이스 + 오른손 피아노', kw: '건반 나누기 스플릿 split 왼손 오른손 베이스 분할' },
+    { tab: 3, id: 'setlist-add', title: 'Set List 칸에 소리 넣기', desc: 'Edit 페이지 · Add To Set List', kw: '세트리스트 등록 셋리스트 setlist 슬롯 slot 추가 공연 목록' },
+    { tab: 3, id: 'setlist-save', title: 'Set List 저장하기 (Write Set List)', desc: 'ENTER + 0 → 이름 → To → OK', kw: '세트리스트 저장 셋리스트 저장 setlist write 세트리스트저장' },
+    { tab: 3, id: 'footswitch', title: '풋스위치로 다음 곡 넘기기', desc: 'Foot Switch Assign = Program Up', kw: '풋스위치 페달 발 footswitch 전환 다음곡 program up 넘기기' },
+    { tab: 3, id: 'sst', title: 'Smooth Sound Transitions (소리 끊김 방지)', desc: '바꿔도 여운이 자연스럽게', kw: 'sst 끊김 여운 리버브 딜레이 소리 바꿀때' },
+    { tab: 4, id: 'karma-sim', title: 'KARMA 미니 시뮬레이터', desc: '눌러 보며 감 잡기', kw: 'karma 카르마 체험 시뮬 연습' },
+    { tab: 4, id: 'karma-start', title: 'KARMA로 반주 패턴 시작하기', desc: 'ON/OFF → 화음 → LATCH', kw: 'karma 카르마 반주 패턴 자동 반주 아르페지오 latch 래치 템포 tempo' },
+    { tab: 4, id: 'karma-controls', title: 'KARMA 패턴 바꾸기 · SCENE · 저장', desc: 'RT KNOBS/KARMA · 슬라이더 · SCENE 1~8', kw: 'karma 씬 scene 슬라이더 패턴 변경 모듈 module' },
+    { tab: 4, id: 'drumtrack', title: 'Drum Track (내장 드럼 머신)', desc: 'LED 켜짐 · 깜빡임의 의미', kw: '드럼 drum track 드럼트랙 리듬 비트 메트로놈' },
+    { tab: 4, id: 'arp', title: '아르페지에이터는 어디 있나요?', desc: 'KARMA · PolysixEX 아르페지에이터', kw: '아르페지에이터 아르페지오 arp arpeggiator polysix' }
+  ];
+  FAQ.forEach((f) => INDEX.push({ tab: 5, id: f.id, title: f.q, desc: f.a, kw: f.steps.join(' ').replace(/<[^>]+>/g, ' ') + (f.id === 'faq-touch' ? ' 터치 보정 캘리브레이션 calibration 화면터치보정' : '') + (f.id === 'faq-nosound' ? ' 무음 소리안남 음소거' : '') + (f.id === 'faq-backup' ? ' 백업 usb 저장 save all 데이터 보관' : '') + (f.id === 'faq-factory' ? ' 초기화 공장 리셋 reset' : '') }));
+
+  const norm = (s) => String(s).toLowerCase().replace(/[\s·\-_/()]+/g, '');
+  INDEX.forEach((it) => { it._h = norm(it.title + it.desc + it.kw); });
+  const input = $('#search'), box = $('#search-results'), clr = $('#search-clear');
+  let results = [], active = -1;
+  const TABNAME = { 1: '1단계 · 기본', 2: '2단계 · 엔진', 3: '3단계 · 공연 준비', 4: '4단계 · KARMA', 5: '5단계 · FAQ' };
+  function hl(text, q) {
+    const t = esc(text);
+    if (!q) return t;
+    const words = q.trim().split(/\s+/).filter(Boolean).map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+    if (!words.length) return t;
+    return t.replace(new RegExp('(' + words.join('|') + ')', 'gi'), '<mark>$1</mark>');
+  }
+  function search(q) {
+    const raw = q.trim();
+    clr.classList.toggle('hidden', !raw);
+    if (!raw) { closeBox(); return; }
+    const words = raw.split(/\s+/).map(norm).filter(Boolean);
+    const whole = norm(raw);
+    results = INDEX.map((it) => {
+      let score = 0;
+      if (it._h.includes(whole)) score += 10;
+      if (norm(it.title).includes(whole)) score += 5;
+      words.forEach((w) => { if (it._h.includes(w)) score += 2; });
+      const allHit = words.every((w) => it._h.includes(w));
+      return { it, score: allHit || it._h.includes(whole) ? score : 0 };
+    }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 8).map((r) => r.it);
+    active = results.length ? 0 : -1;
+    renderBox(raw);
+  }
+  function renderBox(q) {
+    if (!results.length) {
+      box.innerHTML = `<div class="p-4 text-sm text-ink-sub">"${esc(q)}"에 맞는 내용을 못 찾았어요. 다른 말로 검색해 보세요. 예: 저장, 피아노, 페달</div>`;
+    } else {
+      box.innerHTML = results.map((r, i) => `
+        <button type="button" role="option" id="sr-${i}" data-i="${i}" aria-selected="${i === active}"
+          class="sr w-full text-left flex flex-col gap-0.5 px-4 py-3 border-t border-line first:border-t-0 ${i === active ? 'bg-[#12293A]' : 'hover:bg-metal-600'}">
+          <span class="font-bold text-[15px] text-ink">${hl(r.title, q)}</span>
+          <span class="text-[13px] ${i === active ? 'text-led-blue-soft' : 'text-ink-sub'}">${TABNAME[r.tab]} · ${esc(r.desc)}</span>
+        </button>`).join('');
+    }
+    box.classList.remove('hidden');
+    input.setAttribute('aria-expanded', 'true');
+    input.setAttribute('aria-activedescendant', active >= 0 ? 'sr-' + active : '');
+  }
+  function closeBox() { box.classList.add('hidden'); input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); }
+  function go(it) {
+    closeBox();
+    showTab(it.tab, { scroll: false });
+    if (it.tab === 5) { faqCat = 'all'; renderFaq(it.id); }
+    if (it.id === 'engines' || it.id === 'engine-pick') { engFilter = 'all'; engFocus = null; renderEngines(); }
+    requestAnimationFrame(() => {
+      const el = document.getElementById(it.id);
+      if (!el) return;
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    });
+  }
+  input.addEventListener('input', () => search(input.value));
+  input.addEventListener('focus', () => { if (input.value.trim()) search(input.value); });
+  input.addEventListener('keydown', (e) => {
+    if (box.classList.contains('hidden') && e.key !== 'Escape') return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); if (results.length) { active = (active + 1) % results.length; renderBox(input.value); } }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); if (results.length) { active = (active - 1 + results.length) % results.length; renderBox(input.value); } }
+    else if (e.key === 'Enter') { e.preventDefault(); if (results[active]) go(results[active]); }
+    else if (e.key === 'Escape') { closeBox(); }
+  });
+  box.addEventListener('mousedown', (e) => e.preventDefault());
+  box.addEventListener('click', (e) => { const b = e.target.closest('.sr'); if (b) go(results[Number(b.dataset.i)]); });
+  document.addEventListener('click', (e) => { if (!e.target.closest('#search-results') && e.target !== input) closeBox(); });
+  clr.addEventListener('click', () => { input.value = ''; search(''); input.focus(); });
+  $$('.quick-q').forEach((b) => b.addEventListener('click', () => { input.value = b.textContent.trim(); input.focus(); search(input.value); }));
+
+  fromHash();
+})();
+</script>
+</body>
+</html>
