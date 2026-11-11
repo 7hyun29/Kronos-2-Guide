@@ -632,11 +632,11 @@
           <div class="flex-1 basis-[480px] flex flex-col gap-3.5 p-7 sm:p-8 rounded-[18px] border border-line bg-[radial-gradient(120%_140%_at_0%_0%,rgba(61,184,255,.12),transparent_55%),linear-gradient(180deg,#181B1F,#101214)]">
             <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">STEP 5 · 핵심</div>
             <h2 class="text-2xl sm:text-[30px] font-bold leading-snug tracking-tight">샘플은 Write로 남지 않아요.<br class="hidden sm:block"> 디스크에 저장하고, 켤 때 자동으로 불러오게 하세요</h2>
-            <p class="text-ink-soft">크로노스는 마이크 · 악기 소리나 자기 연주를 녹음(샘플링)해서 새 악기로 쓸 수 있어요. 대신 샘플은 Program처럼 내부 메모리에 Write되지 않아서, 저장과 불러오기만 따로 챙기면 돼요.</p>
+            <p class="text-ink-soft">크로노스는 컴퓨터에서 받은 WAV · SoundFont 같은 샘플을 불러오거나, 마이크 · 악기 소리나 자기 연주를 녹음(샘플링)해서 새 악기로 쓸 수 있어요. 대신 샘플은 Program처럼 내부 메모리에 Write되지 않아서, 저장과 불러오기만 따로 챙기면 돼요.</p>
           </div>
           <div class="flex-1 basis-[320px] p-7 rounded-[18px] border border-led-orange/45 bg-gradient-to-b from-[#2A1F14] to-[#17120D] flex flex-col gap-3">
             <h3 class="text-lg font-bold text-led-orange-soft">이것만 기억하세요</h3>
-            <div class="flex items-start gap-3"><span class="num num-o">1</span><span class="pt-0.5 text-[#E6DACB]">녹음한 샘플은 전원을 끄면 <b>사라져요</b></span></div>
+            <div class="flex items-start gap-3"><span class="num num-o">1</span><span class="pt-0.5 text-[#E6DACB]">불러오거나 녹음한 샘플은 전원을 끄면 <b>사라져요</b></span></div>
             <div class="flex items-start gap-3"><span class="num num-o">2</span><span class="pt-0.5 text-[#E6DACB]"><span class="kbd kbd-o">DISK</span> 모드에서 <b>Save All</b>로 저장해요</span></div>
             <div class="flex items-start gap-3"><span class="num num-o">3</span><span class="pt-0.5 text-[#E6DACB]"><b>KSC Auto-Load</b>로 켤 때마다 자동으로 불러와요</span></div>
             <div class="flex items-start gap-3"><span class="num num-o">4</span><span class="pt-0.5 text-[#E6DACB]"><span class="kbd kbd-o">Samples Not Loaded</span>가 뜨면 <b>Load required samples</b></span></div>
@@ -671,6 +671,82 @@
           </div>
           <div class="mt-4 p-4 rounded-xl bg-led-blue/10 border border-led-blue/40 text-sm text-[#BFE6FF]">
             <b>메모리는 나눠 써요</b> · 샘플용 메모리는 EXs, User Sample Bank, 샘플링이 함께 써요. EXs를 많이 불러올수록 새로 녹음할 공간이 줄어들어요. 샘플링 공간이 부족하면 안 쓰는 EXs를 빼 보세요.
+          </div>
+        </div>
+
+        <!-- 컴퓨터에서 받은 샘플 불러오기 -->
+        <div id="import-samples" class="mt-12">
+          <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">컴퓨터 → 크로노스</div>
+          <h3 class="text-xl font-bold mt-1">컴퓨터에서 받은 샘플 불러와서 쓰기</h3>
+          <p class="text-ink-soft mt-2">핵심: <b>USB 메모리에 복사 → <span class="kbd">DISK</span>에서 Load → 건반에 배치(멀티샘플 · Program) → 저장.</b> SoundFont · Akai 파일은 Program까지 자동으로 만들어져서 더 간단해요.</p>
+
+          <!-- 파일 형식 선택기 -->
+          <div class="mt-5 metal-card rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="font-bold mr-1">내 파일은?</span>
+              <div id="imp-types" class="flex flex-wrap gap-2" role="group" aria-label="파일 형식 고르기"></div>
+            </div>
+            <div id="imp-route" class="mt-4 p-4 rounded-xl bg-metal-950 border border-line" aria-live="polite"></div>
+          </div>
+
+          <div class="mt-5 grid lg:grid-cols-2 gap-6">
+            <div id="import-prepare" class="p-6 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3.5">
+              <div class="flex items-center gap-2"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">A · 컴퓨터에서</span></div>
+              <h4 class="text-lg font-bold">USB 메모리에 옮기기</h4>
+              <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">USB 메모리는 <b>FAT32</b>(4GB 이하는 FAT16도 가능) 형식이어야 읽혀요</span></div>
+              <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">확장자가 <b>.wav / .aif</b>인지 확인 <span class="text-ink-sub text-sm">(다르면 인식이 안 돼요. 크로노스 DISK의 Utility → Rename으로도 바꿀 수 있어요)</span></span></div>
+              <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">폴더 하나에 모아 복사. 폴더 · 파일 이름은 <b>짧게</b> <span class="text-ink-sub text-sm">(전체 경로가 76자를 넘으면 열리지 않아요)</span></span></div>
+              <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">USB를 안전하게 꺼내 크로노스 USB 단자에 꽂기</span></div>
+              <p class="text-sm text-ink-sub"><b class="text-ink-soft">USB가 안 읽히면</b> 크로노스 <span class="kbd">DISK</span>에서 포맷할 수 있어요. 단, 포맷하면 그 USB의 데이터가 <b class="text-led-orange-soft">모두 지워져요.</b> 파일이 많다면 별매 USB 이더넷 어댑터와 <b class="text-ink-soft">FTP</b>로 컴퓨터에서 내부 디스크로 바로 보낼 수도 있어요(<span class="kbd">GLOBAL</span> → Network 페이지).</p>
+            </div>
+
+            <div id="import-load" class="p-6 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3.5">
+              <div class="flex items-center gap-2"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">B · 크로노스에서</span></div>
+              <h4 class="text-lg font-bold">DISK 모드에서 불러오기 (Load)</h4>
+              <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><span class="kbd">GLOBAL</span>의 <b>Memory Protect</b> 체크가 꺼져 있는지 확인</span></div>
+              <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5"><span class="kbd">DISK</span> → <b>File</b> 탭 → <b>Load</b> 탭</span></div>
+              <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5"><b>Drive Select</b>에서 USB 선택 → <b>Open</b>으로 폴더 들어가기</span></div>
+              <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">파일을 골라 <b>Load</b> → OK <span class="text-ink-sub text-sm">(여러 개는 <b>Multiple Select</b>를 체크하고 한 번에)</span></span></div>
+              <p class="text-sm text-ink-sub">WAV · AIFF는 기존 샘플 뒤에 <b class="text-ink-soft">'샘플'로 추가</b>돼요. 아직 건반에 배치된 게 아니라서, 아래 C 단계로 연주할 수 있게 만들어요. 불러오는 중에는 <b class="text-led-orange-soft">USB를 절대 빼지 마세요.</b></p>
+            </div>
+          </div>
+
+          <div class="mt-6 grid lg:grid-cols-2 gap-6">
+            <div id="import-play" class="p-6 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3.5">
+              <div class="flex items-center gap-2"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-led-blue text-[#04141F]">C · WAV / AIFF</span></div>
+              <h4 class="text-lg font-bold">건반으로 연주할 수 있게 만들기</h4>
+              <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><span class="kbd">SAMPLING</span> → <b>P0: Recording</b> 페이지</span></div>
+              <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5"><b>Multisample Select</b> 팝업에서 <b>이름 없는 번호</b>를 눌러 새 멀티샘플 만들기 <span class="text-ink-sub text-sm">(스테레오 파일이면 Stereo 체크)</span></span></div>
+              <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5"><b>Index</b> 001을 고르고, <b>Sample Select</b>에서 방금 불러온 샘플 선택</span></div>
+              <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">건반을 눌러 소리 확인. 샘플이 여러 개면 <b>Create</b>로 Index를 늘려 건반 구역마다 배치해요</span></div>
+              <div class="flex items-start gap-3"><span class="num">5</span><span class="pt-0.5">페이지 메뉴 <b>Convert MS To Program</b> → 이름 · 저장 위치 정하고 실행 → 이제 일반 Program처럼 사용</span></div>
+              <p class="text-sm text-ink-sub">드럼 원샷(킥 · 스네어 등)이라면 Global의 <b class="text-ink-soft">Drum Kit</b>에서 건반마다 드럼 샘플로 지정해 쓸 수도 있어요.</p>
+            </div>
+
+            <div id="import-sf2" class="p-6 rounded-2xl border border-led-orange/45 bg-gradient-to-b from-[#2A1F14] to-[#17120D] flex flex-col gap-3">
+              <div class="flex items-center gap-2"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-led-orange text-[#1A1004]">C · SOUNDFONT / AKAI</span></div>
+              <h4 class="text-lg font-bold text-led-orange-soft">Program까지 자동으로 변환돼요</h4>
+              <div class="flex items-start gap-3"><span class="num num-o">1</span><span class="pt-0.5 text-[#E6DACB]"><b>먼저 Save All로 백업!</b> 지정한 위치부터 기존 Program · Combination을 덮어써요</span></div>
+              <div class="flex items-start gap-3"><span class="num num-o">2</span><span class="pt-0.5 text-[#E6DACB]">DISK의 Load에서 .sf2 파일(또는 Akai Volume · Program)을 골라 <b>Load</b></span></div>
+              <div class="flex items-start gap-3"><span class="num num-o">3</span><span class="pt-0.5 text-[#E6DACB]"><b>Append to: Program / Combination</b>에 만들어질 위치를 지정 <span class="text-[#BDAE9C] text-sm">(빈 USER 뱅크 추천)</span></span></div>
+              <div class="flex items-start gap-3"><span class="num num-o">4</span><span class="pt-0.5 text-[#E6DACB]">Akai는 <b>Advanced Conversion Load</b>를 체크하면 필터 · 엔벨로프 설정까지 Program으로 옮겨져요 → OK</span></div>
+              <p class="text-sm text-[#BDAE9C]">구조가 복잡하면 Program 여러 개와 Combination 1개로 나뉘어 들어와요(최대 16개). 사운드카드 내장 샘플을 쓰는 SoundFont는 제대로 소리 나지 않을 수 있어요.</p>
+            </div>
+          </div>
+
+          <div id="import-save" class="mt-6 p-6 rounded-2xl bg-metal-700 border border-led-blue/50 flex flex-col gap-3">
+            <div class="flex items-center gap-2"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">D · 저장</span><span class="text-sm text-ink-sub">다음에 켰을 때도 쓰려면</span></div>
+            <h4 class="text-lg font-bold">불러온 샘플을 User Sample Bank로 저장</h4>
+            <div class="grid md:grid-cols-2 gap-x-6 gap-y-3">
+              <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><span class="kbd">DISK</span> → <b>Save</b> 페이지 → 저장 위치는 <b>내부 디스크</b> <span class="text-ink-sub text-sm">(User Sample Bank는 내부 SSD에 있어야 해요)</span></span></div>
+              <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">페이지 메뉴 <b>Save Sampling Data</b> → Include = <b>Sampling Mode Data</b>, Options = <b>All</b></span></div>
+              <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">알아보기 쉬운 이름을 넣고 OK → .KSC 파일이 만들어져요</span></div>
+              <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">만든 Program은 <b>Write Program</b>으로 저장하고, 위 <b>KSC Auto-Load</b>에 이 KSC를 등록하면 켤 때마다 자동으로 준비돼요</span></div>
+            </div>
+          </div>
+
+          <div class="mt-4 p-4 rounded-xl bg-led-blue/10 border border-led-blue/40 text-sm text-[#BFE6FF]">
+            <b>안 불러와질 때</b> · <span class="kbd">File contains unsupported data</span>가 뜨면 크로노스가 읽지 못하는 WAV · AIFF 형식이에요. 컴퓨터에서 <b>16비트 또는 24비트 WAV</b>로 다시 저장해 보세요. 8비트 파일은 16비트로 바뀌면서 메모리를 약 2배 써요.
           </div>
         </div>
 
@@ -1078,6 +1154,36 @@
   });
   kRender();
 
+  /* ---------------- 샘플 불러오기: 파일 형식 선택기 ---------------- */
+  const IMP = {
+    wav: { label: 'WAV · AIFF', note: '가장 흔한 형식이에요. 16비트 · 24비트 WAV를 지원해요.',
+      route: ['A · USB에 복사', 'B · DISK에서 Load', 'C · 멀티샘플 만들고 Convert MS To Program', 'D · Save Sampling Data'], target: 'import-play' },
+    sf2: { label: 'SoundFont (.sf2)', note: '불러올 때 Program · Combination까지 자동으로 만들어져요.',
+      route: ['A · USB에 복사', 'Save All로 백업', 'B · DISK에서 Load (Append to 위치 지정)', 'D · Save Sampling Data'], target: 'import-sf2' },
+    akai: { label: 'Akai S1000/S3000', note: 'Volume · Program · Sample 파일을 지원해요. Advanced Conversion Load로 설정까지 변환돼요.',
+      route: ['A · USB에 복사', 'Save All로 백업', 'B · DISK에서 Load (Advanced Conversion Load)', 'D · Save Sampling Data'], target: 'import-sf2' },
+    korg: { label: 'Korg (.KSC · .KMP · .KSF)', note: '크로노스 · Korg 형식이라 변환 없이 그대로 들어와요. .KSC는 연결된 샘플을 한 번에 불러와요.',
+      route: ['A · USB에 복사', 'B · DISK에서 Load', 'KSC는 KSC Auto-Load에 등록'], target: 'ksc-autoload' }
+  };
+  let impSel = 'wav';
+  function renderImp() {
+    $('#imp-types').innerHTML = Object.entries(IMP).map(([k, v]) => {
+      const on = k === impSel;
+      return `<button type="button" data-k="${k}" aria-pressed="${on}" class="min-h-[40px] px-4 rounded-full border text-sm font-bold ${on ? 'bg-led-blue border-led-blue text-[#04141F]' : 'bg-metal-600 border-[#343A42] text-ink-soft hover:border-led-blue'}">${v.label}</button>`;
+    }).join('');
+    const v = IMP[impSel];
+    $('#imp-route').innerHTML = `<p class="text-[15px] text-ink-soft mb-3">${v.note}</p>
+      <div class="flex flex-wrap items-center gap-2">${v.route.map((r, i) => `${i ? '<span class="text-led-blue" aria-hidden="true">→</span>' : ''}<span class="px-3 py-1.5 rounded-lg bg-metal-600 border border-line text-sm font-medium">${r}</span>`).join('')}</div>
+      <button type="button" data-jump="${v.target}" class="mt-3 text-sm font-bold text-led-blue-soft underline underline-offset-4 hover:text-led-blue">자세한 순서 보기 ↓</button>`;
+  }
+  $('#imp-types').addEventListener('click', (e) => { const b = e.target.closest('[data-k]'); if (b) { impSel = b.dataset.k; renderImp(); } });
+  $('#imp-route').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-jump]'); if (!b) return;
+    const el = document.getElementById(b.dataset.jump);
+    if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); }
+  });
+  renderImp();
+
   /* ---------------- FAQ ---------------- */
   const FAQ = [
     { id: 'faq-nosound', cat: 'sound', q: '소리가 안 나요', a: '위에서부터 순서대로 확인하세요.', steps: [
@@ -1142,6 +1248,13 @@
       '시간을 늘리거나 <b>Disabled</b>로 바꿔 자동 꺼짐 끄기',
       '환기가 안 되는 곳에서는 과열 보호로 꺼질 수도 있어요. 통풍을 확인하세요'
     ] },
+    { id: 'faq-import', cat: 'data', q: '컴퓨터에서 받은 WAV가 안 보이거나 안 불러와져요', a: 'USB 형식, 확장자, 파일 형식 순서로 확인하세요.', steps: [
+      'USB 메모리가 <b>FAT32</b>(또는 4GB 이하 FAT16)인지 확인. 안 되면 크로노스 DISK에서 포맷 (데이터가 지워져요)',
+      '파일 확장자가 <b>.wav / .aif</b>인지 확인. 다르면 DISK의 Utility → <b>Rename</b>',
+      '폴더 · 파일 이름이 너무 길면(경로 76자 초과) 짧게 바꾸기',
+      '<b>File contains unsupported data</b>가 뜨면 컴퓨터에서 16비트 또는 24비트 WAV로 다시 저장',
+      '불러왔는데 건반에서 소리가 안 나면 아직 멀티샘플에 배치하지 않은 거예요 → 5단계 "컴퓨터에서 받은 샘플" C 단계'
+    ] },
     { id: 'faq-sampling', cat: 'data', q: '샘플링(녹음)이 안 돼요', a: '입력 설정, 메모리 공간, 시작 방식(Trigger) 순서로 확인하세요.', steps: [
       '뒷면 입력 연결과 MIC/LINE · LEVEL, Sampling P0의 <b>Bus Select · Level</b> 설정 확인',
       '샘플용 메모리가 부족할 수 있어요. 안 쓰는 EXs를 빼거나, 필요 없는 샘플을 지우거나, 디스크에 저장한 뒤 지우기',
@@ -1204,6 +1317,12 @@
     { tab: 5, id: 'resample', title: '리샘플링 (내 연주 · KARMA 녹음)', desc: 'Resample Program Play', kw: '리샘플링 resample 연주 녹음 karma 녹음 바운스' },
     { tab: 5, id: 'sample-save', title: '샘플 저장하기', desc: 'Save All · Save Sample Data', kw: '샘플 저장 save sample data 샘플저장 디스크 usb ksc' },
     { tab: 5, id: 'sample-to-program', title: '샘플을 Program(악기)으로 만들기', desc: 'Convert MS To Program', kw: '샘플 프로그램 변환 convert 멀티샘플 multisample 악기 만들기' },
+    { tab: 5, id: 'import-samples', title: '컴퓨터에서 받은 샘플 불러오기', desc: 'USB → DISK Load → 멀티샘플 → Program', kw: '다운로드 다운받은 샘플 컴퓨터 pc 맥 mac 가져오기 불러오기 임포트 import wav aiff 샘플팩 usb 로드 load' },
+    { tab: 5, id: 'import-prepare', title: 'USB 메모리에 샘플 옮기기 (FAT32)', desc: '형식 · 확장자 · 폴더 이름', kw: 'usb 메모리 fat32 fat16 포맷 확장자 복사 ftp 이더넷 전송' },
+    { tab: 5, id: 'import-load', title: 'DISK 모드에서 WAV · AIFF 불러오기', desc: 'File → Load → Drive Select', kw: 'disk load 로드 불러오기 wav aiff multiple select 여러개' },
+    { tab: 5, id: 'import-play', title: '불러온 WAV를 건반으로 연주하기', desc: '멀티샘플 → Convert MS To Program', kw: 'wav 연주 건반 배치 멀티샘플 index 인덱스 sample select convert 프로그램 만들기 드럼킷' },
+    { tab: 5, id: 'import-sf2', title: 'SoundFont · Akai 불러오기', desc: 'Program · Combination 자동 변환', kw: 'soundfont sf2 사운드폰트 akai 아카이 s1000 s3000 변환 append advanced conversion' },
+    { tab: 5, id: 'import-save', title: '불러온 샘플 저장하기 (User Sample Bank)', desc: 'Save Sampling Data → .KSC', kw: '샘플 저장 user sample bank 유저 뱅크 ksc save sampling data 내부 디스크' },
     { tab: 4, id: 'arp', title: '아르페지에이터는 어디 있나요?', desc: 'KARMA · PolysixEX 아르페지에이터', kw: '아르페지에이터 아르페지오 arp arpeggiator polysix' }
   ];
   FAQ.forEach((f) => INDEX.push({ tab: 6, id: f.id, title: f.q, desc: f.a, kw: f.steps.join(' ').replace(/<[^>]+>/g, ' ') + (f.id === 'faq-touch' ? ' 터치 보정 캘리브레이션 calibration 화면터치보정' : '') + (f.id === 'faq-nosound' ? ' 무음 소리안남 음소거' : '') + (f.id === 'faq-backup' ? ' 백업 usb 저장 save all 데이터 보관' : '') + (f.id === 'faq-factory' ? ' 초기화 공장 리셋 reset' : '') }));

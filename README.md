@@ -11,7 +11,7 @@ KORG KRONOS 2를 처음 쓰는 연주자를 위한 6단계 인터랙티브 학�
 | 2단계 · 9개 사운드 엔진 | SGX-2 · EP-1 · AL-1 등 엔진별 한 줄 요약 카드와 필터 |
 | 3단계 · 합주 · 공연 준비 | Quick Layer / Quick Split, Set List 등록 · 저장, 풋스위치 전환 |
 | 4단계 · KARMA & 아르페지에이터 | KARMA로 반주 패턴 만들기, Drum Track, 미니 시뮬레이터 |
-| 5단계 · 샘플 & 샘플링 | 샘플 종류(ROM · EXs · User Sample Bank), Samples Not Loaded 해결, KSC 자동 로드, 마이크 샘플링 · 리샘플링, 샘플 저장 |
+| 5단계 · 샘플 & 샘플링 | 샘플 종류(ROM · EXs · User Sample Bank), 컴퓨터에서 받은 WAV · AIFF · SoundFont · Akai 불러오기, Samples Not Loaded 해결, KSC 자동 로드, 마이크 샘플링 · 리샘플링, 샘플 저장 |
 | 6단계 · 문제 해결 FAQ | 소리가 안 날 때, 화면 터치 보정, 백업, 샘플링 문제, 공장 초기화 등 |
 
 헤더의 검색창에서 "음색 합치기", "세트리스트 저장", "화면 터치 보정"처럼 하고 싶은 일을 입력하면 해당 내용으로 바로 이동해요.
