@@ -189,8 +189,12 @@
             <span class="tab-num flex-none w-7 h-7 inline-flex items-center justify-center rounded-full font-mono font-bold text-[13px] bg-line text-ink-soft">4</span>
             <span class="text-sm font-bold leading-snug">KARMA &amp; 아르페지에이터</span>
           </button>
-          <button role="tab" id="tab-5" aria-controls="step-5" aria-selected="false" data-tab="5" class="tab-btn flex-1 basis-[180px] min-w-[170px] min-h-[56px] flex items-center gap-3 px-4 rounded-[10px] text-left bg-[#181B1F] border border-line text-[#B7BDC5] transition">
+          <button role="tab" id="tab-5" aria-controls="step-5" aria-selected="false" data-tab="5" class="tab-btn flex-1 basis-[160px] min-w-[150px] min-h-[56px] flex items-center gap-3 px-4 rounded-[10px] text-left bg-[#181B1F] border border-line text-[#B7BDC5] transition">
             <span class="tab-num flex-none w-7 h-7 inline-flex items-center justify-center rounded-full font-mono font-bold text-[13px] bg-line text-ink-soft">5</span>
+            <span class="text-sm font-bold leading-snug">샘플 &amp; 샘플링</span>
+          </button>
+          <button role="tab" id="tab-6" aria-controls="step-6" aria-selected="false" data-tab="6" class="tab-btn flex-1 basis-[160px] min-w-[150px] min-h-[56px] flex items-center gap-3 px-4 rounded-[10px] text-left bg-[#181B1F] border border-line text-[#B7BDC5] transition">
+            <span class="tab-num flex-none w-7 h-7 inline-flex items-center justify-center rounded-full font-mono font-bold text-[13px] bg-line text-ink-soft">6</span>
             <span class="text-sm font-bold leading-snug">문제 해결 FAQ</span>
           </button>
         </div>
@@ -616,16 +620,154 @@
 
         <div class="mt-10 flex flex-wrap justify-between gap-3">
           <button type="button" data-goto="3" class="min-h-[48px] px-5 rounded-[10px] bg-metal-600 border border-[#343A42] text-ink-soft font-bold hover:border-led-blue">← 이전: 합주 · 공연 준비</button>
-          <button type="button" data-goto="5" class="min-h-[48px] px-6 rounded-[10px] bg-led-blue text-[#04141F] font-bold shadow-[0_0_20px_rgba(61,184,255,.45)] hover:brightness-110">다음 단계: 문제 해결 FAQ →</button>
+          <button type="button" data-goto="5" class="min-h-[48px] px-6 rounded-[10px] bg-led-blue text-[#04141F] font-bold shadow-[0_0_20px_rgba(61,184,255,.45)] hover:brightness-110">다음 단계: 샘플 &amp; 샘플링 →</button>
         </div>
       </section>
 
       <!-- =====================================================
-           STEP 5 · FAQ
+           STEP 5 · 샘플 & 샘플링
            ===================================================== -->
       <section id="step-5" role="tabpanel" aria-labelledby="tab-5" class="tab-panel pt-8 hidden">
+        <div class="flex flex-wrap gap-6">
+          <div class="flex-1 basis-[480px] flex flex-col gap-3.5 p-7 sm:p-8 rounded-[18px] border border-line bg-[radial-gradient(120%_140%_at_0%_0%,rgba(61,184,255,.12),transparent_55%),linear-gradient(180deg,#181B1F,#101214)]">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">STEP 5 · 핵심</div>
+            <h2 class="text-2xl sm:text-[30px] font-bold leading-snug tracking-tight">샘플은 Write로 남지 않아요.<br class="hidden sm:block"> 디스크에 저장하고, 켤 때 자동으로 불러오게 하세요</h2>
+            <p class="text-ink-soft">크로노스는 마이크 · 악기 소리나 자기 연주를 녹음(샘플링)해서 새 악기로 쓸 수 있어요. 대신 샘플은 Program처럼 내부 메모리에 Write되지 않아서, 저장과 불러오기만 따로 챙기면 돼요.</p>
+          </div>
+          <div class="flex-1 basis-[320px] p-7 rounded-[18px] border border-led-orange/45 bg-gradient-to-b from-[#2A1F14] to-[#17120D] flex flex-col gap-3">
+            <h3 class="text-lg font-bold text-led-orange-soft">이것만 기억하세요</h3>
+            <div class="flex items-start gap-3"><span class="num num-o">1</span><span class="pt-0.5 text-[#E6DACB]">녹음한 샘플은 전원을 끄면 <b>사라져요</b></span></div>
+            <div class="flex items-start gap-3"><span class="num num-o">2</span><span class="pt-0.5 text-[#E6DACB]"><span class="kbd kbd-o">DISK</span> 모드에서 <b>Save All</b>로 저장해요</span></div>
+            <div class="flex items-start gap-3"><span class="num num-o">3</span><span class="pt-0.5 text-[#E6DACB]"><b>KSC Auto-Load</b>로 켤 때마다 자동으로 불러와요</span></div>
+            <div class="flex items-start gap-3"><span class="num num-o">4</span><span class="pt-0.5 text-[#E6DACB]"><span class="kbd kbd-o">Samples Not Loaded</span>가 뜨면 <b>Load required samples</b></span></div>
+          </div>
+        </div>
+
+        <!-- 샘플 메모리 종류 -->
+        <div id="sample-types" class="mt-10">
+          <h3 class="text-xl font-bold">크로노스 안의 샘플은 4종류</h3>
+          <p class="text-sm text-ink-sub mt-1 mb-4">"샘플(PCM)"은 녹음된 소리 조각이에요. 어디서 왔는지에 따라 이렇게 나뉘어요.</p>
+          <div class="grid gap-4 grid-cols-[repeat(auto-fit,minmax(240px,1fr))]">
+            <div class="metal-card rounded-2xl p-5 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">ROM</span><span class="text-xs text-led-blue-soft font-bold flex items-center gap-1.5"><span class="w-2 h-2 rounded-full led-b"></span>항상 로드</span></div>
+              <h4 class="text-lg font-bold">기본 샘플</h4>
+              <p class="text-[15px] text-ink-soft">기기에 늘 들어 있는 기본 악기 샘플이에요. 신경 쓸 필요 없어요.</p>
+            </div>
+            <div class="metal-card rounded-2xl p-5 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">EXs</span><span class="text-xs text-ink-sub font-bold">골라서 로드</span></div>
+              <h4 class="text-lg font-bold">확장 샘플</h4>
+              <p class="text-[15px] text-ink-soft">피아노 · 브라스 · 드럼 등 추가 라이브러리예요. 필요한 것만 불러와 메모리를 아껴요.</p>
+            </div>
+            <div class="metal-card rounded-2xl p-5 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">USER BANK</span><span class="text-xs text-ink-sub font-bold">.KSC</span></div>
+              <h4 class="text-lg font-bold">User Sample Bank</h4>
+              <p class="text-[15px] text-ink-soft">내가 만들었거나 WAV · AIFF · Akai · SoundFont 2.0에서 가져온 샘플 묶음이에요.</p>
+            </div>
+            <div class="rounded-2xl p-5 flex flex-col gap-2.5 border border-led-orange/45 bg-gradient-to-b from-[#2A1F14] to-[#17120D]">
+              <div class="flex items-center justify-between"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-led-orange text-[#1A1004]">SAMPLING</span><span class="text-xs font-bold text-led-orange-soft">끄면 사라짐</span></div>
+              <h4 class="text-lg font-bold">방금 녹음한 샘플</h4>
+              <p class="text-[15px] text-[#E6DACB]">Sampling 모드에서 작업 중인 샘플이에요. 저장해야 User Sample Bank로 다시 쓸 수 있어요.</p>
+            </div>
+          </div>
+          <div class="mt-4 p-4 rounded-xl bg-led-blue/10 border border-led-blue/40 text-sm text-[#BFE6FF]">
+            <b>메모리는 나눠 써요</b> · 샘플용 메모리는 EXs, User Sample Bank, 샘플링이 함께 써요. EXs를 많이 불러올수록 새로 녹음할 공간이 줄어들어요. 샘플링 공간이 부족하면 안 쓰는 EXs를 빼 보세요.
+          </div>
+        </div>
+
+        <!-- Samples Not Loaded / Auto-load -->
+        <div class="mt-10 grid lg:grid-cols-2 gap-6">
+          <div id="samples-not-loaded" class="p-6 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3.5">
+            <h3 class="text-lg font-bold">'Samples Not Loaded'가 떴어요</h3>
+            <p class="text-[15px] text-ink-soft">이 소리에 필요한 샘플이 아직 메모리에 없다는 뜻이에요. 한 번에 불러올 수 있어요.</p>
+            <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">그 Program · Combination의 <b>P0: Play</b> 페이지로 가요</span></div>
+            <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">페이지 메뉴에서 <b>Load required samples</b> 선택 <span class="text-ink-sub text-sm">(메시지가 떠 있을 때만 보여요)</span></span></div>
+            <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">빠진 샘플 목록을 확인하고 <b>Load only required samples</b> 선택 후 실행</span></div>
+          </div>
+
+          <div id="ksc-autoload" class="p-6 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3.5">
+            <h3 class="text-lg font-bold">켤 때 샘플 자동으로 불러오기 (KSC Auto-Load)</h3>
+            <p class="text-[15px] text-ink-soft"><b>KSC</b>(Korg Sample Collection)는 불러올 샘플 목록을 담은 파일이에요.</p>
+            <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><span class="kbd">GLOBAL</span> → Basic 페이지의 <b>KSC Auto-Load</b> 탭</span></div>
+            <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5"><b>Add KSC</b>를 눌러 .KSC 파일을 고르고 <b>Add</b></span></div>
+            <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">목록에서 자동으로 불러올 KSC의 <b>Auto-load</b> 체크</span></div>
+            <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">다음에 켤 때부터 적용돼요. 지금 바로 하려면 <b>Do Auto-load Now</b> → OK</span></div>
+            <p class="text-sm text-ink-sub">이 설정은 자동 저장돼요. 바꾼 뒤 <b class="text-ink-soft">약 10초</b>는 전원을 끄지 마세요. <b class="text-led-orange-soft">Do Auto-load Now</b>는 메모리의 샘플을 비우고 다시 불러오니, 저장 안 한 샘플이 있으면 먼저 저장하세요.</p>
+          </div>
+        </div>
+
+        <!-- 샘플링 흐름 -->
+        <div class="mt-12">
+          <h3 class="text-xl font-bold">처음 해보는 샘플링</h3>
+          <p class="text-sm text-ink-sub mt-1 mb-4">녹음 버튼은 패널 Sampling 구역의 <span class="kbd kbd-o">REC</span>와 <span class="kbd">START/STOP</span> 두 개예요.</p>
+
+          <div class="metal-brushed rounded-2xl p-5 overflow-x-auto">
+            <div class="flex items-center gap-3 min-w-[760px]">
+              <div class="flex-1 rounded-xl bg-metal-800 border border-line p-4 text-center"><div class="font-mono text-[11px] text-ink-sub">입력</div><div class="font-bold mt-1">마이크 · 악기</div><div class="text-xs text-ink-sub mt-1">AUDIO INPUT 1/2</div></div>
+              <span class="text-led-blue text-2xl" aria-hidden="true">→</span>
+              <div class="flex-1 rounded-xl bg-metal-800 border border-led-orange/50 p-4 text-center"><div class="font-mono text-[11px] text-ink-sub">녹음</div><div class="font-bold mt-1">REC → START/STOP</div><div class="text-xs text-ink-sub mt-1">RAM에 기록</div></div>
+              <span class="text-led-blue text-2xl" aria-hidden="true">→</span>
+              <div class="flex-1 rounded-xl bg-metal-800 border border-line p-4 text-center"><div class="font-mono text-[11px] text-ink-sub">연주</div><div class="font-bold mt-1">건반으로 재생</div><div class="text-xs text-ink-sub mt-1">Program으로 변환 가능</div></div>
+              <span class="text-led-blue text-2xl" aria-hidden="true">→</span>
+              <div class="flex-1 rounded-xl bg-metal-800 border border-led-blue/50 p-4 text-center"><div class="font-mono text-[11px] text-ink-sub">보관</div><div class="font-bold mt-1">DISK에 저장</div><div class="text-xs text-ink-sub mt-1">Save All · .KSC</div></div>
+            </div>
+          </div>
+
+          <div class="mt-5 grid lg:grid-cols-2 gap-6">
+            <div id="sampling-mic" class="p-6 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3.5">
+              <div class="flex items-center gap-2"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-led-orange text-[#1A1004]">EXAMPLE 1</span><span class="text-sm text-ink-sub">내 목소리 녹음하기</span></div>
+              <h4 class="text-lg font-bold">마이크로 샘플링</h4>
+              <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">뒷면 <span class="kbd">AUDIO INPUT 1</span>에 마이크 연결 → <b>MIC/LINE</b>은 MIC, <b>LEVEL</b> 노브는 가운데쯤</span></div>
+              <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5"><span class="kbd">SAMPLING</span>을 눌러 P0: Recording 페이지로</span></div>
+              <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">페이지 메뉴 <b>Auto Sampling Setup</b> → <b>REC Audio Input</b>, Source Audio = Input 1/2 · <b>Mono-L</b>, Save to = <b>RAM</b>, IFX = Off → OK <span class="text-ink-sub text-sm">(필요한 설정을 자동으로 맞춰 줘요)</span></span></div>
+              <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">녹음할 크기로 말해 보며 레벨 맞추기. <span class="kbd kbd-o">ADC OVERLOAD !</span>가 뜨면 뒷면 LEVEL을 내리고, <span class="kbd kbd-o">CLIP!</span>이 뜨면 화면의 Recording Level을 내려요</span></div>
+              <div class="flex items-start gap-3"><span class="num">5</span><span class="pt-0.5"><span class="kbd kbd-o">REC</span>(대기) → <span class="kbd">START/STOP</span>(녹음 시작) → 말하기 → <span class="kbd">START/STOP</span>(정지)</span></div>
+              <div class="flex items-start gap-3"><span class="num">6</span><span class="pt-0.5"><b>C2</b> 건반을 눌러 들어 보기. 계속 반복되면 P2: Loop Edit에서 <b>Loop</b> 체크를 꺼요</span></div>
+            </div>
+
+            <div id="resample" class="p-6 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3.5">
+              <div class="flex items-center gap-2"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-led-blue text-[#04141F]">EXAMPLE 2</span><span class="text-sm text-ink-sub">내 연주 · KARMA 프레이즈 녹음하기</span></div>
+              <h4 class="text-lg font-bold">리샘플링 (크로노스 소리를 그대로 녹음)</h4>
+              <p class="text-[15px] text-ink-soft">이펙트 · KARMA · Drum Track까지 들어간 소리를 그대로 샘플로 만들어요. Program · Combination · Sequencer 모드에서 바로 돼요.</p>
+              <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><span class="kbd">PROG</span>에서 녹음할 Program을 고르고, 필요하면 KARMA를 켜서 확인</span></div>
+              <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">페이지 메뉴 <b>Auto Sampling Setup</b> → <b>Resample Program Play</b> <span class="text-ink-sub text-sm">(건반을 치는 순간 녹음이 시작되게 맞춰져요)</span></span></div>
+              <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5"><span class="kbd kbd-o">REC</span>를 누르고 연주하며 <span class="kbd kbd-o">CLIP!</span>이 안 뜨게 Recording Level 조절 → <span class="kbd kbd-o">REC</span>로 끝내기</span></div>
+              <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5"><span class="kbd kbd-o">REC</span> → <span class="kbd">START/STOP</span>(대기) → 건반을 치면 녹음 시작</span></div>
+              <div class="flex items-start gap-3"><span class="num">5</span><span class="pt-0.5">다 치면 <span class="kbd">START/STOP</span>으로 정지 <span class="text-ink-sub text-sm">— Auto Sampling Setup을 썼다면 새 Program으로도 만들어져요</span></span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 저장 / 변환 -->
+        <div class="mt-6 grid lg:grid-cols-2 gap-6">
+          <div id="sample-save" class="p-6 rounded-2xl border border-led-orange/45 bg-gradient-to-b from-[#2A1F14] to-[#17120D] flex flex-col gap-3">
+            <h3 class="text-lg font-bold text-led-orange-soft">샘플 저장하기 (꼭!)</h3>
+            <div class="flex items-start gap-3"><span class="num num-o">1</span><span class="pt-0.5 text-[#E6DACB]"><span class="kbd kbd-o">DISK</span> → <b>File</b> 탭 → <b>Save</b> 탭 → Drive Select로 저장 위치 선택</span></div>
+            <div class="flex items-start gap-3"><span class="num num-o">2</span><span class="pt-0.5 text-[#E6DACB]"><b>추천: Save All</b> — 샘플과 그 샘플을 쓰는 Program · Drum Kit까지 한 번에 저장</span></div>
+            <div class="flex items-start gap-3"><span class="num num-o">3</span><span class="pt-0.5 text-[#E6DACB]">샘플만 저장하려면 페이지 메뉴의 <b>Save Sample Data</b></span></div>
+            <div class="flex items-start gap-3"><span class="num num-o">4</span><span class="pt-0.5 text-[#E6DACB]">저장 후 <b>약 10초</b>는 전원 끄지 않기 → 다음부터는 KSC Auto-Load로 자동 로드</span></div>
+          </div>
+
+          <div id="sample-to-program" class="p-6 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3">
+            <h3 class="text-lg font-bold">녹음한 소리를 악기(Program)로 만들기</h3>
+            <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">Sampling 모드에서 <b>Multisample Select</b>로 바꿀 샘플 고르기</span></div>
+            <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">페이지 메뉴 <b>Convert MS To Program</b> 선택</span></div>
+            <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">이름을 입력하고 저장할 Program 위치를 골라 실행</span></div>
+            <p class="text-sm text-ink-sub">이제 Program 모드에서 필터 · 이펙트를 더해 연주하고, Combination이나 Set List에도 넣을 수 있어요. 단, 샘플 자체는 위처럼 <b class="text-ink-soft">디스크에 따로 저장</b>해야 해요.</p>
+          </div>
+        </div>
+
+        <div class="mt-10 flex flex-wrap justify-between gap-3">
+          <button type="button" data-goto="4" class="min-h-[48px] px-5 rounded-[10px] bg-metal-600 border border-[#343A42] text-ink-soft font-bold hover:border-led-blue">← 이전: KARMA</button>
+          <button type="button" data-goto="6" class="min-h-[48px] px-6 rounded-[10px] bg-led-blue text-[#04141F] font-bold shadow-[0_0_20px_rgba(61,184,255,.45)] hover:brightness-110">다음 단계: 문제 해결 FAQ →</button>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           STEP 6 · FAQ
+           ===================================================== -->
+      <section id="step-6" role="tabpanel" aria-labelledby="tab-6" class="tab-panel pt-8 hidden">
         <div class="flex flex-col gap-3">
-          <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">STEP 5 · 핵심</div>
+          <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">STEP 6 · 핵심</div>
           <h2 class="text-2xl sm:text-[30px] font-bold leading-snug tracking-tight">문제 대부분은 볼륨 · 저장 · 설정 세 가지에서 풀려요</h2>
           <p class="text-ink-soft">증상을 눌러 해결 순서를 확인하세요. 위에서부터 차례로 점검하면 돼요.</p>
         </div>
@@ -634,7 +776,7 @@
         <div id="faq-list" class="mt-4 flex flex-col gap-3"></div>
 
         <div class="mt-10 flex justify-start">
-          <button type="button" data-goto="4" class="min-h-[48px] px-5 rounded-[10px] bg-metal-600 border border-[#343A42] text-ink-soft font-bold hover:border-led-blue">← 이전: KARMA</button>
+          <button type="button" data-goto="5" class="min-h-[48px] px-5 rounded-[10px] bg-metal-600 border border-[#343A42] text-ink-soft font-bold hover:border-led-blue">← 이전: 샘플 &amp; 샘플링</button>
         </div>
       </section>
 
@@ -679,7 +821,7 @@
   });
   $$('[data-goto]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.goto)));
   function fromHash() {
-    const m = /^#step-([1-5])$/.exec(location.hash);
+    const m = /^#step-([1-6])$/.exec(location.hash);
     showTab(m ? m[1] : '1', { updateHash: false, scroll: false });
   }
   window.addEventListener('hashchange', fromHash);
@@ -702,8 +844,8 @@
     1: { t: '연주 컨트롤러 · 조이스틱 · 리본 · SW1/SW2 · 벡터 조이스틱', d: '<b>조이스틱</b>은 음을 휘게(피치 벤드) 하거나 떨림(모듈레이션)을 줘요. <b>리본</b>은 손가락으로 쓸어서 표현을 더하고, <b>SW1/SW2</b>는 소리마다 정해진 기능을 켜고 꺼요. <b>벡터 조이스틱</b>은 소리 요소들의 섞임이나 이펙트를 움직여요. 소리가 갑자기 작아졌다면 벡터 조이스틱을 움직여 보세요.' },
     2: { t: '컨트롤 서피스 (슬라이더 9 · 노브 8 · 스위치 16)', d: '믹서처럼 생겼지만 하는 일이 여러 가지예요. <span class="kbd">CONTROL ASSIGN</span> 버튼으로 역할을 바꿔요. <span class="kbd">TIMBRE/TRACK</span> = 음량 · 팬 믹스, <span class="kbd kbd-o">RT KNOBS/KARMA</span> = 노브로 음색 조절 · 슬라이더로 KARMA 조절, <span class="kbd">TONE ADJ/EQ</span> = 음색 편집(Set List에서는 9밴드 EQ).' },
     3: { t: 'KARMA · Drum Track · Tempo', d: '<span class="kbd kbd-o">ON/OFF</span>로 KARMA 자동 연주를 켜고, <span class="kbd kbd-o">LATCH</span>를 켜면 손을 떼도 계속 연주돼요. <span class="kbd">DRUM TRACK</span>은 내장 드럼 머신이에요. LED가 깜빡이면 건반을 칠 때 시작돼요. 템포는 <span class="kbd">TEMPO</span> 노브나 <span class="kbd">TAP TEMPO</span>로 맞춰요. 자세한 건 4단계에서!' },
-    4: { t: 'TouchView 터치스크린', d: '거의 모든 설정을 손가락으로 누르고 끌어서 바꿔요. Program 화면의 <b>Quick Layer · Quick Split</b> 버튼으로 음색을 합치거나 나눌 수 있어요. 터치 위치가 어긋나면 5단계 FAQ의 <b>화면 터치 보정</b>을 보세요.' },
-    5: { t: '모드 버튼 · 데이터 입력', d: '<span class="kbd kbd-o">SET LIST</span> <span class="kbd">PROG</span> <span class="kbd">COMBI</span> <span class="kbd">SEQ</span> 등으로 모드를 옮겨요. <b>VALUE 다이얼</b>과 숫자 키로 값을 입력하고, <span class="kbd">ENTER</span>로 확정, <span class="kbd">EXIT</span>으로 빠져나와요. <span class="kbd">ENTER</span> + <span class="kbd">0</span>은 Write(저장) 단축키예요.' }
+    4: { t: 'TouchView 터치스크린', d: '거의 모든 설정을 손가락으로 누르고 끌어서 바꿔요. Program 화면의 <b>Quick Layer · Quick Split</b> 버튼으로 음색을 합치거나 나눌 수 있어요. 터치 위치가 어긋나면 6단계 FAQ의 <b>화면 터치 보정</b>을 보세요.' },
+    5: { t: '모드 버튼 · 데이터 입력', d: '<span class="kbd kbd-o">SET LIST</span> <span class="kbd">PROG</span> <span class="kbd">COMBI</span> <span class="kbd">SEQ</span> 등으로 모드를 옮겨요. <b>VALUE 다이얼</b>과 숫자 키로 값을 입력하고, <span class="kbd">ENTER</span>로 확정, <span class="kbd">EXIT</span>으로 빠져나와요. <span class="kbd">ENTER</span> + <span class="kbd">0</span>은 Write(저장) 단축키예요. 샘플 녹음용 <span class="kbd kbd-o">REC</span> · <span class="kbd">START/STOP</span>은 Sampling 구역에 있어요(5단계).' }
   };
   const zones = $$('.hw-zone');
   zones.forEach((z) => z.addEventListener('click', () => {
@@ -944,7 +1086,7 @@
       '<b>벡터 조이스틱</b>이 음량을 줄이고 있을 수 있어요. 움직여 보세요',
       '<span class="kbd">GLOBAL</span> → P1: MIDI에서 <b>Local Control On</b>이 체크되어 있나요?',
       'Combination에서 특정 소리만 안 나면 그 Timbre의 <b>Play/Mute</b>가 Play인지, <b>Solo</b>가 켜져 있지 않은지 확인 (Solo 버튼이 깜빡이면 Solo 중)',
-      '"Samples Not Loaded" 메시지가 뜨면 필요한 샘플 데이터를 불러와야 해요',
+      '"Samples Not Loaded" 메시지가 뜨면 P0 페이지 메뉴의 <b>Load required samples</b>로 샘플을 불러오기 (5단계 참고)',
       'Global의 System Clock이 S/P DIF로 되어 있는데 외부 신호가 없으면 소리가 안 나요'
     ] },
     { id: 'faq-touch', cat: 'screen', q: '화면 터치 위치가 어긋나요 (화면 터치 보정)', a: 'Touch Panel Calibration으로 다시 맞추면 돼요.', steps: [
@@ -970,7 +1112,7 @@
     { id: 'faq-lost', cat: 'data', q: '껐다 켰더니 편집한 소리가 사라졌어요', a: 'Write하지 않은 편집은 전원을 끄면 원래대로 돌아가요.', steps: [
       'Program · Combination · Set List · Global은 각각 <b>Write</b>로 저장해야 해요',
       'Song(시퀀서 곡)과 Sampling 모드의 샘플은 Write가 아니라 <b>Disk 모드에서 저장</b>해야 해요',
-      '샘플은 디스크에 저장한 뒤, 켤 때 자동으로 불러오도록 설정할 수 있어요'
+      '샘플은 디스크에 저장한 뒤 <b>KSC Auto-Load</b>로 켤 때 자동으로 불러올 수 있어요 (5단계 참고)'
     ] },
     { id: 'faq-setlist-knob', cat: 'data', q: 'Set List에서 노브로 바꾼 음색이 저장되지 않아요', a: 'Set List에는 칸 구성과 그래픽 EQ만 저장돼요.', steps: [
       '노브 · 슬라이더로 바꾼 상태에서 페이지 메뉴를 열기',
@@ -999,6 +1141,12 @@
       '페이지 메뉴에서 <b>Auto Power-Off Setting…</b> 선택',
       '시간을 늘리거나 <b>Disabled</b>로 바꿔 자동 꺼짐 끄기',
       '환기가 안 되는 곳에서는 과열 보호로 꺼질 수도 있어요. 통풍을 확인하세요'
+    ] },
+    { id: 'faq-sampling', cat: 'data', q: '샘플링(녹음)이 안 돼요', a: '입력 설정, 메모리 공간, 시작 방식(Trigger) 순서로 확인하세요.', steps: [
+      '뒷면 입력 연결과 MIC/LINE · LEVEL, Sampling P0의 <b>Bus Select · Level</b> 설정 확인',
+      '샘플용 메모리가 부족할 수 있어요. 안 쓰는 EXs를 빼거나, 필요 없는 샘플을 지우거나, 디스크에 저장한 뒤 지우기',
+      '내부 디스크로 바로 녹음한다면 <span class="kbd">GLOBAL</span> P0의 Memory Protect <b>Internal HDD Save</b> 체크를 끄기',
+      '<b>Trigger</b>가 Threshold면 소리가 기준보다 커야 시작돼요. 확실히 하려면 Auto Sampling Setup을 다시 실행'
     ] },
     { id: 'faq-pedal', cat: 'sound', q: '페달을 안 밟았는데 소리가 계속 이어져요', a: '댐퍼 페달 극성(Polarity)이 맞지 않을 때 생겨요.', steps: [
       '<span class="kbd">GLOBAL</span> → P2: Controllers/Scales에서 <b>Damper Polarity</b>를 페달에 맞게 바꾸기',
@@ -1049,15 +1197,22 @@
     { tab: 4, id: 'karma-start', title: 'KARMA로 반주 패턴 시작하기', desc: 'ON/OFF → 화음 → LATCH', kw: 'karma 카르마 반주 패턴 자동 반주 아르페지오 latch 래치 템포 tempo' },
     { tab: 4, id: 'karma-controls', title: 'KARMA 패턴 바꾸기 · SCENE · 저장', desc: 'RT KNOBS/KARMA · 슬라이더 · SCENE 1~8', kw: 'karma 씬 scene 슬라이더 패턴 변경 모듈 module' },
     { tab: 4, id: 'drumtrack', title: 'Drum Track (내장 드럼 머신)', desc: 'LED 켜짐 · 깜빡임의 의미', kw: '드럼 drum track 드럼트랙 리듬 비트 메트로놈' },
+    { tab: 5, id: 'sample-types', title: '샘플 종류 (ROM · EXs · User Sample Bank)', desc: '샘플 메모리 이해하기', kw: '샘플 pcm rom exs 확장 유저 user sample bank 메모리 램 ram wav aiff soundfont akai 가져오기' },
+    { tab: 5, id: 'samples-not-loaded', title: "'Samples Not Loaded' 메시지 해결", desc: 'Load required samples', kw: 'samples not loaded 샘플 안불러와짐 샘플없음 로드 load required 소리 이상' },
+    { tab: 5, id: 'ksc-autoload', title: '켤 때 샘플 자동 불러오기 (KSC Auto-Load)', desc: 'Global → KSC Auto-Load', kw: 'ksc 자동 로드 auto load 시작할때 샘플 불러오기 부팅' },
+    { tab: 5, id: 'sampling-mic', title: '마이크로 샘플링하기', desc: 'Auto Sampling Setup → REC → START/STOP', kw: '샘플링 녹음 마이크 목소리 sampling rec 오디오 입력 audio input 레코딩' },
+    { tab: 5, id: 'resample', title: '리샘플링 (내 연주 · KARMA 녹음)', desc: 'Resample Program Play', kw: '리샘플링 resample 연주 녹음 karma 녹음 바운스' },
+    { tab: 5, id: 'sample-save', title: '샘플 저장하기', desc: 'Save All · Save Sample Data', kw: '샘플 저장 save sample data 샘플저장 디스크 usb ksc' },
+    { tab: 5, id: 'sample-to-program', title: '샘플을 Program(악기)으로 만들기', desc: 'Convert MS To Program', kw: '샘플 프로그램 변환 convert 멀티샘플 multisample 악기 만들기' },
     { tab: 4, id: 'arp', title: '아르페지에이터는 어디 있나요?', desc: 'KARMA · PolysixEX 아르페지에이터', kw: '아르페지에이터 아르페지오 arp arpeggiator polysix' }
   ];
-  FAQ.forEach((f) => INDEX.push({ tab: 5, id: f.id, title: f.q, desc: f.a, kw: f.steps.join(' ').replace(/<[^>]+>/g, ' ') + (f.id === 'faq-touch' ? ' 터치 보정 캘리브레이션 calibration 화면터치보정' : '') + (f.id === 'faq-nosound' ? ' 무음 소리안남 음소거' : '') + (f.id === 'faq-backup' ? ' 백업 usb 저장 save all 데이터 보관' : '') + (f.id === 'faq-factory' ? ' 초기화 공장 리셋 reset' : '') }));
+  FAQ.forEach((f) => INDEX.push({ tab: 6, id: f.id, title: f.q, desc: f.a, kw: f.steps.join(' ').replace(/<[^>]+>/g, ' ') + (f.id === 'faq-touch' ? ' 터치 보정 캘리브레이션 calibration 화면터치보정' : '') + (f.id === 'faq-nosound' ? ' 무음 소리안남 음소거' : '') + (f.id === 'faq-backup' ? ' 백업 usb 저장 save all 데이터 보관' : '') + (f.id === 'faq-factory' ? ' 초기화 공장 리셋 reset' : '') }));
 
   const norm = (s) => String(s).toLowerCase().replace(/[\s·\-_/()]+/g, '');
   INDEX.forEach((it) => { it._h = norm(it.title + it.desc + it.kw); });
   const input = $('#search'), box = $('#search-results'), clr = $('#search-clear');
   let results = [], active = -1;
-  const TABNAME = { 1: '1단계 · 기본', 2: '2단계 · 엔진', 3: '3단계 · 공연 준비', 4: '4단계 · KARMA', 5: '5단계 · FAQ' };
+  const TABNAME = { 1: '1단계 · 기본', 2: '2단계 · 엔진', 3: '3단계 · 공연 준비', 4: '4단계 · KARMA', 5: '5단계 · 샘플', 6: '6단계 · FAQ' };
   function hl(text, q) {
     const t = esc(text);
     if (!q) return t;
@@ -1101,7 +1256,7 @@
   function go(it) {
     closeBox();
     showTab(it.tab, { scroll: false });
-    if (it.tab === 5) { faqCat = 'all'; renderFaq(it.id); }
+    if (it.tab === 6) { faqCat = 'all'; renderFaq(it.id); }
     if (it.id === 'engines' || it.id === 'engine-pick') { engFilter = 'all'; engFocus = null; renderEngines(); }
     requestAnimationFrame(() => {
       const el = document.getElementById(it.id);
