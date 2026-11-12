@@ -12,6 +12,7 @@
 <script src="assets/tw-config.js"></script>
 <link rel="stylesheet" href="assets/common.css">
 <link rel="stylesheet" href="assets/advanced.css">
+<link rel="stylesheet" href="assets/presentation.css">
 </head>
 <body class="min-h-screen">
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-led-blue focus:text-[#04141F] focus:font-bold">본문으로 건너뛰기</a>
@@ -62,8 +63,8 @@
           <a href="connect-setup.html" class="topic-link flex-1 basis-[170px] min-w-[160px] min-h-[52px] flex items-center gap-3 px-4 rounded-[10px] bg-[#181B1F] border border-line text-[#B7BDC5] transition"><span class="tab-num flex-none w-7 h-7 inline-flex items-center justify-center rounded-full font-mono font-bold text-[13px] bg-line text-ink-soft">3</span><span class="text-sm font-bold leading-snug">연결 · 설정</span></a>
         </div>
       </nav>
-      <div class="mt-8 grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">
-        <aside class="lg:sticky lg:top-24 self-start">
+      <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">
+        <aside class="min-w-0 lg:sticky lg:top-24 self-start">
           <nav aria-label="이 페이지 목차" class="rounded-2xl bg-metal-700 border border-line p-3">
             <div class="px-3 pt-1 pb-2 font-mono font-bold text-[11px] tracking-[.18em] text-led-orange">이 페이지</div>
             <ol class="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible">
@@ -355,7 +356,11 @@
                   <div id="vec-dot" class="absolute w-5 h-5 -ml-2.5 -mt-2.5 rounded-full led-o" style="left:50%;top:50%"></div>
                 </div>
                 <p id="vec-read" class="font-mono text-sm text-ink-soft">X 0 · Y 0</p>
-                <p class="text-xs text-ink-sub text-center">눌러서 끌어 보세요 (화면 모형)</p>
+                <div class="vector-controls" role="group" aria-label="벡터 좌표 조절">
+                  <label for="vec-x">X축 <input id="vec-x" type="range" min="-64" max="64" value="0" aria-describedby="vec-help"></label>
+                  <label for="vec-y">Y축 <input id="vec-y" type="range" min="-64" max="64" value="0" aria-describedby="vec-help"></label>
+                </div>
+                <p id="vec-help" class="text-xs text-ink-sub text-center">패드를 끌거나, X·Y 슬라이더에서 방향키로 조절하세요 (화면 모형)</p>
               </div>
               <div class="flex flex-col gap-3">
                 <p class="text-[15px] text-ink-soft"><b>벡터 조이스틱</b>으로 직접 움직이거나, <b>벡터 EG</b>로 시간에 따라 자동으로 움직여요. 둘을 함께 쓰면, 조이스틱이 가운데일 때는 EG가 전부 정하고, 조이스틱은 EG 위치를 축의 절반까지 밀어 줘요.</p>
@@ -539,13 +544,27 @@
 
   /* 벡터 패드 */
   const pad = document.getElementById('vec-pad'), dot = document.getElementById('vec-dot'), read = document.getElementById('vec-read');
+  const vecX = document.getElementById('vec-x'), vecY = document.getElementById('vec-y');
+  function updateVec(x, y) {
+    x = Math.min(64, Math.max(-64, Math.round(x)));
+    y = Math.min(64, Math.max(-64, Math.round(y)));
+    vecX.value = x; vecY.value = y;
+    dot.style.left = ((x + 64) / 128 * 100) + '%';
+    dot.style.top = ((64 - y) / 128 * 100) + '%';
+    read.textContent = 'X ' + x + ' · Y ' + y;
+    pad.setAttribute('aria-label', '벡터 위치 모형: X ' + x + ', Y ' + y);
+    vecX.setAttribute('aria-valuetext', String(x));
+    vecY.setAttribute('aria-valuetext', String(y));
+  }
   function setVec(e) {
     const r = pad.getBoundingClientRect();
     const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
     const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
-    dot.style.left = (x * 100) + '%'; dot.style.top = (y * 100) + '%';
-    read.textContent = 'X ' + Math.round((x - 0.5) * 128) + ' · Y ' + Math.round((0.5 - y) * 128);
+    updateVec((x - 0.5) * 128, (0.5 - y) * 128);
   }
+  vecX.addEventListener('input', () => updateVec(Number(vecX.value), Number(vecY.value)));
+  vecY.addEventListener('input', () => updateVec(Number(vecX.value), Number(vecY.value)));
+  updateVec(0, 0);
   let drag = false;
   pad.addEventListener('pointerdown', (e) => { drag = true; pad.setPointerCapture(e.pointerId); setVec(e); });
   pad.addEventListener('pointermove', (e) => { if (drag) setVec(e); });
@@ -556,15 +575,36 @@
   const ENG = [['sgx2', 'SGX-2'], ['ep1', 'EP-1'], ['cx3', 'CX-3'], ['al1', 'AL-1'], ['ms20', 'MS-20EX'], ['polysix', 'PolysixEX'], ['mod7', 'MOD-7'], ['str1', 'STR-1']];
   const tabs = document.getElementById('eng-tabs');
   let eng = 'sgx2';
+  tabs.innerHTML = ENG.map(([k, l]) => `<button type="button" role="tab" id="eng-tab-${k}" class="chip font-mono" data-e="${k}" aria-controls="eng-${k}">${l}</button>`).join('');
   function renderEng() {
-    tabs.innerHTML = ENG.map(([k, l]) => `<button type="button" role="tab" class="chip font-mono" data-e="${k}" aria-selected="${k === eng}" aria-controls="eng-${k === 'ms20' ? 'ms20' : k}">${l}</button>`).join('');
-    document.querySelectorAll('.eng-panel').forEach((p) => p.classList.toggle('hidden', p.dataset.engine !== eng));
+    tabs.querySelectorAll('[role="tab"]').forEach((b) => {
+      const on = b.dataset.e === eng;
+      b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
+    });
+    document.querySelectorAll('.eng-panel').forEach((p) => {
+      p.classList.toggle('hidden', p.dataset.engine !== eng);
+      p.setAttribute('role', 'tabpanel');
+      p.setAttribute('aria-labelledby', 'eng-tab-' + p.dataset.engine);
+    });
   }
   tabs.addEventListener('click', (e) => { const b = e.target.closest('[data-e]'); if (b) { eng = b.dataset.e; renderEng(); } });
+  tabs.addEventListener('keydown', (e) => {
+    const buttons = Array.from(tabs.querySelectorAll('[role="tab"]'));
+    const i = buttons.indexOf(document.activeElement);
+    if (i < 0) return;
+    const next = { ArrowRight: (i + 1) % buttons.length, ArrowLeft: (i - 1 + buttons.length) % buttons.length, Home: 0, End: buttons.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    eng = buttons[next].dataset.e;
+    renderEng();
+    buttons[next].focus();
+  });
   renderEng();
   window.KRONOS_REVEAL = function (id) {
     const el = document.getElementById(id);
-    if (el && el.classList.contains('eng-panel')) { eng = el.dataset.engine; renderEng(); }
+    const panel = el && el.closest('.eng-panel');
+    if (panel) { eng = panel.dataset.engine; renderEng(); }
   };
 })();
 </script>

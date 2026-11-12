@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KRONOS 2 첫걸음 가이드</title>
-<meta name="description" content="KORG KRONOS 2 입문자를 위한 5단계 인터랙티브 가이드 (시스템 v3.1 기준, 비공식)">
+<meta name="description" content="KORG KRONOS 2 입문자를 위한 6단계 인터랙티브 가이드 (시스템 v3.1 기준, 비공식)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -135,6 +135,7 @@
     .led-blink, .flash { animation: none; }
   }
 </style>
+<link rel="stylesheet" href="assets/presentation.css">
 </head>
 <body class="min-h-screen">
 
@@ -145,7 +146,7 @@
     <div class="max-w-6xl mx-auto px-4 sm:px-8 pb-16">
 
       <!-- ================= 헤더 + 검색 ================= -->
-      <header class="flex flex-wrap gap-6 items-end justify-between pt-8 pb-6">
+      <header class="guide-hero">
         <div class="flex flex-col gap-1.5 min-w-[260px]">
           <nav aria-label="가이드 전환" class="mode-switch inline-flex self-start p-1 mb-1.5 rounded-full bg-metal-700 border border-line">
             <a href="index.html" aria-current="page" class="px-3.5 py-1.5 rounded-full text-[13px] font-bold">첫걸음 가이드</a>
@@ -155,7 +156,7 @@
             <span class="w-2 h-2 rounded-full led-b" aria-hidden="true"></span>
             KORG KRONOS 2 · 시스템 v3.1 기준
           </div>
-          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">크로노스2, 5단계로 끝내는 첫걸음</h1>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">크로노스2, 6단계로 끝내는 첫걸음</h1>
           <p class="text-ink-sub text-[15px]">방대한 메뉴는 잠시 잊으세요. 지금 필요한 것만 순서대로.</p>
         </div>
 
@@ -217,7 +218,7 @@
       <section id="step-1" role="tabpanel" aria-labelledby="tab-1" class="tab-panel pt-8">
 
         <div class="flex flex-wrap gap-6">
-          <div class="flex-1 basis-[480px] flex flex-col gap-3.5 p-7 sm:p-8 rounded-[18px] border border-line bg-[radial-gradient(120%_140%_at_0%_0%,rgba(61,184,255,.12),transparent_55%),linear-gradient(180deg,#181B1F,#101214)]">
+          <div class="step-intro flex-1 basis-[480px] flex flex-col gap-3.5 p-7 sm:p-8 rounded-[18px] border border-line">
             <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">STEP 1 · 핵심</div>
             <h2 class="text-2xl sm:text-[30px] font-bold leading-snug tracking-tight">전원을 켜고, 4가지 모드만 구분하면 바로 시작할 수 있어요</h2>
             <p class="text-ink-soft text-base">소리를 고르는 곳은 <b>Program</b>, 소리를 겹치는 곳은 <b>Combination</b>, 녹음은 <b>Sequencer</b>, 공연용 목록은 <b>Set List</b>예요. 그리고 바꾼 설정은 <b class="text-led-orange-soft">Write(저장)</b>해야 남아요.</p>
@@ -390,7 +391,7 @@
             <div role="tablist" aria-label="저장할 대상" class="flex flex-wrap gap-2" id="write-kinds"></div>
           </div>
 
-          <div class="metal-card rounded-2xl p-5 sm:p-6">
+          <div id="write-panel" role="tabpanel" aria-labelledby="write-tab-prog" class="metal-card rounded-2xl p-5 sm:p-6">
             <div class="flex items-center gap-4 mb-5">
               <div class="flex-1 h-2 rounded-full bg-metal-500 overflow-hidden"><div id="write-bar" class="h-full rounded-full bg-gradient-to-r from-[#1E8CC8] to-led-blue shadow-[0_0_8px_rgba(61,184,255,.5)] transition-all duration-300" style="width:0%"></div></div>
               <span id="write-count" class="font-mono text-sm text-ink-soft w-14 text-right">0 / 0</span>
@@ -412,7 +413,7 @@
            STEP 2 · 9개 사운드 엔진
            ===================================================== -->
       <section id="step-2" role="tabpanel" aria-labelledby="tab-2" class="tab-panel pt-8 hidden">
-        <div class="flex flex-col gap-3">
+        <div class="step-intro flex flex-col gap-3">
           <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">STEP 2 · 핵심</div>
           <h2 class="text-2xl sm:text-[30px] font-bold leading-snug tracking-tight">9개 엔진은 소리를 만드는 방식만 달라요.<br class="hidden sm:block"> 피아노는 SGX-2, 신스는 AL-1부터 시작하세요</h2>
           <p class="text-ink-soft">엔진은 Program마다 정해져 있어요. 엔진 이름을 몰라도 Program을 고르면 알아서 그 엔진이 울려요.</p>
@@ -447,7 +448,7 @@
            STEP 3 · 합주 및 공연 준비
            ===================================================== -->
       <section id="step-3" role="tabpanel" aria-labelledby="tab-3" class="tab-panel pt-8 hidden">
-        <div class="flex flex-col gap-3">
+        <div class="step-intro flex flex-col gap-3">
           <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">STEP 3 · 핵심</div>
           <h2 class="text-2xl sm:text-[30px] font-bold leading-snug tracking-tight">음색 합치기는 Quick Layer, 건반 나누기는 Quick Split.<br class="hidden sm:block"> 공연 순서는 Set List에 담고 풋스위치로 넘겨요</h2>
         </div>
@@ -558,7 +559,7 @@
            STEP 4 · KARMA & 아르페지에이터
            ===================================================== -->
       <section id="step-4" role="tabpanel" aria-labelledby="tab-4" class="tab-panel pt-8 hidden">
-        <div class="flex flex-col gap-3">
+        <div class="step-intro flex flex-col gap-3">
           <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">STEP 4 · 핵심</div>
           <h2 class="text-2xl sm:text-[30px] font-bold leading-snug tracking-tight">KARMA <span class="kbd kbd-o text-[.7em]">ON/OFF</span> 하나 켜고 화음을 누르면,<br class="hidden sm:block"> 아르페지오와 반주 패턴이 자동으로 나와요</h2>
           <p class="text-ink-soft">KARMA는 아르페지에이터 · 드럼 그루브 · 프레이즈를 만들어 주는 크로노스의 자동 연주 엔진이에요. 따로 된 아르페지에이터 버튼 대신 KARMA가 그 역할을 해요.</p>
@@ -638,7 +639,7 @@
            ===================================================== -->
       <section id="step-5" role="tabpanel" aria-labelledby="tab-5" class="tab-panel pt-8 hidden">
         <div class="flex flex-wrap gap-6">
-          <div class="flex-1 basis-[480px] flex flex-col gap-3.5 p-7 sm:p-8 rounded-[18px] border border-line bg-[radial-gradient(120%_140%_at_0%_0%,rgba(61,184,255,.12),transparent_55%),linear-gradient(180deg,#181B1F,#101214)]">
+          <div class="step-intro flex-1 basis-[480px] flex flex-col gap-3.5 p-7 sm:p-8 rounded-[18px] border border-line">
             <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">STEP 5 · 핵심</div>
             <h2 class="text-2xl sm:text-[30px] font-bold leading-snug tracking-tight">샘플은 Write로 남지 않아요.<br class="hidden sm:block"> 디스크에 저장하고, 켤 때 자동으로 불러오게 하세요</h2>
             <p class="text-ink-soft">크로노스는 컴퓨터에서 받은 WAV · SoundFont 같은 샘플을 불러오거나, 마이크 · 악기 소리나 자기 연주를 녹음(샘플링)해서 새 악기로 쓸 수 있어요. 대신 샘플은 Program처럼 내부 메모리에 Write되지 않아서, 저장과 불러오기만 따로 챙기면 돼요.</p>
@@ -755,7 +756,7 @@
           </div>
 
           <div class="mt-4 p-4 rounded-xl bg-led-blue/10 border border-led-blue/40 text-sm text-[#BFE6FF]">
-            <b>안 불러와질 때</b> · <span class="kbd">File contains unsupported data</span>가 뜨면 크로노스가 읽지 못하는 WAV · AIFF 형식이에요. 컴퓨터에서 <b>16비트 또는 24비트 WAV</b>로 다시 저장해 보세요. 8비트 파일은 16비트로 바뀌면서 메모리를 약 2배 써요.
+            <b>안 불러와질 때</b> · <span class="kbd">File contains unsupported data</span>가 뜨면 크로노스가 읽지 못하는 WAV · AIFF 형식이에요. 컴퓨터에서 <b>16비트 또는 24비트 WAV</b>로 다시 저장해 보세요. 24비트 WAV도 RAM 샘플로 불러오면 16비트로 변환돼요(Sequencer 오디오 트랙에서는 24비트 그대로 사용). 8비트 파일은 16비트로 바뀌면서 메모리를 약 2배 써요.
           </div>
         </div>
 
@@ -851,7 +852,7 @@
            STEP 6 · FAQ
            ===================================================== -->
       <section id="step-6" role="tabpanel" aria-labelledby="tab-6" class="tab-panel pt-8 hidden">
-        <div class="flex flex-col gap-3">
+        <div class="step-intro flex flex-col gap-3">
           <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">STEP 6 · 핵심</div>
           <h2 class="text-2xl sm:text-[30px] font-bold leading-snug tracking-tight">문제 대부분은 볼륨 · 저장 · 설정 세 가지에서 풀려요</h2>
           <p class="text-ink-soft">증상을 눌러 해결 순서를 확인하세요. 위에서부터 차례로 점검하면 돼요.</p>
@@ -890,7 +891,11 @@
   const tabs = $$('.tab-btn');
   function showTab(n, opts = {}) {
     n = String(n);
-    tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === n)));
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === n;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+    });
     $$('.tab-panel').forEach((p) => p.classList.toggle('hidden', p.id !== 'step-' + n));
     if (opts.updateHash !== false) {
       try { history.replaceState(null, '', '#step-' + n); } catch (e) { location.hash = 'step-' + n; }
@@ -904,6 +909,8 @@
     let j = null;
     if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
     if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+    if (e.key === 'Home') j = 0;
+    if (e.key === 'End') j = tabs.length - 1;
     if (j !== null) { e.preventDefault(); tabs[j].focus(); showTab(tabs[j].dataset.tab, { scroll: false }); }
   });
   $$('[data-goto]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.goto)));
@@ -985,13 +992,15 @@
   const checked = { prog: new Set(), setlist: new Set(), global: new Set() };
   const kindWrap = $('#write-kinds');
   kindWrap.innerHTML = Object.entries(WRITE).map(([k, v]) =>
-    `<button type="button" role="tab" data-kind="${k}" class="w-kind min-h-[40px] px-4 rounded-full border text-sm font-bold">${v.label}</button>`).join('');
+    `<button type="button" role="tab" id="write-tab-${k}" aria-controls="write-panel" data-kind="${k}" class="w-kind min-h-[40px] px-4 rounded-full border text-sm font-bold">${v.label}</button>`).join('');
   function renderWrite() {
     $$('.w-kind', kindWrap).forEach((b) => {
       const on = b.dataset.kind === writeKind;
       b.setAttribute('aria-selected', String(on));
+      b.tabIndex = on ? 0 : -1;
       b.className = 'w-kind min-h-[40px] px-4 rounded-full border text-sm font-bold ' + (on ? 'bg-led-blue border-led-blue text-[#04141F]' : 'bg-metal-600 border-[#343A42] text-ink-soft hover:border-led-blue');
     });
+    $('#write-panel').setAttribute('aria-labelledby', 'write-tab-' + writeKind);
     const st = WRITE[writeKind].steps, set = checked[writeKind];
     $('#write-list').innerHTML = st.map((s, i) => {
       const on = set.has(i);
@@ -1014,6 +1023,17 @@
     renderWrite();
     const el = $(`#write-list input[data-i="${i}"]`); if (el) el.focus();
   });
+  kindWrap.addEventListener('keydown', (e) => {
+    const buttons = $$('.w-kind', kindWrap);
+    const i = buttons.indexOf(document.activeElement);
+    if (i < 0) return;
+    const next = { ArrowRight: (i + 1) % buttons.length, ArrowLeft: (i - 1 + buttons.length) % buttons.length, Home: 0, End: buttons.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    writeKind = buttons[next].dataset.kind;
+    renderWrite();
+    buttons[next].focus();
+  });
   $('#write-reset').addEventListener('click', () => { checked[writeKind].clear(); renderWrite(); });
   renderWrite();
 
@@ -1029,6 +1049,7 @@
     { name: 'STR-1', kind: 'pcm', tag: '현 물리 모델링', line: '현을 뜯는 소리를 물리 모델링', when: '기타 · 하프처럼 튕기는 소리를 만들 때', v: 40, core: false },
     { name: 'MOD-7', kind: 'synth', tag: 'VPM 신스', line: '파형을 비틀어 만드는 VPM(FM 계열) 신스', when: '맑고 금속성 있는 독특한 소리가 필요할 때', v: 52, core: false }
   ];
+  const ENGINE_ART = { 'SGX-2': 'sgx2', 'EP-1': 'ep1', 'AL-1': 'al1', 'HD-1': 'hd1', 'CX-3': 'cx3', 'MS-20EX': 'ms20ex', 'PolysixEX': 'polysixex', 'STR-1': 'str1', 'MOD-7': 'mod7' };
   const EF = [['all', '전체'], ['piano', '피아노'], ['organ', '오르간'], ['synth', '신스'], ['pcm', '샘플 · 모델링']];
   let engFilter = 'all', engFocus = null;
   function renderEngines() {
@@ -1041,6 +1062,7 @@
       const cls = hl ? 'border-led-orange shadow-[0_0_0_1px_#FF9A3C,0_0_24px_rgba(255,154,60,.25)]' : (e.core ? 'border-led-blue/50' : 'border-line');
       const bg = e.core ? 'bg-gradient-to-b from-[#1B2630] to-[#121417]' : 'bg-gradient-to-b from-[#1A1D21] to-[#121417]';
       return `<article id="engine-${e.name}" class="rounded-2xl p-5 flex flex-col gap-2.5 border ${cls} ${bg} transition">
+        <img class="engine-art" src="assets/img/engine-${ENGINE_ART[e.name]}.webp" width="640" height="360" alt="" loading="lazy" decoding="async">
         <div class="flex items-center justify-between gap-2">
           <span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">${e.tag}</span>
           ${e.core ? '<span class="text-xs font-bold px-2.5 py-1 rounded-full bg-led-orange text-[#1A1004]">입문 추천</span>' : ''}
@@ -1244,7 +1266,9 @@
       '<span class="kbd">GLOBAL</span> → Basic Setup에서 <b>Memory Protect</b> 체크 모두 끄기',
       '<span class="kbd">DISK</span> → File 페이지의 <b>Load</b> 탭 → Drive Select = <b>HDD</b>',
       '<b>FACTORY</b> 폴더를 열고 <b>PRELOAD.PCG</b> 선택 → Load',
-      '.PCG Contents = <b>All</b>, .KSC Allocation = <b>Clear All</b>로 설정 후 실행'
+      '.PCG Contents = <b>All</b>, .KSC Allocation = <b>Clear All</b>, Load Method = <b>KSC Settings</b>로 설정 → OK',
+      '<span class="kbd">GLOBAL</span> → <b>KSC Auto-Load</b>에서 <b>PRELOAD.KSC</b>의 Auto-load 켜기',
+      '공장 구성으로 복원하려면 다른 KSC의 Auto-load는 끄세요. 내 샘플의 자동 로드 설정도 바뀌므로 먼저 기록해 두세요'
     ] },
     { id: 'faq-blank', cat: 'screen', q: '화면이 어둡거나 아무것도 안 보여요', a: '연주는 되는데 화면만 안 보이면 밝기 문제일 수 있어요.', steps: [
       '<span class="kbd">GLOBAL</span>을 눌러 LED가 켜지는지 확인 (안 켜지면 재생 · 녹음을 멈추고 <span class="kbd">EXIT</span>을 몇 번 누른 뒤 다시)',
@@ -1364,6 +1388,7 @@
     if (!raw) { closeBox(); return; }
     const words = raw.split(/\s+/).map(norm).filter(Boolean);
     const whole = norm(raw);
+    if (!whole) { results = []; active = -1; renderBox(raw); return; }
     results = INDEX.map((it) => {
       let score = it.page ? 0 : 1;
       if (it._h.includes(whole)) score += 10;

@@ -31,16 +31,30 @@ KORG KRONOS 2를 처음 쓰는 연주자를 위한 6단계 인터랙티브 학�
 
 ## 파일 구조
 
-- `index.html` — 첫걸음 가이드 (단독 실행 가능, 인라인 스타일)
+- `index.html` — 첫걸음 가이드 (6단계, 기본 스타일은 인라인)
 - `advanced.html` 외 3개 — 심화 레퍼런스 (빌드 결과물)
 - `content/*.html` — 심화 페이지 본문 원본. **심화 페이지는 이 파일을 고친 뒤 `python3 tools/build.py`로 다시 만들어요**
 - `assets/` — 공통 스타일(`common.css`, `advanced.css`), Tailwind 설정(`tw-config.js`), 공통 스크립트(`site.js`), 전체 검색 색인(`search-index.js`, 자동 생성)
+- `assets/presentation.css`, `assets/img/` — 메인 배너, 단계별 배경, 엔진·심화 카드 이미지 19장. 패널·단자·신호 흐름 도식은 CSS로 유지해요.
 - `tools/build.py` — 심화 페이지 · 검색 색인 빌드, `tools/beginner-index.json` — 첫걸음 검색 항목
 
 ## 실행
 
 `index.html`을 브라우저로 열면 바로 볼 수 있어요. 심화 페이지는 `assets/` 폴더가 같은 위치에 있어야 해요.
 Tailwind CSS와 Google Fonts를 CDN으로 불러오므로 인터넷 연결이 필요해요.
+
+로컬 개발 서버는 저장소 루트에서 `python3 -m http.server 8000`으로 실행해요.
+
+## 동작 확인
+
+본문을 수정한 뒤 `python3 tools/build.py`로 심화 페이지와 검색 색인을 다시 만들어요.
+브라우저 검사는 Playwright와 Chromium이 있는 환경에서 `python3 tools/smoke_test.py`로 실행해요.
+없다면 `python3 -m pip install playwright`, `python3 -m playwright install chromium`으로 검사 도구를 준비할 수 있어요.
+
+검사는 임시 복사본에서 빌드를 두 번 확인하고, 검색·탭·키보드 조작·벡터·이펙트 경로·이미지 19장·모바일 가로 넘침을 점검해요.
+브라우저에 클라우드 프록시 인증서가 없는 환경에서는 `python3 tools/smoke_test.py --fetch-assets`를 쓸 수 있어요. 이 옵션은 공개 CDN 자산을 Python의 HTTPS 클라이언트로 받아 전달하며 TLS 인증서 검증은 유지해요.
+
+## GitHub Pages
 
 GitHub Pages로 공개하려면 저장소 **Settings → Pages**에서 `main` 브랜치의 루트(`/`)를 선택하세요.
 (비공개 저장소의 Pages는 유료 플랜에서만 쓸 수 있어요.)

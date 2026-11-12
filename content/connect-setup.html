@@ -3,7 +3,8 @@
             <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
             <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">뒷면 단자는 페달 · 디지털 · MIDI · USB · 오디오 출력 · 입력 · 전원, 7가지 무리예요</h2>
             <p class="mt-2 text-sm text-ink-sub">실제 위치가 아니라 <b class="text-ink-soft">종류별로 묶은</b> 그림이에요. 실제 배치는 기기 뒷면 인쇄를 함께 보세요. <b class="text-ink-soft">단자를 누르면</b> 설명이 나와요.</p>
-            <div class="mt-5 metal-brushed rounded-2xl p-5 overflow-x-auto">
+            <p id="jacks-scroll-help" class="scroll-hint">↔ 좌우로 밀어 모든 단자를 보세요.</p>
+            <div class="mt-5 metal-brushed rounded-2xl p-5 overflow-x-auto" tabindex="0" role="region" aria-label="뒷면 단자 지도" aria-describedby="jacks-scroll-help">
               <div id="jacks" class="flex items-end gap-2 min-w-[980px]"></div>
             </div>
             <div id="jack-info" class="mt-4 p-5 rounded-xl bg-metal-700 border border-line min-h-[100px]" aria-live="polite">

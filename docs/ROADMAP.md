@@ -15,7 +15,7 @@
 ## 결정된 구조
 - 첫걸음 `index.html`은 그대로 두고, 헤더에 **첫걸음 / 심화 레퍼런스** 전환 추가
 - 심화는 페이지를 나눔: `advanced.html`(허브), `sound-editing.html`, `effects.html`, `connect-setup.html`
-- 공통 파일: `assets/common.css`, `assets/common.js`(Tailwind 설정 · 헤더 · 검색), `assets/search-index.js`(사이트 전체 검색 색인)
+- 공통 파일: `assets/common.css`, `assets/advanced.css`, `assets/presentation.css`, `assets/tw-config.js`(Tailwind 설정), `assets/site.js`(검색 · 이동), `assets/search-index.js`(사이트 전체 검색 색인)
 - 검색은 사이트 전체 통합. 다른 페이지 결과는 `페이지.html#요소id`로 이동, `index.html`은 `#요소id`로 들어오면 해당 단계 탭을 열고 스크롤
 - 매뉴얼 기준: 시스템 v3.1, 엔진 이름은 SGX-2로 통일, 부팅 시간 수치는 넣지 않음
 

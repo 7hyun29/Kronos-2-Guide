@@ -1,7 +1,8 @@
           <!-- 01 구조 -->
           <section id="fx-overview" data-toc="이펙트 구조 한눈에" data-desc="IFX 12 · MFX 2 · TFX 2 · 197종" data-kw="이펙트 effect 구조 insert master total ifx mfx tfx 개수 몇개 197 신호 흐름 이펙터">
             <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
-            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">소리는 <span class="text-led-blue-soft">IFX</span>(개별) → <span class="text-led-blue-soft">MFX</span>(공간) → <span class="text-led-blue-soft">TFX</span>(마무리) 순서로 지나가요</h2>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1"><span class="text-led-blue-soft">IFX</span>로 개별 소리를, <span class="text-led-blue-soft">MFX</span>로 공간감을 만들고 <span class="text-led-blue-soft">TFX</span>로 마무리해요</h2>
+            <p class="mt-3 text-ink-soft">MFX는 Send로 보낸 소리만 처리해 Return으로 돌려줘요. 원음 경로와 MFX 처리음이 L/R에서 합쳐진 뒤 TFX를 지나 MAIN으로 나가요.</p>
             <div class="mt-5 grid gap-4 md:grid-cols-3">
               <div class="metal-card rounded-2xl p-5 flex flex-col gap-2">
                 <div class="flex items-center justify-between"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">IFX 1–12</span><span class="text-xs text-ink-sub">Insert</span></div>
@@ -31,21 +32,25 @@
                 <span class="font-bold mr-1">Bus Select =</span>
                 <div id="bus-opts" class="flex flex-wrap gap-2" role="group" aria-label="Bus Select 값 고르기"></div>
               </div>
-              <div class="mt-5 overflow-x-auto">
-                <div class="grid gap-2 min-w-[820px]" style="grid-template-columns: 1.1fr 24px 1fr 24px 1fr 24px 1fr 24px 1fr">
-                  <div class="node" data-n="src"><div class="k">소리</div><div class="v">OSC · Timbre · Track</div></div>
-                  <div class="arrow" data-a="a1">→</div>
-                  <div class="node" data-n="ifx"><div class="k">P8 Insert FX</div><div class="v">IFX 1–12</div></div>
-                  <div class="arrow" data-a="a2">→</div>
-                  <div class="node" data-n="mfx"><div class="k">Send 1·2 → P9</div><div class="v">MFX 1·2</div></div>
-                  <div class="arrow" data-a="a3">→</div>
-                  <div class="node" data-n="tfx"><div class="k">Return 1·2 / L/R</div><div class="v">TFX 1·2</div></div>
-                  <div class="arrow" data-a="a4">→</div>
-                  <div class="node" data-n="main"><div class="k">출력</div><div class="v">MAIN L/R</div></div>
-                </div>
-                <div class="grid gap-2 mt-2 min-w-[820px]" style="grid-template-columns: 1.1fr 24px 1fr 24px 1fr 24px 1fr 24px 1fr">
-                  <div></div><div class="arrow" data-a="a5">↘</div>
-                  <div class="node" data-n="indiv" style="grid-column: span 7"><div class="k">이펙트를 거치지 않음</div><div class="v">INDIVIDUAL 1–4 출력</div></div>
+              <p id="fx-scroll-help" class="scroll-hint">↔ 좌우로 밀어 전체 경로를 보세요. 주황색은 Send로 보낼 때의 MFX 경로예요.</p>
+              <div class="mt-5 overflow-x-auto" tabindex="0" role="region" aria-label="이펙트 병렬 라우팅 모형" aria-describedby="fx-scroll-help">
+                <div class="fx-map">
+                  <div class="node fx-source" data-n="src"><div class="k">소리</div><div class="v">OSC · Timbre · Track</div></div>
+                  <div class="arrow fx-to-ifx" data-a="a1">→</div>
+                  <div class="node fx-insert" data-n="ifx"><div class="k">P8 Insert FX</div><div class="v">IFX 1–12</div></div>
+                  <div class="arrow fx-to-lr" data-a="a2">→</div>
+                  <div class="node fx-mix" data-n="mix"><div class="k">원음 + Return 1·2</div><div class="v">L/R 합산</div></div>
+                  <div class="arrow fx-to-tfx" data-a="a3">→</div>
+                  <div class="node fx-total" data-n="tfx"><div class="k">P9 Total FX</div><div class="v">TFX 1·2</div></div>
+                  <div class="arrow fx-to-main" data-a="a4">→</div>
+                  <div class="node fx-main" data-n="main"><div class="k">출력</div><div class="v">MAIN L/R</div></div>
+                  <div class="node fx-send" data-n="send"><div class="k">OSC 또는 IFX 뒤</div><div class="v">Send 1·2</div></div>
+                  <div class="arrow fx-to-mfx" data-a="a6">→</div>
+                  <div class="node fx-master" data-n="mfx"><div class="k">처리음만 출력</div><div class="v">MFX 1·2</div></div>
+                  <div class="fx-return" data-n="return">↖ Return 1·2 → 위 L/R에 합산</div>
+                  <div class="arrow fx-to-indiv" data-a="a5">↘</div>
+                  <div class="node fx-indiv" data-n="indiv"><div class="k">이펙트를 거치지 않음</div><div class="v">INDIVIDUAL 1–4 출력</div></div>
+                  <div class="fx-direct" data-n="direct">L/R 선택: IFX를 건너뛰고 L/R에 직접 합산</div>
                 </div>
               </div>
               <p id="bus-desc" class="mt-4 text-[15px] text-ink-soft" aria-live="polite"></p>
@@ -57,7 +62,7 @@
               </div>
               <div class="p-5 rounded-2xl bg-led-orange/10 border border-led-orange/40 flex flex-col gap-2">
                 <h3 class="font-bold text-led-orange-soft">리버브가 안 들릴 때</h3>
-                <p class="text-[15px] text-[#E6DACB]">MFX는 <b>Send가 0이면 소리가 안 들어가요.</b> Return 1 · 2도 확인. Combination에서는 실제 Send = Timbre의 Send × <b>Program 안의 Send</b>라서, Program 쪽이 0이면 아무리 올려도 0이에요.</p>
+                <p class="text-[15px] text-[#E6DACB]">MFX는 <b>Send가 0이면 소리가 안 들어가요.</b> Return 1 · 2도 확인하세요. Combination에서 Bus Select가 <b>L/R·Off</b>이면 Timbre Send와 Program의 OSC Send가 함께 적용돼요. <b>IFX1–12</b>를 거치면 Insert FX 페이지에서 IFX 뒤의 Send 1 · 2를 확인하세요.</p>
               </div>
             </div>
           </section>
@@ -264,19 +269,19 @@
 (function () {
   'use strict';
   const BUS = {
-    lr: { label: 'L/R', on: ['src', 'tfx', 'main'], mfx: true, arrows: ['a1', 'a2', 'a3', 'a4'], desc: '<b>L/R</b> — IFX를 건너뛰고 TFX를 지나 MAIN 출력으로. Send 1 · 2(OSC MFX Send)로 MFX에도 보낼 수 있어요.' },
-    ifx: { label: 'IFX1–12', on: ['src', 'ifx', 'tfx', 'main'], mfx: true, arrows: ['a1', 'a2', 'a3', 'a4'], desc: '<b>IFX1–12</b> — 고른 Insert 이펙트로. 지난 뒤의 길은 Insert FX 페이지의 Bus Sel · Send로 다시 정해요(보통 L/R → TFX → MAIN).' },
+    lr: { label: 'L/R', on: ['src', 'mix', 'tfx', 'main', 'direct'], mfx: true, arrows: ['a3', 'a4', 'a6'], desc: '<b>L/R</b> — IFX를 건너뛰고 TFX를 지나 MAIN 출력으로. Send 1 · 2(OSC MFX Send)로 MFX에도 보낼 수 있어요.' },
+    ifx: { label: 'IFX1–12', on: ['src', 'ifx', 'mix', 'tfx', 'main'], mfx: true, arrows: ['a1', 'a2', 'a3', 'a4', 'a6'], desc: '<b>IFX1–12</b> — 고른 Insert 이펙트로. 지난 뒤의 길은 Insert FX 페이지의 Bus Sel · Send로 다시 정해요(보통 L/R → TFX → MAIN).' },
     indiv: { label: '1–4 · 1/2 · 3/4', on: ['src', 'indiv'], mfx: false, arrows: ['a5'], desc: '<b>1–4, 1/2, 3/4</b> — 뒷면 INDIVIDUAL 출력으로 바로. IFX · MFX · TFX를 하나도 거치지 않아요. 외부 믹서에서 따로 처리할 때.' },
-    off: { label: 'Off', on: ['src', 'mfx', 'tfx', 'main'], mfx: true, onlyMfx: true, arrows: ['a3', 'a4'], desc: '<b>Off</b> — 메인 · 개별 출력으로는 안 나가고, Send 1 · 2만큼 MFX로만 보내요. MFX에 직렬로 연결할 때.' }
+    off: { label: 'Off', on: ['src', 'mix', 'tfx', 'main'], mfx: true, onlyMfx: true, arrows: ['a3', 'a4', 'a6'], desc: '<b>Off</b> — 메인 · 개별 출력으로는 안 나가고, Send 1 · 2만큼 MFX로만 보내요. 원음 없이 MFX 처리음만 쓰고 싶을 때.' }
   };
   let bus = 'ifx';
   function render() {
     document.getElementById('bus-opts').innerHTML = Object.entries(BUS).map(([k, v]) => `<button type="button" class="chip" data-b="${k}" aria-pressed="${k === bus}">${v.label}</button>`).join('');
     const b = BUS[bus];
-    document.querySelectorAll('#fx-routing .node[data-n]').forEach((n) => {
+    document.querySelectorAll('#fx-routing [data-n]').forEach((n) => {
       const id = n.dataset.n;
       const lit = b.on.includes(id);
-      const mfxLit = id === 'mfx' && b.mfx;
+      const mfxLit = ['send', 'mfx', 'return'].includes(id) && b.mfx;
       n.classList.toggle('on', lit && id !== 'mfx');
       n.classList.toggle('on-o', mfxLit);
       n.classList.toggle('dim', !lit && !mfxLit);

@@ -310,7 +310,7 @@ window.KRONOS_INDEX = [
 "id": "faq-factory",
 "title": "공장 초기 소리로 되돌리고 싶어요",
 "desc": "PRELOAD.PCG 파일을 불러오면 돼요. 단, 지금 내부 소리는 전부 지워지니 먼저 백업하세요!",
-"kw": "먼저  Save All 로 내 소리 백업 (위 \"데이터 백업\" 참고)  GLOBAL  → Basic Setup에서  Memory Protect  체크 모두 끄기  DISK  → File 페이지의  Load  탭 → Drive Select =  HDD   FACTORY  폴더를 열고  PRELOAD.PCG  선택 → Load .PCG Contents =  All , .KSC Allocation =  Clear All 로 설정 후 실행 초기화 공장 리셋 reset"
+"kw": "먼저  Save All 로 내 소리 백업 (위 \"데이터 백업\" 참고)  GLOBAL  → Basic Setup에서  Memory Protect  체크 모두 끄기  DISK  → File 페이지의  Load  탭 → Drive Select =  HDD   FACTORY  폴더를 열고  PRELOAD.PCG  선택 → Load .PCG Contents =  All , .KSC Allocation =  Clear All 로 설정 후 실행 초기화 공장 리셋 reset KSC Settings KSC Auto-Load PRELOAD.KSC 자동 로드 공장 복원"
 },
 {
 "page": "index.html",

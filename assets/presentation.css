@@ -1,0 +1,64 @@
+/* 장식 이미지와 반응형 레이아웃. 패널·단자 도식은 기존 CSS로 유지해요. */
+.guide-hero {
+  margin: 28px 0 18px;
+  padding: 32px;
+  min-height: 330px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+  border: 1px solid #2A323A;
+  border-radius: 22px;
+  background: linear-gradient(90deg, rgba(5,8,12,.3), rgba(5,8,12,.08)), url('img/hero.webp') center/cover;
+  box-shadow: 0 20px 60px #0005;
+}
+.guide-hero > div:first-child { max-width: 740px; }
+.guide-hero > div:last-child { flex: none; width: 610px; max-width: 100%; }
+.tab-btn, .step-intro h2 { word-break: keep-all; overflow-wrap: anywhere; }
+.step-intro {
+  padding: 28px;
+  min-width: 0;
+  border: 1px solid #2A2E34;
+  border-radius: 18px;
+  background: linear-gradient(90deg, rgba(14,19,24,.96), rgba(14,19,24,.65)), var(--step-art) center/cover;
+}
+#step-1 { --step-art: url('img/step-1.webp'); }
+#step-2 { --step-art: url('img/step-2.webp'); }
+#step-3 { --step-art: url('img/step-3.webp'); }
+#step-4 { --step-art: url('img/step-4.webp'); }
+#step-5 { --step-art: url('img/step-5.webp'); }
+#step-6 { --step-art: url('img/step-6.webp'); }
+#engine-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); }
+.engine-art, .reference-art { object-fit: cover; aspect-ratio: 16 / 9; max-width: none; border-radius: 14px 14px 0 0; border-bottom: 1px solid #2A2E34; }
+.engine-art { width: calc(100% + 40px); margin: -20px -20px 8px; }
+.reference-art { width: calc(100% + 48px); margin: -24px -24px 8px; }
+.scroll-hint { margin: 12px 0 0; font-size: 13px; color: #A2A8B0; }
+.vector-controls { display: grid; gap: 12px; width: 100%; max-width: 220px; }
+.vector-controls label { display: grid; grid-template-columns: 32px 1fr; align-items: center; gap: 8px; font-size: 13px; }
+.vector-controls input { width: 100%; accent-color: #3DB8FF; }
+.fx-map { display: grid; grid-template-columns: 1.1fr 24px 1fr 24px 1fr 24px 1fr 24px 1fr; gap: 10px 8px; min-width: 820px; align-items: stretch; }
+.fx-map .fx-source { grid-area: 1 / 1; }
+.fx-map .fx-to-ifx { grid-area: 1 / 2; }
+.fx-map .fx-insert { grid-area: 1 / 3; }
+.fx-map .fx-to-lr { grid-area: 1 / 4; }
+.fx-map .fx-mix { grid-area: 1 / 5; }
+.fx-map .fx-to-tfx { grid-area: 1 / 6; }
+.fx-map .fx-total { grid-area: 1 / 7; }
+.fx-map .fx-to-main { grid-area: 1 / 8; }
+.fx-map .fx-main { grid-area: 1 / 9; }
+.fx-map .fx-send { grid-area: 2 / 3; }
+.fx-map .fx-to-mfx { grid-area: 2 / 4; }
+.fx-map .fx-master { grid-area: 2 / 5; }
+.fx-map .fx-return { grid-area: 2 / 6 / 3 / 10; align-self: center; text-align: left; color: #FFC08A; font-size: 13px; }
+.fx-map .fx-to-indiv { grid-area: 3 / 2; }
+.fx-map .fx-indiv { grid-area: 3 / 3 / 4 / 6; }
+.fx-map .fx-direct { grid-area: 3 / 6 / 4 / 10; align-self: center; text-align: left; color: #A2A8B0; font-size: 13px; }
+.fx-map .dim { opacity: .35; }
+@media (max-width: 639px) {
+  .guide-hero { margin-top: 16px; padding: 22px 18px; min-height: 0; background-position: 58% center; background-image: linear-gradient(90deg, rgba(5,8,12,.94), rgba(5,8,12,.72)), url('img/hero.webp'); }
+  .guide-hero h1 { font-size: 28px; word-break: keep-all; }
+  .guide-hero > div:first-child { min-width: 0; }
+  .step-intro { padding: 22px; }
+  #vec-pad { max-width: 100%; }
+}

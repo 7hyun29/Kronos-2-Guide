@@ -58,6 +58,7 @@
     if (!raw) { closeBox(); return; }
     const words = raw.split(/\s+/).map(norm).filter(Boolean);
     const whole = norm(raw);
+    if (!whole) { results = []; active = -1; renderBox(raw); return; }
     results = INDEX.map((it) => {
       let score = 0;
       if (it._h.includes(whole)) score += 10;

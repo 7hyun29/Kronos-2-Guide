@@ -49,6 +49,7 @@ HEAD = """<!DOCTYPE html>
 <script src="assets/tw-config.js"></script>
 <link rel="stylesheet" href="assets/common.css">
 <link rel="stylesheet" href="assets/advanced.css">
+<link rel="stylesheet" href="assets/presentation.css">
 </head>
 <body class="min-h-screen">
 <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-led-blue focus:text-[#04141F] focus:font-bold">본문으로 건너뛰기</a>
@@ -135,7 +136,7 @@ def build_toc(body):
     links = "\n".join(
         f'            <li><a href="#{sid}" data-toc-link class="toc-link block px-3 py-2 rounded-lg border border-transparent text-sm text-ink-sub hover:text-ink">{html.escape(label)}</a></li>'
         for sid, label in items)
-    return f"""        <aside class="lg:sticky lg:top-24 self-start">
+    return f"""        <aside class="min-w-0 lg:sticky lg:top-24 self-start">
           <nav aria-label="이 페이지 목차" class="rounded-2xl bg-metal-700 border border-line p-3">
             <div class="px-3 pt-1 pb-2 font-mono font-bold text-[11px] tracking-[.18em] text-led-orange">이 페이지</div>
             <ol class="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible">
@@ -179,7 +180,7 @@ def main():
         out = HEAD.format(title=p["title"])
         out += HEADER.format(kicker=p["kicker"], h1=p["h1"], lead=p["lead"], quick=quick, topics=topic_nav(p["file"]))
         if p["toc"]:
-            out += '      <div class="mt-8 grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">\n' + build_toc(src)
+            out += '      <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">\n' + build_toc(src)
             out += '        <main id="main" class="min-w-0 flex flex-col gap-14">\n' + src.strip() + "\n        </main>\n      </div>\n"
         else:
             out += '      <main id="main" class="mt-8">\n' + src.strip() + "\n      </main>\n"
