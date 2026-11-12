@@ -1,6 +1,16 @@
-# 심화 레퍼런스 작업 계획 (진행 중)
+# 심화 레퍼런스 작업 기록
 
-첫걸음 가이드(`index.html`, 6단계)는 완성. 다음은 **심화 레퍼런스**.
+첫걸음 가이드(`index.html`, 6단계)와 **심화 레퍼런스 4페이지 완성**(2026-11-12).
+
+## 완료
+- `advanced.html`(허브), `sound-editing.html`, `effects.html`, `connect-setup.html`
+- 공통 자산 `assets/`, 빌드 `tools/build.py`, 전체 통합 검색(첫걸음 ↔ 심화 이동)
+- `index.html` 헤더에 첫걸음 / 심화 전환, `#요소id`로 들어오면 해당 단계 탭을 열고 이동
+
+## 다음에 해볼 만한 것
+- Sequencer · 녹음 심화 (MIDI · 오디오 트랙, 패턴, RPPR)
+- Combination 심화 (Key Zone · Velocity Zone, Timbre 설정)
+- Wave Sequence · Drum Kit 편집
 
 ## 결정된 구조
 - 첫걸음 `index.html`은 그대로 두고, 헤더에 **첫걸음 / 심화 레퍼런스** 전환 추가
@@ -31,7 +41,7 @@
 - Effect Preset(P): 이펙트별 설정을 프리셋으로 저장 (p.231), Common FX LFO (p.230) — 아직 세부 미확인
 - 처리량은 P0의 Perf Meters 탭에서 확인
 
-## 아직 조사 필요
+## (기록) 조사 당시 남았던 항목 — 모두 반영됨
 - Common FX LFO, Effect Presets 세부 (Operation Guide p.230–231)
 - 음색 편집: HD-1 Program P1–P9 페이지 구성, 엔진별 Tone Adjust 항목 (Parameter Guide)
 - 연결 · 설정: USB-MIDI · MIDI 채널 · Local Control · MIDI Clock, AUDIO OUTPUT MAIN/INDIVIDUAL, S/P DIF, USB 오디오, Global 튜닝 · 트랜스포즈 · 벨로시티/애프터터치 커브 · 페달 설정

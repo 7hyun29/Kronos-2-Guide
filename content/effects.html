@@ -1,0 +1,290 @@
+          <!-- 01 구조 -->
+          <section id="fx-overview" data-toc="이펙트 구조 한눈에" data-desc="IFX 12 · MFX 2 · TFX 2 · 197종" data-kw="이펙트 effect 구조 insert master total ifx mfx tfx 개수 몇개 197 신호 흐름 이펙터">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">소리는 <span class="text-led-blue-soft">IFX</span>(개별) → <span class="text-led-blue-soft">MFX</span>(공간) → <span class="text-led-blue-soft">TFX</span>(마무리) 순서로 지나가요</h2>
+            <div class="mt-5 grid gap-4 md:grid-cols-3">
+              <div class="metal-card rounded-2xl p-5 flex flex-col gap-2">
+                <div class="flex items-center justify-between"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">IFX 1–12</span><span class="text-xs text-ink-sub">Insert</span></div>
+                <h3 class="text-lg font-bold">소리마다 따로</h3>
+                <p class="text-[15px] text-ink-soft">특정 오실레이터 · 팀버 · 트랙에만 거는 이펙트. 앰프 · 와우 · 컴프 · 로터리처럼 그 악기의 소리를 바꾸는 용도. 줄줄이 이을 수도 있어요(Chain).</p>
+              </div>
+              <div class="metal-card rounded-2xl p-5 flex flex-col gap-2">
+                <div class="flex items-center justify-between"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">MFX 1–2</span><span class="text-xs text-ink-sub">Master</span></div>
+                <h3 class="text-lg font-bold">함께 쓰는 공간</h3>
+                <p class="text-[15px] text-ink-soft">리버브 · 딜레이 · 코러스처럼 여러 소리가 나눠 쓰는 이펙트. Send 1 · 2로 '얼마나 보낼지'를 정해요.</p>
+              </div>
+              <div class="metal-card rounded-2xl p-5 flex flex-col gap-2">
+                <div class="flex items-center justify-between"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">TFX 1–2</span><span class="text-xs text-ink-sub">Total</span></div>
+                <h3 class="text-lg font-bold">최종 마무리</h3>
+                <p class="text-[15px] text-ink-soft">메인 출력 직전 전체 믹스에 거는 EQ · 컴프 · 리미터. Set List는 TFX2 뒤에 9밴드 그래픽 EQ가 하나 더 있어요.</p>
+              </div>
+            </div>
+            <p class="mt-3 text-sm text-ink-sub">모두 스테레오 입출력이고, 각 칸에 197가지 중 아무거나 쓸 수 있어요. 대신 처리량에는 한계가 있어 P0의 <b class="text-ink-soft">Perf Meters</b> 탭에서 확인할 수 있어요. 이펙트를 아주 많이 쓰면 동시 발음 수가 조금 줄 수 있어요.</p>
+          </section>
+
+          <!-- 02 라우팅 -->
+          <section id="fx-routing" data-toc="Bus Select 라우팅" data-desc="소리를 어느 길로 보낼지" data-kw="라우팅 routing bus select 버스 이펙트 안걸려요 안 걸림 send return 센드 리턴 개별 출력 individual l/r off 경로">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1"><b>Bus Select</b> 하나가 소리의 길을 정해요. 눌러서 길을 확인해 보세요</h2>
+            <div class="mt-5 metal-card rounded-2xl p-5 sm:p-6">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold mr-1">Bus Select =</span>
+                <div id="bus-opts" class="flex flex-wrap gap-2" role="group" aria-label="Bus Select 값 고르기"></div>
+              </div>
+              <div class="mt-5 overflow-x-auto">
+                <div class="grid gap-2 min-w-[820px]" style="grid-template-columns: 1.1fr 24px 1fr 24px 1fr 24px 1fr 24px 1fr">
+                  <div class="node" data-n="src"><div class="k">소리</div><div class="v">OSC · Timbre · Track</div></div>
+                  <div class="arrow" data-a="a1">→</div>
+                  <div class="node" data-n="ifx"><div class="k">P8 Insert FX</div><div class="v">IFX 1–12</div></div>
+                  <div class="arrow" data-a="a2">→</div>
+                  <div class="node" data-n="mfx"><div class="k">Send 1·2 → P9</div><div class="v">MFX 1·2</div></div>
+                  <div class="arrow" data-a="a3">→</div>
+                  <div class="node" data-n="tfx"><div class="k">Return 1·2 / L/R</div><div class="v">TFX 1·2</div></div>
+                  <div class="arrow" data-a="a4">→</div>
+                  <div class="node" data-n="main"><div class="k">출력</div><div class="v">MAIN L/R</div></div>
+                </div>
+                <div class="grid gap-2 mt-2 min-w-[820px]" style="grid-template-columns: 1.1fr 24px 1fr 24px 1fr 24px 1fr 24px 1fr">
+                  <div></div><div class="arrow" data-a="a5">↘</div>
+                  <div class="node" data-n="indiv" style="grid-column: span 7"><div class="k">이펙트를 거치지 않음</div><div class="v">INDIVIDUAL 1–4 출력</div></div>
+                </div>
+              </div>
+              <p id="bus-desc" class="mt-4 text-[15px] text-ink-soft" aria-live="polite"></p>
+            </div>
+            <div class="mt-5 grid gap-4 md:grid-cols-2">
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold">IFX를 지난 뒤의 길</h3>
+                <p class="text-[15px] text-ink-soft">Insert FX 페이지에서 IFX 출력마다 <b>Pan · Bus Sel · Send 1 · Send 2</b>를 다시 정해요. 보통 Bus Sel = L/R. Chain으로 이었다면 마지막 IFX의 설정이 쓰여요.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-led-orange/10 border border-led-orange/40 flex flex-col gap-2">
+                <h3 class="font-bold text-led-orange-soft">리버브가 안 들릴 때</h3>
+                <p class="text-[15px] text-[#E6DACB]">MFX는 <b>Send가 0이면 소리가 안 들어가요.</b> Return 1 · 2도 확인. Combination에서는 실제 Send = Timbre의 Send × <b>Program 안의 Send</b>라서, Program 쪽이 0이면 아무리 올려도 0이에요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 03 Program에서 -->
+          <section id="fx-program" data-toc="Program에서 이펙트 걸기" data-desc="P8 Routing → Insert FX → P9" data-kw="이펙트 걸기 이펙트 설정 program 프로그램 insert fx 페이지 chain 체인 직렬 on off 이펙트 바꾸기 copy swap">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">P8에서 IFX, P9에서 MFX · TFX. 고르고 → 켜고 → 다듬기</h2>
+            <div class="mt-5 grid gap-6 lg:grid-cols-3">
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3">
+                <span class="font-mono font-bold text-xs text-led-blue-soft">A · INSERT (P8)</span>
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><b>P8 Insert Effect → Routing</b>에서 Bus Select = <b>IFX1</b></span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5"><b>Insert FX</b> 페이지에서 IFX1 팝업 → 카테고리 → 이펙트</span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5"><b>On/Off</b>로 켜기. 여러 개를 이으려면 <b>Chain</b> 체크</span></div>
+                <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5"><b>IFX 1–12</b> 탭에서 파라미터 · Wet/Dry 다듬기</span></div>
+              </div>
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3">
+                <span class="font-mono font-bold text-xs text-led-blue-soft">B · MASTER (P9)</span>
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><b>P9 Master/Total Effect → Routing</b>에서 MFX1 · 2 고르기</span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">On으로 켜고 <b>Return 1 · 2</b>로 나오는 양 조절</span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">보내는 양은 Send 1 · 2 (IFX 뒤 또는 OSC MFX Send)</span></div>
+                <p class="text-sm text-ink-sub">MFX는 원음(Dry)을 내보내지 않고 이펙트 소리만 섞어요.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3">
+                <span class="font-mono font-bold text-xs text-led-blue-soft">C · TOTAL (P9)</span>
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">같은 P9 Routing에서 TFX1 · 2 고르기</span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">On으로 켜고 TFX 탭에서 최종 EQ · 컴프 다듬기</span></div>
+                <p class="text-sm text-ink-sub">Bus Select가 L/R인 소리와 MFX 출력이 TFX를 지나 MAIN으로 가요. Off면 원음 그대로 통과.</p>
+              </div>
+            </div>
+            <p class="mt-4 text-sm text-ink-sub"><b class="text-ink-soft">편한 메뉴:</b> Copy Insert Effect(다른 Program에서 설정 복사), Swap Insert Effect(IFX1 ↔ IFX12 자리 바꾸기). 이펙트 설정은 Program과 함께 저장되니 <b class="text-ink-soft">Write Program</b>만 하면 돼요. Drum Track의 라우팅은 P1 Basic/Vector의 Drum Track 페이지(EXi는 P4)에서 따로 정해요.</p>
+          </section>
+
+          <!-- 04 Combination · Song -->
+          <section id="fx-combi" data-toc="Combination · Song에서" data-desc="팀버 · 트랙마다 라우팅" data-kw="combination 콤비 song 시퀀서 팀버 timbre 트랙 routing1 routing2 이펙트 팀버별 send 곱하기">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">Combination · Song은 자기만의 이펙트 설정을 갖고, 팀버(트랙)마다 길을 따로 정해요</h2>
+            <div class="mt-5 grid gap-6 lg:grid-cols-2">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><b>P8 Insert Effect → Routing1</b>: 팀버마다 Bus Select · Send 1 · 2</span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">화면 위 그림에서 어떤 팀버가 어떤 IFX를 쓰는지 바로 보여요</span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5"><b>Insert FX</b>에서 IFX를 고르고 켜고 Chain · Bus Sel · Send 설정</span></div>
+                <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">MFX · TFX는 P9에서 Program과 똑같이</span></div>
+              </div>
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold">알아두기</h3>
+                <p class="text-[15px] text-ink-soft"><b>Routing2</b>에는 FX Control Bus · REC Bus가 있어요(아래 사이드체인 참고). Sequencer는 MIDI Routing 1/2와 Audio Routing 1/2로 나뉘어요.</p>
+                <p class="text-[15px] text-ink-soft">Sequencer에서는 이펙트를 바꾸거나 파라미터를 움직인 것을 곡에 기록해 자동으로 재생할 수 있어요.</p>
+                <p class="text-sm text-ink-sub">Program에서 쓰던 IFX 설정을 가져오려면 Insert FX 페이지 메뉴의 <b class="text-ink-soft">Copy Insert Effect</b>를 써요. Quick Layer · Split으로 합친 Combination이 원래 소리와 조금 다르게 들리는 것도 MFX · TFX가 메인 Program 것을 따라가기 때문이에요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 05 종류 -->
+          <section id="fx-types" data-toc="197가지 이펙트 종류" data-desc="카테고리 10개와 번호 범위" data-kw="이펙트 종류 카테고리 리버브 reverb 딜레이 delay 코러스 chorus 플랜저 페이저 컴프 compressor 리미터 eq 오버드라이브 앰프 로터리 피치 시프터 보코더 vocoder 빈티지">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">팝업에서 카테고리부터 고르면 197가지도 금방 찾아요</h2>
+            <div class="mt-5 overflow-x-auto rounded-2xl border border-line">
+              <table class="tbl">
+                <thead><tr><th>번호</th><th>카테고리</th><th>들어 있는 것</th><th>이럴 때</th></tr></thead>
+                <tbody>
+                  <tr><td class="font-mono">000–010</td><td><b>Dynamics</b></td><td>컴프레서 · 리미터 · 게이트</td><td>세기를 고르게, 끝을 깔끔하게</td></tr>
+                  <tr><td class="font-mono">011–026</td><td><b>EQ/Filter</b></td><td>EQ · 멀티 필터 · 익사이터 · 와우</td><td>음색 다듬기, 와우 효과</td></tr>
+                  <tr><td class="font-mono">027–039</td><td><b>OD/Amp/Mic</b></td><td>오버드라이브 · 기타/베이스 앰프 · 마이크 프리앰프</td><td>오르간 · 기타를 거칠게</td></tr>
+                  <tr><td class="font-mono">040–054</td><td><b>Cho/Fln/Phs</b></td><td>코러스 · 플랜저 · 페이저</td><td>넓고 일렁이는 소리</td></tr>
+                  <tr><td class="font-mono">055–076</td><td><b>Mod/P.Shift</b></td><td>트레몰로 · 로터리 스피커 · 피치 시프터</td><td>오르간 레슬리, 화음 더하기</td></tr>
+                  <tr><td class="font-mono">077–099</td><td><b>Delay</b></td><td>여러 종류의 딜레이</td><td>메아리, 템포 맞춘 반복</td></tr>
+                  <tr><td class="font-mono">100–108</td><td><b>Reverb/ER</b></td><td>리버브 · 초기 반사</td><td>공간감</td></tr>
+                  <tr><td class="font-mono">109–140</td><td><b>Mono-Mono</b></td><td>모노 이펙트 2개를 직렬로</td><td>한 칸에 두 이펙트</td></tr>
+                  <tr><td class="font-mono">141–185</td><td><b>Mono/Mono</b></td><td>왼쪽 · 오른쪽에 서로 다른 모노 이펙트</td><td>두 소리에 다른 처리</td></tr>
+                  <tr><td class="font-mono">186–197</td><td><b>Vintage</b></td><td>EP-1 · CX-3에서 온 빈티지 이펙트</td><td>옛 장비 느낌</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 06 Dmod -->
+          <section id="fx-dmod" data-toc="실시간 조절 (Dmod)" data-desc="조이스틱 · 스위치로 이펙트 움직이기" data-kw="dmod dynamic modulation 다이나믹 모듈레이션 실시간 조이스틱 이펙트 조절 딜레이 양 피드백 sw1 페달로 이펙트">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">Dmod로 조이스틱 · 스위치 · 페달 · MIDI가 이펙트 파라미터를 실시간으로 움직여요</h2>
+            <div class="mt-5 grid gap-6 lg:grid-cols-2">
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3">
+                <h3 class="font-bold">해 보기 ①: 조이스틱을 밀면 딜레이가 생기게</h3>
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">IFX1에 <b>091: L/C/R BPM Delay</b>를 걸고 딜레이가 들리는지 확인</span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5"><b>P8 → IFX1</b> 페이지에서 Input Level Dmod = <b>+100</b></span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">Source = <b>JS+Y (CC#01)</b> → 딜레이가 사라졌다가, 조이스틱을 앞으로 밀수록 커져요</span></div>
+              </div>
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3">
+                <h3 class="font-bold">해 보기 ②: SW1을 누르면 메아리가 길게</h3>
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><b>P1 Basic/Vector → Set Up Controllers</b>에서 SW1 = <b>SW1 Mod. (CC#80)</b>, Mode = <b>Toggle</b></span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">IFX1의 Feedback Source = SW1 Mod.(CC#80), Amount = <b>+30</b></span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">조이스틱을 밀고 SW1을 누르면 피드백이 올라가 딜레이가 오래 남아요</span></div>
+                <p class="text-sm text-ink-sub">Amount를 −10으로 두면 반대로 SW1을 누를 때 피드백이 0이 돼요.</p>
+              </div>
+            </div>
+            <p class="mt-3 text-sm text-ink-sub">Combination · Song에서는 IFX로 보낸 트랙의 MIDI 채널로 Dmod · Pan(CC#8) · Send를 받아요. 채널 옆 별표(*)가 그 채널이에요.</p>
+          </section>
+
+          <!-- 07 Tempo -->
+          <section id="fx-tempo" data-toc="템포에 맞추기" data-desc="BPM = MIDI · 음표 길이" data-kw="템포 tempo 싱크 sync bpm midi 딜레이 템포 맞추기 박자 8분음표 lfo 싱크 karma 템포">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">BPM을 <b>MIDI</b>로 두면 딜레이 · LFO가 TEMPO 노브와 KARMA 템포를 따라가요</h2>
+            <div class="mt-5 grid gap-6 lg:grid-cols-2">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">BPM 딜레이(예: 091 L/C/R BPM Delay)에서 <b>BPM = MIDI</b></span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">L · C · R의 <b>Delay Base Note</b>와 <b>Times</b> 정하기 (예: 8분음표 × 1)</span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5"><span class="kbd">TEMPO</span> 노브를 돌리면 딜레이 간격도 따라 바뀌어요</span></div>
+                <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">KARMA를 켜면 KARMA 템포와도 맞아요</span></div>
+              </div>
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold">LFO가 있는 이펙트</h3>
+                <p class="text-[15px] text-ink-soft">코러스 · 페이저 · 트레몰로 등은 이펙트 파라미터의 <b>MIDI/TEMPO Sync = On</b>, <b>BPM = MIDI</b>로 두면 흔들림이 박자에 맞아요.</p>
+                <p class="text-sm text-ink-sub">딜레이 소리가 나는 중에 템포를 바꾸면 순간 잡음이 날 수 있어요. 고장이 아니에요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 08 Common FX LFO -->
+          <section id="fx-common-lfo" data-toc="Common FX LFO" data-desc="여러 이펙트를 같은 박자로 흔들기" data-kw="common fx lfo 공통 lfo 위상 phase 플랜저 페이저 오토팬 동기 맞추기">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">플랜저 · 페이저 · 오토팬을 한 LFO로 묶으면 같은 위상으로 함께 움직여요</h2>
+            <div class="mt-5 grid gap-6 lg:grid-cols-2">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><b>P8 → Common FX LFO</b> 페이지에서 LFO 1 · 2의 속도와 리셋 조건 정하기</span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">각 모듈레이션 이펙트의 <b>LFO Type</b>을 <b>Common 1</b>(또는 2)로</span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">이펙트마다 파형과 <b>Phase Offset</b>은 따로 줄 수 있어요 (예: 오토팬만 +90°)</span></div>
+              </div>
+              <p class="p-5 rounded-2xl bg-metal-700 border border-line text-[15px] text-ink-soft">같은 속도로 맞춰도 이펙트마다 LFO가 따로 돌면 위상이 어긋나요. Common FX LFO는 그걸 하나로 묶어 주는 기능이에요. Program · Combination · Sequencer · Sampling 모드에 있어요.</p>
+            </div>
+          </section>
+
+          <!-- 09 Presets -->
+          <section id="fx-presets" data-toc="이펙트 프리셋" data-desc="P00–P15 · U00–U15 · Write FX Preset" data-kw="이펙트 프리셋 preset 저장 불러오기 write fx preset u00 즐겨찾기 설정 재사용">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">자주 쓰는 이펙트 설정은 프리셋으로 저장해 다른 소리에서도 꺼내 써요</h2>
+            <div class="mt-5 grid gap-6 lg:grid-cols-2">
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3">
+                <h3 class="font-bold">불러오기</h3>
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">Insert FX 페이지에서 이펙트 고르기 → 기본값 <b>P00: Initial Set</b></span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">IFX 탭의 <b>P (Effect Preset)</b>에서 P00–P15(공장) · U00–U15(사용자) 선택</span></div>
+                <p class="text-sm text-led-orange-soft">프리셋을 고르면 그 이펙트의 파라미터가 전부 덮어써져요.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3">
+                <h3 class="font-bold">저장하기</h3>
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">IFX 1–12 페이지에서 페이지 메뉴 → <b>Write FX Preset</b></span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">이름을 정하고 <b>To</b>에서 번호 선택 (<b>U00–U15</b> 추천)</span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">OK</span></div>
+              </div>
+            </div>
+            <p class="mt-3 text-sm text-ink-sub">이펙트당 사용자 프리셋 16개 + 고쳐 쓸 수 있는 공장 프리셋 15개. 모든 모드에서 같은 프리셋이 보이고 디스크에 저장 · 불러오기도 돼요. Program에는 이펙트 값만 저장되고 '몇 번 프리셋'인지는 남지 않아요.</p>
+          </section>
+
+          <!-- 10 사이드체인 -->
+          <section id="fx-sidechain" data-toc="사이드체인 · REC Bus" data-desc="FX Control Bus · REC Bus" data-kw="사이드체인 sidechain fx control bus 컨트롤 버스 rec bus 녹음 버스 보코더 컴프 게이트 특정 소리만 샘플링">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">FX Control Bus는 '다른 소리로 이펙트를 조종', REC Bus는 '골라서 녹음'이에요</h2>
+            <div class="mt-5 grid gap-4 md:grid-cols-2">
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold">FX Control Bus (2개)</h3>
+                <p class="text-[15px] text-ink-soft">한 소리(사이드체인)로 다른 소리에 걸린 이펙트를 조종해요. 보코더 · 컴프레서 · 리미터 · 게이트에 많이 써요. Routing의 <b>FX Control Bus</b> 또는 IFX 뒤 <b>Ctrl Bus</b>로 보내요.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold">REC Bus</h3>
+                <p class="text-[15px] text-ink-soft">특정 소리만 REC Bus로 보내고, P0 Audio Input/Sampling의 Source Bus를 REC Bus로 두면 그것만 샘플링해요. Sequencer에서는 오디오 트랙 녹음 소스로도 골라요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 11 외부 입력 -->
+          <section id="fx-audio-in" data-toc="외부 입력에 이펙트 · 보코더" data-desc="마이크 · 악기를 이펙트에 통과" data-kw="외부 입력 audio input 마이크 기타 이펙터로 쓰기 보코더 vocoder 하울링 발진 use global setting">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">마이크 · 악기 입력도 내장 이펙트에 통과시킬 수 있어요. 6-in 6-out 이펙터처럼</h2>
+            <div class="mt-5 grid gap-6 lg:grid-cols-2">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">Program · Combination · Sequencer 모드에 있는 상태에서 <span class="kbd">GLOBAL</span> → <b>P0 Basic Setup → Audio</b></span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">입력마다 <b>Bus Select</b>(예: INPUT 1 → IFX1), Send 1 · 2, Pan, Level(보통 127)</span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">스테레오 입력이면 Pan을 L000 · R127로</span></div>
+                <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5"><b>Write Global Setting</b>으로 저장</span></div>
+              </div>
+              <div class="flex flex-col gap-3">
+                <p class="p-4 rounded-xl bg-metal-700 border border-line text-[15px] text-ink-soft">각 모드의 <b>Use Global Setting</b>이 켜져 있으면(기본) 위 설정을 함께 써요. 보코더 Program처럼 특정 소리에만 다른 입력 설정을 주려면 끄고 그 소리 안에서 설정해요.</p>
+                <p class="p-4 rounded-xl bg-led-orange/10 border border-led-orange/40 text-sm text-led-orange-soft"><b>주의</b> · 게인이 큰 이펙트를 입력에 걸면 발진(하울링)이 생길 수 있어요. 입력 · 출력 레벨이나 이펙트 값을 낮추세요. Sampling 모드의 입력 설정은 따로(Sampling P0 Recording → Audio Input) 있어요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 12 문제 해결 -->
+          <section id="fx-trouble" data-toc="이펙트가 안 걸릴 때" data-desc="000 · Global SW · Send/Return" data-kw="이펙트 안걸림 이펙트 안됨 리버브 안들림 effect global sw 바이패스 bypass 전체 끄기 외부 이펙터">
+            <div class="p-6 rounded-2xl bg-metal-700 border border-line">
+              <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+              <h2 class="text-2xl font-bold mt-1">위에서부터 확인하세요</h2>
+              <ol class="mt-4 flex flex-col gap-3">
+                <li class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">IFX · MFX · TFX에 <b>000: No Effect</b>가 골라져 있지 않은지, On인지</span></li>
+                <li class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5"><span class="kbd">GLOBAL</span> P0 Basic Setup의 <b>Effect Global SW</b> — IFX 1–12 Off · MFX1&amp;2 Off · TFX1&amp;2 Off가 체크돼 있지 않은지</span></li>
+                <li class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">소리의 <b>Bus Select</b>가 원하는 IFX인지 (위 <a href="#fx-routing" class="text-led-blue-soft underline underline-offset-4">라우팅</a>)</span></li>
+                <li class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">MFX라면 <b>Send</b>와 <b>Return 1 · 2</b>가 0이 아닌지. Combination은 Program 안의 Send도</span></li>
+              </ol>
+              <p class="mt-4 text-sm text-ink-sub"><b class="text-ink-soft">거꾸로 활용:</b> 외부 믹서 · 이펙터로 리버브를 걸 때는 Effect Global SW로 크로노스의 MFX · TFX를 한 번에 꺼 둘 수 있어요(모든 모드에 적용).</p>
+            </div>
+          </section>
+
+<!-- page-script -->
+<script>
+(function () {
+  'use strict';
+  const BUS = {
+    lr: { label: 'L/R', on: ['src', 'tfx', 'main'], mfx: true, arrows: ['a1', 'a2', 'a3', 'a4'], desc: '<b>L/R</b> — IFX를 건너뛰고 TFX를 지나 MAIN 출력으로. Send 1 · 2(OSC MFX Send)로 MFX에도 보낼 수 있어요.' },
+    ifx: { label: 'IFX1–12', on: ['src', 'ifx', 'tfx', 'main'], mfx: true, arrows: ['a1', 'a2', 'a3', 'a4'], desc: '<b>IFX1–12</b> — 고른 Insert 이펙트로. 지난 뒤의 길은 Insert FX 페이지의 Bus Sel · Send로 다시 정해요(보통 L/R → TFX → MAIN).' },
+    indiv: { label: '1–4 · 1/2 · 3/4', on: ['src', 'indiv'], mfx: false, arrows: ['a5'], desc: '<b>1–4, 1/2, 3/4</b> — 뒷면 INDIVIDUAL 출력으로 바로. IFX · MFX · TFX를 하나도 거치지 않아요. 외부 믹서에서 따로 처리할 때.' },
+    off: { label: 'Off', on: ['src', 'mfx', 'tfx', 'main'], mfx: true, onlyMfx: true, arrows: ['a3', 'a4'], desc: '<b>Off</b> — 메인 · 개별 출력으로는 안 나가고, Send 1 · 2만큼 MFX로만 보내요. MFX에 직렬로 연결할 때.' }
+  };
+  let bus = 'ifx';
+  function render() {
+    document.getElementById('bus-opts').innerHTML = Object.entries(BUS).map(([k, v]) => `<button type="button" class="chip" data-b="${k}" aria-pressed="${k === bus}">${v.label}</button>`).join('');
+    const b = BUS[bus];
+    document.querySelectorAll('#fx-routing .node[data-n]').forEach((n) => {
+      const id = n.dataset.n;
+      const lit = b.on.includes(id);
+      const mfxLit = id === 'mfx' && b.mfx;
+      n.classList.toggle('on', lit && id !== 'mfx');
+      n.classList.toggle('on-o', mfxLit);
+      n.classList.toggle('dim', !lit && !mfxLit);
+    });
+    document.querySelectorAll('#fx-routing .arrow[data-a]').forEach((a) => a.classList.toggle('dim', !b.arrows.includes(a.dataset.a)));
+    document.getElementById('bus-desc').innerHTML = b.desc + (b.mfx && !b.onlyMfx ? ' <span class="text-led-orange-soft">주황색 = Send로 보낼 때만 지나가는 길</span>' : '');
+  }
+  document.getElementById('bus-opts').addEventListener('click', (e) => { const x = e.target.closest('[data-b]'); if (x) { bus = x.dataset.b; render(); } });
+  render();
+})();
+</script>

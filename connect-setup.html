@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연결 · 설정 — KRONOS 2 심화 레퍼런스</title>
+<meta name="description" content="KORG KRONOS 2 비공식 심화 레퍼런스 (시스템 v3.1 기준)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/tw-config.js"></script>
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="assets/advanced.css">
+</head>
+<body class="min-h-screen">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-led-blue focus:text-[#04141F] focus:font-bold">본문으로 건너뛰기</a>
+<div class="flex min-h-screen">
+  <div class="wood wood-l hidden md:block w-7 flex-none" aria-hidden="true"></div>
+  <div class="flex-1 min-w-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 pb-16">
+      <header class="flex flex-wrap gap-6 items-end justify-between pt-8 pb-6">
+        <div class="flex flex-col gap-2 min-w-[260px]">
+          <nav aria-label="가이드 전환" class="mode-switch inline-flex self-start p-1 rounded-full bg-metal-700 border border-line">
+            <a href="index.html" class="px-3.5 py-1.5 rounded-full text-[13px] font-bold">첫걸음 가이드</a>
+            <a href="advanced.html" aria-current="page" class="px-3.5 py-1.5 rounded-full text-[13px] font-bold">심화 레퍼런스</a>
+          </nav>
+          <div class="flex items-center gap-2.5 font-display font-bold text-xs tracking-[.22em] text-led-orange mt-1">
+            <span class="w-2 h-2 rounded-full led-b" aria-hidden="true"></span>
+            KORG KRONOS 2 · 시스템 v3.1 기준 · 심화 레퍼런스 · 03
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">연결 · 설정</h1>
+          <p class="text-ink-sub text-[15px] max-w-2xl">뒷면 단자, 컴퓨터(DAW) 연결, 오디오 입출력, 그리고 튜닝 · 건반 감도 · 페달 같은 Global 설정.</p>
+        </div>
+
+        <div class="relative flex-1 basis-[340px] max-w-xl flex flex-col gap-2.5">
+          <label for="search" class="text-[13px] text-ink-sub">사이트 전체에서 검색</label>
+          <div class="flex items-center gap-3 h-[52px] px-4 rounded-xl bg-metal-700 border border-line-strong shadow-[inset_0_2px_6px_rgba(0,0,0,.5)] focus-within:border-led-blue focus-within:shadow-[inset_0_2px_6px_rgba(0,0,0,.5),0_0_0_3px_rgba(61,184,255,.18)] transition">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3DB8FF" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input id="search" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list"
+              placeholder="예: 리버브 길게, 필터 컷오프, DAW 연결"
+              class="flex-1 min-w-0 h-full bg-transparent outline-none text-ink text-[15px] placeholder:text-[#7D848D]">
+            <button id="search-clear" type="button" class="hidden text-ink-sub hover:text-ink text-sm px-1" aria-label="검색어 지우기">✕</button>
+          </div>
+          <div id="search-results" role="listbox" aria-label="검색 결과"
+            class="hidden absolute left-0 right-0 top-[86px] z-30 rounded-xl overflow-hidden bg-metal-700 border border-line-strong shadow-[0_20px_40px_rgba(0,0,0,.6)] max-h-[60vh] overflow-y-auto"></div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="quick-q min-h-[36px] px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-ink-soft text-[13px] hover:border-led-blue">필터 컷오프</button>
+            <button type="button" class="quick-q min-h-[36px] px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-ink-soft text-[13px] hover:border-led-blue">리버브 길게</button>
+            <button type="button" class="quick-q min-h-[36px] px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-ink-soft text-[13px] hover:border-led-blue">드로바</button>
+            <button type="button" class="quick-q min-h-[36px] px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-ink-soft text-[13px] hover:border-led-blue">DAW 연결</button>
+            <button type="button" class="quick-q min-h-[36px] px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-ink-soft text-[13px] hover:border-led-blue">벨로시티 커브</button>
+          </div>
+        </div>
+      </header>
+
+      <nav aria-label="심화 레퍼런스 주제" class="sticky top-0 z-20 -mx-4 sm:mx-0 px-4 sm:px-0 py-2 bg-metal-950/90 backdrop-blur">
+        <div class="flex gap-2.5 p-2.5 rounded-2xl bg-gradient-to-b from-[#1C1F23] to-metal-900 border border-line overflow-x-auto">
+          <a href="advanced.html" class="topic-link flex-1 basis-[170px] min-w-[160px] min-h-[52px] flex items-center gap-3 px-4 rounded-[10px] bg-[#181B1F] border border-line text-[#B7BDC5] transition"><span class="tab-num flex-none w-7 h-7 inline-flex items-center justify-center rounded-full font-mono font-bold text-[13px] bg-line text-ink-soft">★</span><span class="text-sm font-bold leading-snug">허브</span></a>
+          <a href="sound-editing.html" class="topic-link flex-1 basis-[170px] min-w-[160px] min-h-[52px] flex items-center gap-3 px-4 rounded-[10px] bg-[#181B1F] border border-line text-[#B7BDC5] transition"><span class="tab-num flex-none w-7 h-7 inline-flex items-center justify-center rounded-full font-mono font-bold text-[13px] bg-line text-ink-soft">1</span><span class="text-sm font-bold leading-snug">음색 편집 · 엔진</span></a>
+          <a href="effects.html" class="topic-link flex-1 basis-[170px] min-w-[160px] min-h-[52px] flex items-center gap-3 px-4 rounded-[10px] bg-[#181B1F] border border-line text-[#B7BDC5] transition"><span class="tab-num flex-none w-7 h-7 inline-flex items-center justify-center rounded-full font-mono font-bold text-[13px] bg-line text-ink-soft">2</span><span class="text-sm font-bold leading-snug">이펙트</span></a>
+          <a href="connect-setup.html" aria-current="page" class="topic-link flex-1 basis-[170px] min-w-[160px] min-h-[52px] flex items-center gap-3 px-4 rounded-[10px] bg-[#181B1F] border border-line text-[#B7BDC5] transition"><span class="tab-num flex-none w-7 h-7 inline-flex items-center justify-center rounded-full font-mono font-bold text-[13px] bg-line text-ink-soft">3</span><span class="text-sm font-bold leading-snug">연결 · 설정</span></a>
+        </div>
+      </nav>
+      <div class="mt-8 grid gap-8 lg:grid-cols-[220px_minmax(0,1fr)]">
+        <aside class="lg:sticky lg:top-24 self-start">
+          <nav aria-label="이 페이지 목차" class="rounded-2xl bg-metal-700 border border-line p-3">
+            <div class="px-3 pt-1 pb-2 font-mono font-bold text-[11px] tracking-[.18em] text-led-orange">이 페이지</div>
+            <ol class="flex lg:flex-col gap-1 overflow-x-auto lg:overflow-visible">
+            <li><a href="#rear-panel" data-toc-link class="toc-link block px-3 py-2 rounded-lg border border-transparent text-sm text-ink-sub hover:text-ink">뒷면 단자 지도</a></li>
+            <li><a href="#daw-usb" data-toc-link class="toc-link block px-3 py-2 rounded-lg border border-transparent text-sm text-ink-sub hover:text-ink">컴퓨터(DAW)와 USB 연결</a></li>
+            <li><a href="#daw-local" data-toc-link class="toc-link block px-3 py-2 rounded-lg border border-transparent text-sm text-ink-sub hover:text-ink">Local Control · 에코 백</a></li>
+            <li><a href="#midi-setup" data-toc-link class="toc-link block px-3 py-2 rounded-lg border border-transparent text-sm text-ink-sub hover:text-ink">MIDI 채널 · 클럭</a></li>
+            <li><a href="#audio-out" data-toc-link class="toc-link block px-3 py-2 rounded-lg border border-transparent text-sm text-ink-sub hover:text-ink">오디오 출력 · S/P DIF</a></li>
+            <li><a href="#audio-in" data-toc-link class="toc-link block px-3 py-2 rounded-lg border border-transparent text-sm text-ink-sub hover:text-ink">오디오 입력</a></li>
+            <li><a href="#tuning" data-toc-link class="toc-link block px-3 py-2 rounded-lg border border-transparent text-sm text-ink-sub hover:text-ink">튜닝 · 트랜스포즈</a></li>
+            <li><a href="#velocity" data-toc-link class="toc-link block px-3 py-2 rounded-lg border border-transparent text-sm text-ink-sub hover:text-ink">벨로시티 · 애프터터치 커브</a></li>
+            <li><a href="#pedals" data-toc-link class="toc-link block px-3 py-2 rounded-lg border border-transparent text-sm text-ink-sub hover:text-ink">페달 설정</a></li>
+            <li><a href="#global-misc" data-toc-link class="toc-link block px-3 py-2 rounded-lg border border-transparent text-sm text-ink-sub hover:text-ink">그 밖의 Global 설정</a></li>
+            <li><a href="#write-global" data-toc-link class="toc-link block px-3 py-2 rounded-lg border border-transparent text-sm text-ink-sub hover:text-ink">Global 설정 저장</a></li>
+            </ol>
+          </nav>
+        </aside>
+        <main id="main" class="min-w-0 flex flex-col gap-14">
+<!-- 01 뒷면 -->
+          <section id="rear-panel" data-toc="뒷면 단자 지도" data-desc="눌러서 단자별 설명 보기" data-kw="뒷면 단자 잭 jack 연결 포트 usb midi 오디오 출력 입력 s/pdif 페달 단자 어디 rear panel">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">뒷면 단자는 페달 · 디지털 · MIDI · USB · 오디오 출력 · 입력 · 전원, 7가지 무리예요</h2>
+            <p class="mt-2 text-sm text-ink-sub">실제 위치가 아니라 <b class="text-ink-soft">종류별로 묶은</b> 그림이에요. 실제 배치는 기기 뒷면 인쇄를 함께 보세요. <b class="text-ink-soft">단자를 누르면</b> 설명이 나와요.</p>
+            <div class="mt-5 metal-brushed rounded-2xl p-5 overflow-x-auto">
+              <div id="jacks" class="flex items-end gap-2 min-w-[980px]"></div>
+            </div>
+            <div id="jack-info" class="mt-4 p-5 rounded-xl bg-metal-700 border border-line min-h-[100px]" aria-live="polite">
+              <p class="text-ink-sub text-[15px]">위에서 단자를 하나 눌러 보세요.</p>
+            </div>
+          </section>
+
+          <!-- 02 DAW 연결 -->
+          <section id="daw-usb" data-toc="컴퓨터(DAW)와 USB 연결" data-desc="USB-MIDI 드라이버 · USB 오디오 · 에디터" data-kw="컴퓨터 연결 pc mac 맥 윈도우 daw 큐베이스 로직 에이블톤 usb 드라이버 driver usb midi usb 오디오 audio 에디터 editor plug-in 플러그인 녹음">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">USB 케이블 하나(<span class="kbd text-[.75em]">USB B</span>)로 MIDI · 오디오 · 에디터가 모두 연결돼요</h2>
+            <div class="mt-5 grid gap-6 lg:grid-cols-2">
+              <div class="flex flex-col gap-3.5">
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">컴퓨터에 <b>Korg USB-MIDI 드라이버</b> 설치 (Korg 웹사이트에서 최신판)</span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">오디오는 Windows · Mac의 <b>기본 USB 오디오 드라이버</b>를 써서 따로 설치할 게 없어요</span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">크로노스 전원을 켜고, 뒷면 <span class="kbd">USB B</span>를 컴퓨터 USB에 연결</span></div>
+                <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">컴퓨터에서 <b>USB MIDI 장치</b>와 <b>USB 오디오 장치</b>로 보여요 → DAW에서 입출력으로 선택</span></div>
+              </div>
+              <div class="flex flex-col gap-3">
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>KRONOS Editor / Plug-In Editor</b><p class="text-sm text-ink-sub mt-1">컴퓨터 화면에서 소리를 편집하는 Korg 프로그램이에요. 같은 USB 연결로 동작하고, 설치 · 사용법은 Korg의 Editor 설명서(PDF)를 보세요.</p></div>
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>MIDI 단자로도 돼요</b><p class="text-sm text-ink-sub mt-1">MIDI 인터페이스가 있다면 MIDI IN · OUT을 컴퓨터와 서로 이어도 돼요. 아래 Local Control 설정은 똑같아요.</p></div>
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>USB MIDI 컨트롤러는 USB A에</b><p class="text-sm text-ink-sub mt-1">클래스 컴플라이언트 USB-MIDI 컨트롤러는 뒷면 USB A에 바로 꽂아 쓸 수 있어요(여러 대 가능). 설정은 컨트롤러 쪽에서 해요.</p></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 03 Local Control -->
+          <section id="daw-local" data-toc="Local Control · 에코 백" data-desc="DAW로 녹음할 때 소리가 두 번 날 때" data-kw="local control 로컬 컨트롤 에코백 echo back midi thru 소리 두번 중복 겹쳐 daw 녹음 설정 이중">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">DAW로 녹음할 땐 <b>DAW의 에코 백(MIDI Thru) On + 크로노스 Local Control Off</b></h2>
+            <div class="mt-5 metal-card rounded-2xl p-5 sm:p-6">
+              <div class="flex flex-wrap gap-2" role="group" aria-label="Local Control 상태" id="lc-opts"></div>
+              <div class="mt-4 overflow-x-auto">
+                <div class="flex items-center gap-2 min-w-[680px]" id="lc-flow" aria-hidden="true"></div>
+              </div>
+              <p id="lc-desc" class="mt-4 text-[15px] text-ink-soft" aria-live="polite"></p>
+            </div>
+            <div class="mt-5 grid gap-4 md:grid-cols-2">
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><span class="kbd">GLOBAL</span> → <b>P1: MIDI</b> → <b>Local Control On</b> 체크 해제</span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">DAW에서 MIDI 트랙의 입력 모니터 · 에코(Thru)를 켜고 출력을 KRONOS로</span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">계속 쓰려면 <b>Write Global Setting</b></span></div>
+              </div>
+              <div class="p-4 rounded-xl bg-led-orange/10 border border-led-orange/40 text-sm text-led-orange-soft flex flex-col gap-2">
+                <p><b>혼자 연주할 땐 다시 On!</b> Local Control이 꺼져 있으면 크로노스만으로는 건반을 쳐도 소리가 안 나요.</p>
+                <p>KARMA를 DAW와 함께 쓸 때는 Global P1의 KARMA 외부 라우팅에 따라 설정이 달라요. 페이지 메뉴 <b>Setup KARMA External MIDI Routing</b>으로 간단히 맞출 수 있어요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 04 MIDI -->
+          <section id="midi-setup" data-toc="MIDI 채널 · 클럭" data-desc="Global MIDI Channel · Auto USB" data-kw="midi 채널 channel global midi channel 클럭 clock 동기 sync 템포 맞추기 daw 템포 auto usb auto midi convert position premidi postmidi">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">DAW 템포에 맞추려면 MIDI Clock = <b>Auto USB</b>(USB 연결) 또는 <b>Auto MIDI</b>(MIDI 연결)</h2>
+            <div class="mt-5 grid gap-4 lg:grid-cols-3">
+              <div id="midi-clock" class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3" data-title="MIDI Clock 동기 (Auto USB · Auto MIDI)" data-desc="외부 템포가 오면 따라가고, 없으면 내부 템포" data-kw="midi clock 클럭 동기 싱크 템포 daw 템포 맞추기 auto usb auto midi internal external">
+                <h3 class="font-bold">MIDI Clock</h3>
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><span class="kbd">GLOBAL</span> → <b>P1: MIDI</b> → MIDI Setup</span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">MIDI Clock = <b>Auto USB</b> 또는 <b>Auto MIDI</b></span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5"><b>Write Global Setting</b></span></div>
+                <p class="text-sm text-ink-sub">Auto는 외부 클럭이 들어오면 그 템포를, 없으면 내부 템포를 써서 매번 바꿀 필요가 없어요. KARMA · Drum Track · BPM 딜레이가 함께 맞춰져요.</p>
+              </div>
+              <div id="midi-channel" class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3" data-title="Global MIDI Channel" data-desc="Program · Combination이 쓰는 기본 채널" data-kw="midi 채널 channel global midi channel gch 채널 바꾸기">
+                <h3 class="font-bold">Global MIDI Channel</h3>
+                <p class="text-[15px] text-ink-soft">가장 중요한 MIDI 설정이에요. Program · Combination 모드가 이 채널로 주고받아요. <b>P1: MIDI</b> → MIDI Setup → MIDI Channel.</p>
+                <p class="text-sm text-ink-sub">여러 채널을 각각 다른 소리로 받으려면 Sequencer 모드(트랙마다 MIDI 채널)를 써요.</p>
+              </div>
+              <div id="convert-position" class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-3" data-title="Convert Position (PreMIDI · PostMIDI)" data-desc="트랜스포즈 · 커브를 어디에 적용할지" data-kw="convert position premidi postmidi 트랜스포즈 벨로시티 커브 외부 키보드 마스터 키보드">
+                <h3 class="font-bold">Convert Position</h3>
+                <p class="text-[15px] text-ink-soft"><b>PreMIDI</b>(기본): 트랜스포즈 · 벨로시티 · 애프터터치 커브가 크로노스 건반에서 나가는 MIDI와 내부 소리에 함께 적용돼요.</p>
+                <p class="text-[15px] text-ink-soft"><b>PostMIDI</b>: 들어오는 MIDI에 적용 — 외부 키보드로 크로노스를 칠 때.</p>
+              </div>
+            </div>
+            <div id="external-setup" class="mt-5 p-5 rounded-2xl bg-metal-700 border border-line" data-title="컨트롤 서피스를 외부 MIDI 컨트롤러로 (External Setup)" data-desc="슬라이더 · 노브 · 스위치로 CC 보내기" data-kw="external setup 외부 컨트롤러 미디 컨트롤러 cc 보내기 소프트 신스 daw 컨트롤 컨트롤 서피스 external">
+              <h3 class="font-bold">컨트롤 서피스를 외부 컨트롤러로: External Setup</h3>
+              <div class="mt-3 grid gap-3 md:grid-cols-2">
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><b>P1: MIDI</b> → <b>External1</b> 탭</span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">위쪽 <b>External Mode Setup</b>에서 편집할 셋업 번호 고르기 (최대 128개)</span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">슬라이더 · 노브 · 스위치마다 MIDI 채널과 CC 번호 지정 (<b>Gch</b> = Global 채널)</span></div>
+                <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5"><b>Write Global Setting</b>으로 저장</span></div>
+              </div>
+              <p class="mt-3 text-sm text-ink-sub">슬라이더 · 노브는 0~127을, 스위치는 꺼짐 0 · 켜짐 127을 보내요. 무대 장비용, 소프트 신스용 셋업을 따로 만들어 두면 편해요.</p>
+            </div>
+          </section>
+
+          <!-- 05 오디오 출력 -->
+          <section id="audio-out" data-toc="오디오 출력 · S/P DIF" data-desc="MAIN · INDIVIDUAL 1–4 · S/P DIF" data-kw="오디오 출력 output main 메인 개별 출력 individual 아웃 믹서 연결 모노 mono s/pdif spdif 광 디지털 optical word clock system clock 메트로놈 분리">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">보통은 <b>MAIN L/MONO · R</b>만 쓰면 돼요. 따로 빼고 싶은 소리만 INDIVIDUAL 1–4로</h2>
+            <div class="mt-5 grid gap-4 lg:grid-cols-3">
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold">MAIN L/MONO · R</h3>
+                <p class="text-[15px] text-ink-soft">모든 공장 소리가 나오는 메인 출력. <span class="kbd">MAIN VOLUME</span>으로 조절돼요. 밸런스드 TRS(+4dBu).</p>
+                <p class="text-sm text-ink-sub">R에 케이블이 없으면 L/MONO로 모노 합산 신호가 나와요. 입력이 하나뿐인 키보드 앰프라면 L/MONO만.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold">INDIVIDUAL 1–4</h3>
+                <p class="text-[15px] text-ink-soft">오실레이터 · 드럼 · 팀버 · 트랙 · IFX 출력을 따로 보내요. 모노 4개 · 스테레오 2쌍 자유 조합. 길은 <a href="effects.html#fx-routing" class="text-led-blue-soft underline underline-offset-4">Bus Select</a>로 정해요.</p>
+                <p class="text-sm text-ink-sub"><b class="text-ink-soft">MAIN VOLUME의 영향을 받지 않아요.</b> 메트로놈만 따로 빼거나, Global Audio의 <b class="text-ink-soft">LR Bus Indiv. Assign</b>으로 메인 믹스를 개별 출력 쌍에 복사할 수도 있어요.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold">S/P DIF IN · OUT</h3>
+                <p class="text-[15px] text-ink-soft">24비트 · 48kHz 광 디지털. OUT은 메인 L/R의 디지털판이고, MAIN VOLUME과 무관해요. IN은 녹음 · 샘플링 · 이펙트 처리용.</p>
+                <p class="text-sm text-led-orange-soft">디지털로 연결할 땐 <b>워드 클럭 마스터는 하나만.</b> Global의 <b>System Clock</b>으로 정해요. S/P DIF로 두었는데 신호가 없으면 소리가 안 나요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 06 오디오 입력 -->
+          <section id="audio-in" data-toc="오디오 입력" data-desc="MIC/LINE · LEVEL · Global Audio" data-kw="오디오 입력 input 마이크 mic line 레벨 level 게인 기타 연결 입력 설정 use global setting 노이즈">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">MIC/LINE 스위치로 큰 틀을 맞추고, LEVEL 노브로 미세 조절해요</h2>
+            <div class="mt-5 grid gap-4 md:grid-cols-2">
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold">AUDIO INPUT 1 · 2</h3>
+                <ul class="flex flex-col gap-1.5 text-[15px] text-ink-soft">
+                  <li><b>LINE</b>(눌림): 믹서 · 컴퓨터 · 다른 신스 (+4dBu)</li>
+                  <li><b>MIC</b>(튀어나옴): 마이크만</li>
+                  <li><b>LEVEL</b>: MIN = 그대로, MAX = 약 +40dB</li>
+                </ul>
+                <p class="text-sm text-ink-sub">밸런스드 TRS 단자예요. USB 오디오 입력과 S/P DIF IN도 함께 쓸 수 있어요.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold">입력 믹서 설정</h3>
+                <p class="text-[15px] text-ink-soft"><span class="kbd">GLOBAL</span> → P0 Basic Setup → <b>Audio</b>에서 입력별 Level · Pan · Bus · Send를 정해요. Program · Combination · Song은 <b>Use Global Setting</b>(기본 On)으로 이 설정을 함께 써요.</p>
+                <p class="text-sm text-ink-sub">이펙트에 통과시키는 법은 <a href="effects.html#fx-audio-in" class="text-led-blue-soft underline underline-offset-4">외부 입력에 이펙트</a>, 녹음은 <a href="index.html#sampling-mic" class="text-led-blue-soft underline underline-offset-4">첫걸음 5단계</a>를 보세요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 07 튜닝 -->
+          <section id="tuning" data-toc="튜닝 · 트랜스포즈" data-desc="Master Tune · Key Transpose" data-kw="튜닝 tuning 마스터 튠 master tune 440 442 피치 맞추기 트랜스포즈 transpose 조옮김 키 바꾸기 반음">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">음 높이 맞추기는 Master Tune, 조 바꾸기는 Key Transpose. 둘 다 <span class="kbd text-[.75em]">GLOBAL</span> → Basic Setup</h2>
+            <div class="mt-5 grid gap-4 md:grid-cols-2">
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold">Master Tune</h3>
+                <p class="text-[15px] text-ink-soft">±50센트(반음 = 100센트). 0이면 가운데 라(A) = 440Hz. 다른 악기나 녹음된 음악에 맞출 때.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold">Key Transpose</h3>
+                <p class="text-[15px] text-ink-soft">반음 단위로 ±1옥타브. "E 말고 F로 하자" 할 때 손가락은 그대로.</p>
+                <p class="text-sm text-ink-sub">외부 MIDI 장비나 시퀀서와 쓸 땐 <a href="#convert-position" class="text-led-blue-soft underline underline-offset-4">Convert Position</a>도 확인하세요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 08 벨로시티 -->
+          <section id="velocity" data-toc="벨로시티 · 애프터터치 커브" data-desc="건반 감도를 내 손에 맞추기" data-kw="벨로시티 velocity 커브 curve 건반 감도 터치 세게 약하게 애프터터치 aftertouch 피아노 터치 rh3 88건반">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">건반이 너무 무겁거나 가볍게 느껴지면 Velocity Curve를 바꿔 보세요. 기본은 4번</h2>
+            <div class="mt-5 grid gap-6 lg:grid-cols-[1fr_1.1fr]">
+              <div class="metal-card rounded-2xl p-5">
+                <svg viewBox="0 0 220 160" class="w-full h-auto" role="img" aria-label="벨로시티 커브 개념도: 가로는 치는 세기, 세로는 소리 세기">
+                  <rect x="30" y="10" width="180" height="120" fill="none" stroke="#2A2E34"/>
+                  <path d="M30 130 Q 60 40 210 10" fill="none" stroke="#FF9A3C" stroke-width="2"/>
+                  <path d="M30 130 L 210 10" fill="none" stroke="#3DB8FF" stroke-width="2.5"/>
+                  <path d="M30 130 Q 170 120 210 10" fill="none" stroke="#8FD6FF" stroke-width="2" stroke-dasharray="4 3"/>
+                  <text x="120" y="150" fill="#A2A8B0" font-size="10" text-anchor="middle">치는 세기 →</text>
+                  <text x="14" y="70" fill="#A2A8B0" font-size="10" text-anchor="middle" transform="rotate(-90 14 70)">소리 세기 →</text>
+                  <text x="70" y="40" fill="#FFC08A" font-size="9">약하게 쳐도 크게</text>
+                  <text x="128" y="118" fill="#8FD6FF" font-size="9">세게 쳐야 크게</text>
+                </svg>
+                <p class="text-xs text-ink-sub mt-1">개념 그림이에요. 실제 1~9번 곡선 모양은 화면 그래픽에서 확인하세요.</p>
+              </div>
+              <div class="flex flex-col gap-3">
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><span class="kbd">GLOBAL</span> → <b>Basic Setup</b></span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5"><b>Velocity Curve</b>: 기본 <b>4</b>. <b>9</b>는 73 · 88건반(RH3) 모델에서 피아노 연주용으로 만든 커브</span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5"><b>After Touch Curve</b>: 기본 <b>3</b>. 1은 더 세게 눌러야, 5는 살짝만 눌러도 반응. 6~8은 특수 용도</span></div>
+                <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">마음에 들면 <b>Write Global Setting</b></span></div>
+                <p class="text-sm text-ink-sub">KRONOS2-88LS 건반은 애프터터치를 만들지 않아요(MIDI로 받은 애프터터치에는 반응해요).</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 09 페달 -->
+          <section id="pedals" data-toc="페달 설정" data-desc="댐퍼 · 풋스위치 · 익스프레션 페달" data-kw="페달 pedal 댐퍼 damper 서스테인 sustain 하프 댐퍼 half damper ds-1h 극성 polarity 풋스위치 footswitch ps-1 익스프레션 expression exp-2 xvp-10 볼륨 페달 소프트 페달 sostenuto">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">페달 3개 단자는 기능이 정해진 댐퍼 1개 + 내가 정하는 스위치 · 페달 2개예요</h2>
+            <div class="mt-5 grid gap-4 lg:grid-cols-3">
+              <div id="pedal-damper" class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2.5" data-title="댐퍼 페달 극성 · 하프 댐퍼 보정" data-desc="Damper Polarity · Half Damper Calibration" data-kw="댐퍼 damper 서스테인 페달 거꾸로 반대로 극성 polarity 하프 댐퍼 half damper calibration ds-1h 보정">
+                <h3 class="font-bold"><span class="kbd">DAMPER</span></h3>
+                <p class="text-[15px] text-ink-soft">일반 풋스위치 또는 Korg <b>DS-1H</b> 하프 댐퍼 페달. 하프 댐퍼는 밟는 깊이만큼 여운이 길어져요.</p>
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><span class="kbd">GLOBAL</span> → P2 Controllers/Scales → <b>Damper Polarity</b>를 페달에 맞게</span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">하프 댐퍼라면 Global 페이지 메뉴의 <b>Half Damper Calibration</b></span></div>
+                <p class="text-sm text-ink-sub">안 밟았는데 소리가 이어지면 극성이 반대예요.</p>
+              </div>
+              <div id="pedal-switch" class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2.5" data-title="ASSIGNABLE SWITCH 풋스위치 기능 정하기" data-desc="Foot Switch Assign" data-kw="풋스위치 footswitch assignable switch ps-1 기능 지정 탭 템포 시퀀서 시작 karma on off 프로그램 업 소프트 페달 sostenuto 포르타멘토">
+                <h3 class="font-bold"><span class="kbd">ASSIGNABLE SWITCH</span></h3>
+                <p class="text-[15px] text-ink-soft">PS-1 같은 풋스위치. P2 Controllers/Scales → <b>Controllers</b> 탭 → <b>Foot Switch Assign</b>.</p>
+                <ul class="flex flex-col gap-1 text-sm text-ink-sub">
+                  <li>· Program / Set List Slot 위 · 아래 이동</li>
+                  <li>· Tap Tempo, 시퀀서 시작/정지 · 펀치 인/아웃</li>
+                  <li>· KARMA · Drum Track · Chord Mode On/Off</li>
+                  <li>· 소프트 페달 · 소스테누토 · 포르타멘토</li>
+                  <li>· 음색(AMS) · 이펙트(Dmod) 조절용 소스</li>
+                </ul>
+              </div>
+              <div id="pedal-expression" class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2.5" data-title="ASSIGNABLE PEDAL 익스프레션 페달 기능 정하기" data-desc="Foot Pedal Assign" data-kw="익스프레션 expression 볼륨 페달 exp-2 xvp-10 assignable pedal foot pedal assign 와우 페달 마스터 볼륨">
+                <h3 class="font-bold"><span class="kbd">ASSIGNABLE PEDAL</span></h3>
+                <p class="text-[15px] text-ink-soft">EXP-2 · XVP-10 같은 연속 페달. 같은 탭의 <b>Foot Pedal Assign</b>.</p>
+                <ul class="flex flex-col gap-1 text-sm text-ink-sub">
+                  <li>· 마스터 볼륨 · 볼륨 · 팬</li>
+                  <li>· MFX Send 양</li>
+                  <li>· 포르타멘토 속도</li>
+                  <li>· 조이스틱 · 리본 등 다른 컨트롤러 흉내</li>
+                  <li>· 음색(AMS) · 이펙트(Dmod) 조절용 소스</li>
+                </ul>
+              </div>
+            </div>
+            <p class="mt-4 text-sm text-ink-sub">페달 설정은 Global 설정이라 모든 소리에 똑같이 적용되고, <b class="text-ink-soft">Write Global Setting</b>을 해야 남아요. Set List에서 다음 곡 넘기기는 <a href="index.html#footswitch" class="text-led-blue-soft underline underline-offset-4">첫걸음 3단계</a>에 순서가 있어요.</p>
+          </section>
+
+          <!-- 10 기타 Global -->
+          <section id="global-misc" data-toc="그 밖의 Global 설정" data-desc="Power On Mode · KARMA 연동 · Memory Protect" data-kw="global 설정 power on mode 전원 켤때 화면 beep 소리 끄기 memory protect lcd 밝기 karma 고정 load karma settings all karma off drum track off 텍스트">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">알아두면 편한 Global 스위치들 (모두 <span class="kbd text-[.75em]">GLOBAL</span> → Basic Setup)</h2>
+            <div class="mt-5 overflow-x-auto rounded-2xl border border-line">
+              <table class="tbl">
+                <thead><tr><th>설정</th><th>하는 일</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Power On Mode</b></td><td>Reset(기본): 켜면 Set List P0 화면 · Memorize: 끌 때 보던 모드 · 페이지로</td></tr>
+                  <tr><td><b>Load KARMA Settings When Changing</b></td><td>끄면 Program · Combination을 바꿔도 지금 KARMA 패턴이 그대로 유지돼요. 좋아하는 패턴에 여러 소리를 대 볼 때</td></tr>
+                  <tr><td><b>All KARMA Off · Drum Track Off</b></td><td>버튼을 눌러도 KARMA · Drum Track이 아예 동작하지 않게</td></tr>
+                  <tr><td><b>Effect Global SW</b></td><td>IFX · MFX · TFX를 기기 전체에서 끄기 (외부 이펙터를 쓸 때)</td></tr>
+                  <tr><td><b>Memory Protect</b></td><td>체크된 종류는 저장 · 불러오기 · 녹음을 막아요. 저장이 안 되면 여기부터</td></tr>
+                  <tr><td><b>Beep Enable</b></td><td>화면을 누를 때 '삑' 소리</td></tr>
+                  <tr><td><b>LCD Setup</b> (메뉴)</td><td>화면 밝기. <span class="kbd">RESET CONTROLS</span>로 표준값 63</td></tr>
+                  <tr><td><b>Text Anti-aliasing</b></td><td>화면 글자를 가늘게(Off) · 부드럽게(Low · High)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- 11 저장 -->
+          <section id="write-global" data-toc="Global 설정 저장" data-desc="Write Global Setting" data-kw="write global setting 글로벌 저장 설정 저장 껐다 켜면 사라짐 global 저장">
+            <div class="p-6 rounded-2xl border border-led-orange/45 bg-gradient-to-b from-[#2A1F14] to-[#17120D] flex flex-col gap-3">
+              <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+              <h2 class="text-2xl font-bold">Global에서 바꾼 건 Write Global Setting을 해야 껐다 켜도 남아요</h2>
+              <div class="grid gap-3 md:grid-cols-3 text-[#E6DACB]">
+                <div class="flex items-start gap-3"><span class="num num-o">1</span><span class="pt-0.5">Global 아무 페이지에서 페이지 메뉴</span></div>
+                <div class="flex items-start gap-3"><span class="num num-o">2</span><span class="pt-0.5"><b>Write Global Setting</b> 선택</span></div>
+                <div class="flex items-start gap-3"><span class="num num-o">3</span><span class="pt-0.5">OK → 확인창에서 OK</span></div>
+              </div>
+              <p class="text-sm text-[#BDAE9C]">KSC Auto-Load 설정처럼 자동으로 저장되는 항목도 있어요. 헷갈리면 그냥 한 번 해 두세요.</p>
+            </div>
+          </section>
+        </main>
+      </div>
+      <footer class="mt-16 pt-6 border-t border-line text-[13px] text-ink-sub flex flex-wrap gap-3 justify-between">
+        <span>비공식 학습 가이드 · KORG KRONOS 시스템 소프트웨어 v3.1 매뉴얼(Operation Guide · Parameter Guide)을 바탕으로 정리했어요.</span>
+        <span>자세한 내용은 Korg 공식 매뉴얼을 확인하세요. KORG, KRONOS, KARMA는 각 소유자의 상표예요.</span>
+      </footer>
+    </div>
+  </div>
+  <div class="wood wood-r hidden md:block w-7 flex-none" aria-hidden="true"></div>
+</div>
+<script src="assets/search-index.js"></script>
+<script>
+(function () {
+  'use strict';
+  const JACKS = [
+    { g: '페달', k: 'damper', l: 'DAMPER', h: '', t: 'DAMPER (댐퍼 페달)', d: '서스테인 페달 단자. 일반 풋스위치나 하프 댐퍼 페달 DS-1H를 연결해요. 극성(Damper Polarity)과 하프 댐퍼 보정을 맞춰 주세요.', link: '#pedal-damper' },
+    { g: '페달', k: 'sw', l: 'ASSIGN.<br>SWITCH', h: '', t: 'ASSIGNABLE SWITCH', d: 'PS-1 같은 on/off 풋스위치. 다음 소리 · 탭 템포 · 시퀀서 시작 등 기능을 Global에서 정해요.', link: '#pedal-switch' },
+    { g: '페달', k: 'pedal', l: 'ASSIGN.<br>PEDAL', h: '', t: 'ASSIGNABLE PEDAL', d: 'EXP-2 · XVP-10 같은 연속 페달. 볼륨 · 와우 · 이펙트 양 등을 정해요.', link: '#pedal-expression' },
+    { g: 'S/P DIF', k: 'spin', l: 'S/P DIF<br>IN', h: 'sq', t: 'S/P DIF IN (광)', d: '24비트 · 48kHz 광 디지털 입력. 녹음 · 샘플링 · 이펙트 처리에 써요. 워드 클럭 마스터는 하나만.', link: '#audio-out' },
+    { g: 'S/P DIF', k: 'spout', l: 'S/P DIF<br>OUT', h: 'sq', t: 'S/P DIF OUT (광)', d: '메인 L/R의 디지털판. MAIN VOLUME과 상관없이 나가요.', link: '#audio-out' },
+    { g: 'MIDI', k: 'thru', l: 'MIDI<br>THRU', h: 'din', t: 'MIDI THRU', d: 'MIDI IN으로 받은 신호를 그대로 다른 장비로 넘겨요. 직렬은 3대 정도까지, 그 이상은 MIDI 패치베이를 추천해요.', link: '' },
+    { g: 'MIDI', k: 'out', l: 'MIDI<br>OUT', h: 'din', t: 'MIDI OUT', d: '크로노스 건반 · 컨트롤러 · KARMA의 MIDI를 내보내요. 외부 음원이나 컴퓨터로.', link: '#midi-setup' },
+    { g: 'MIDI', k: 'in', l: 'MIDI<br>IN', h: 'din', t: 'MIDI IN', d: '다른 MIDI 장비나 외부 시퀀서로 크로노스를 연주해요.', link: '#midi-setup' },
+    { g: 'USB', k: 'usba', l: 'USB A<br>×2', h: 'sq', t: 'USB A (2개)', d: 'USB 메모리 · 외장 디스크 · USB CD 드라이브, 클래스 컴플라이언트 USB-MIDI 컨트롤러. 별매 USB 이더넷 어댑터로 FTP 연결도 돼요.', link: '#daw-usb' },
+    { g: 'USB', k: 'usbb', l: 'USB B', h: 'sq', t: 'USB B (컴퓨터)', d: '컴퓨터와 연결해 MIDI · 오디오 · KRONOS Editor를 한 번에. MIDI는 Korg 드라이버, 오디오는 OS 기본 드라이버.', link: '#daw-usb' },
+    { g: '출력', k: 'i4', l: 'INDIV.<br>4', h: '', t: 'INDIVIDUAL OUTPUT 1–4', d: '따로 빼고 싶은 소리를 보내는 개별 출력. 모노 · 스테레오 자유 조합, MAIN VOLUME 영향 없음. 밸런스드 TRS.', link: '#audio-out' },
+    { g: '출력', k: 'i3', l: 'INDIV.<br>3', h: '', t: 'INDIVIDUAL OUTPUT 1–4', d: '따로 빼고 싶은 소리를 보내는 개별 출력. 모노 · 스테레오 자유 조합, MAIN VOLUME 영향 없음. 밸런스드 TRS.', link: '#audio-out' },
+    { g: '출력', k: 'i2', l: 'INDIV.<br>2', h: '', t: 'INDIVIDUAL OUTPUT 1–4', d: '따로 빼고 싶은 소리를 보내는 개별 출력. 모노 · 스테레오 자유 조합, MAIN VOLUME 영향 없음. 밸런스드 TRS.', link: '#audio-out' },
+    { g: '출력', k: 'i1', l: 'INDIV.<br>1', h: '', t: 'INDIVIDUAL OUTPUT 1–4', d: '따로 빼고 싶은 소리를 보내는 개별 출력. 모노 · 스테레오 자유 조합, MAIN VOLUME 영향 없음. 밸런스드 TRS.', link: '#audio-out' },
+    { g: '출력', k: 'r', l: 'MAIN<br>R', h: '', t: 'MAIN OUTPUT R', d: '메인 스테레오 오른쪽. MAIN VOLUME으로 조절돼요.', link: '#audio-out' },
+    { g: '출력', k: 'l', l: 'MAIN<br>L/MONO', h: '', t: 'MAIN OUTPUT L/MONO', d: '메인 스테레오 왼쪽. R에 케이블이 없으면 모노 합산 신호가 나와요.', link: '#audio-out' },
+    { g: '입력', k: 'in2', l: 'INPUT<br>2', h: '', t: 'AUDIO INPUT 2 (MIC/LINE · LEVEL)', d: '마이크 · 라인 입력. MIC/LINE 스위치로 큰 틀을, LEVEL 노브(MIN 그대로 ~ MAX 약 +40dB)로 미세 조절.', link: '#audio-in' },
+    { g: '입력', k: 'in1', l: 'INPUT<br>1', h: '', t: 'AUDIO INPUT 1 (MIC/LINE · LEVEL)', d: '마이크 · 라인 입력. MIC/LINE 스위치로 큰 틀을, LEVEL 노브(MIN 그대로 ~ MAX 약 +40dB)로 미세 조절.', link: '#audio-in' },
+    { g: '전원', k: 'power', l: 'POWER', h: 'sq', t: 'POWER 스위치', d: '켜고 끄기. 끈 뒤 다시 켤 때는 10초 이상 기다려요. 저장 중에는 절대 끄지 마세요.', link: '' },
+    { g: '전원', k: 'ac', l: 'AC IN', h: 'sq', t: 'AC 전원 단자', d: '전원 케이블은 먼저 크로노스에 꽂고, 그다음 콘센트에 연결하는 걸 권장해요.', link: '' }
+  ];
+  const wrap = document.getElementById('jacks'), info = document.getElementById('jack-info');
+  let html = '', last = '';
+  JACKS.forEach((j, i) => {
+    if (j.g !== last) {
+      if (last) html += '</div></div>';
+      html += `<div class="flex flex-col gap-2"><div class="font-mono text-[10px] tracking-[.12em] text-led-orange text-center">${j.g}</div><div class="flex gap-1.5 p-2 rounded-xl bg-metal-950 border border-line">`;
+      last = j.g;
+    }
+    html += `<button type="button" class="jack" data-i="${i}" aria-pressed="false"><span class="hole ${j.h}"></span><span class="lbl">${j.l}</span></button>`;
+  });
+  html += '</div></div>';
+  wrap.innerHTML = html;
+  wrap.addEventListener('click', (e) => {
+    const b = e.target.closest('.jack'); if (!b) return;
+    wrap.querySelectorAll('.jack').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    const j = JACKS[Number(b.dataset.i)];
+    info.innerHTML = `<h3 class="font-bold text-[17px]">${j.t}</h3><p class="mt-1.5 text-[15px] text-ink-soft">${j.d}</p>` +
+      (j.link ? `<button type="button" data-go="${j.link.slice(1)}" class="mt-2 text-sm font-bold text-led-blue-soft underline underline-offset-4 hover:text-led-blue">자세히 보기 ↓</button>` : '');
+  });
+  info.addEventListener('click', (e) => { const b = e.target.closest('[data-go]'); if (b && window.KRONOS_GO) window.KRONOS_GO(b.dataset.go); });
+
+  const LC = {
+    on: { label: 'Local Control On (DAW 에코 On)', bad: true, flow: ['건반', 'KRONOS 음원', 'DAW', 'KRONOS 음원'], desc: '<b class="text-led-orange-soft">두 번 울려요.</b> 건반이 내부 음원을 바로 울리고, DAW가 되돌려 보낸 MIDI가 한 번 더 울려요. 음이 겹치거나 플랜저처럼 들려요.' },
+    off: { label: 'Local Control Off (DAW 에코 On)', bad: false, flow: ['건반', 'DAW', 'KRONOS 음원'], desc: '<b class="text-led-blue-soft">정답이에요.</b> 건반 신호는 DAW로만 가고, DAW가 녹음하면서 되돌려 보낸 MIDI만 소리를 내요. 다른 트랙의 소리로 바꿔 치기도 쉬워요.' },
+    solo: { label: '크로노스만 쓸 때', bad: false, flow: ['건반', 'KRONOS 음원'], desc: '<b>Local Control On</b>으로 두세요. Off면 건반을 쳐도 소리가 안 나요.' }
+  };
+  let lc = 'off';
+  function renderLC() {
+    document.getElementById('lc-opts').innerHTML = Object.entries(LC).map(([k, v]) => `<button type="button" class="chip" data-l="${k}" aria-pressed="${k === lc}">${v.label}</button>`).join('');
+    const v = LC[lc];
+    document.getElementById('lc-flow').innerHTML = v.flow.map((n, i) => `${i ? '<div class="arrow px-1">→</div>' : ''}<div class="node ${n === 'KRONOS 음원' ? (v.bad ? 'on-o' : 'on') : ''} min-w-[120px]"><div class="v text-sm">${n}</div></div>`).join('');
+    document.getElementById('lc-desc').innerHTML = v.desc;
+  }
+  document.getElementById('lc-opts').addEventListener('click', (e) => { const b = e.target.closest('[data-l]'); if (b) { lc = b.dataset.l; renderLC(); } });
+  renderLC();
+})();
+</script>
+<script src="assets/site.js"></script>
+</body>
+</html>

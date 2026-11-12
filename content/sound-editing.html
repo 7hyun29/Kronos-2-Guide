@@ -1,0 +1,476 @@
+          <!-- 01 편집의 큰 그림 -->
+          <section id="edit-map" data-toc="편집의 큰 그림" data-desc="빠른 편집 → 상세 편집 → 저장" data-kw="음색 편집 에디트 edit 소리 만들기 사운드 디자인 편집 순서 프로그램 편집">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">음색 편집은 3층이에요. 대부분은 1층(노브 · 슬라이더)에서 끝나요</h2>
+            <div class="mt-5 grid gap-4 md:grid-cols-3">
+              <div class="metal-card rounded-2xl p-5 flex flex-col gap-2">
+                <span class="font-mono font-bold text-xs text-led-blue-soft">1층 · 손으로</span>
+                <h3 class="text-lg font-bold">컨트롤 서피스</h3>
+                <p class="text-[15px] text-ink-soft">CONTROL ASSIGN을 바꿔 가며 노브 · 슬라이더 · 스위치로 바로 조절해요.</p>
+                <p class="text-sm text-ink-sub"><span class="kbd">TIMBRE/TRACK</span> 믹스 · <span class="kbd kbd-o">RT KNOBS/KARMA</span> 음색 · <span class="kbd">TONE ADJ/EQ</span> 상세</p>
+              </div>
+              <div class="metal-card rounded-2xl p-5 flex flex-col gap-2">
+                <span class="font-mono font-bold text-xs text-led-blue-soft">2층 · 화면으로</span>
+                <h3 class="text-lg font-bold">편집 페이지 P1~P9</h3>
+                <p class="text-[15px] text-ink-soft">오실레이터 · 필터 · 앰프 · LFO · 이펙트를 하나씩 정밀하게 바꿔요.</p>
+                <p class="text-sm text-ink-sub">HD-1과 EXi는 페이지 구성이 달라요.</p>
+              </div>
+              <div class="rounded-2xl p-5 flex flex-col gap-2 border border-led-orange/45 bg-gradient-to-b from-[#2A1F14] to-[#17120D]">
+                <span class="font-mono font-bold text-xs text-led-orange-soft">3층 · 남기기</span>
+                <h3 class="text-lg font-bold">Write Program</h3>
+                <p class="text-[15px] text-[#E6DACB]">마음에 들면 저장. 안 하면 다른 소리를 고르거나 전원을 끌 때 사라져요.</p>
+                <p class="text-sm text-[#BDAE9C]"><span class="kbd kbd-o">ENTER</span> + <span class="kbd kbd-o">0</span> · INT-G(GM) 뱅크에는 저장할 수 없어요</p>
+              </div>
+            </div>
+            <div id="compare" class="mt-5 grid gap-4 md:grid-cols-2" data-title="COMPARE · RESET CONTROLS로 원래 소리와 비교하기" data-desc="저장된 소리와 편집 중인 소리 비교" data-kw="compare 비교 원래대로 되돌리기 reset controls 리셋 초기값 노브 가운데">
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold"><span class="kbd">COMPARE</span> — 원래 소리와 비교</h3>
+                <p class="text-[15px] text-ink-soft">누르면 LED가 켜지며 <b>저장된 원래 소리</b>가 나와요. 다시 누르면 편집 중인 소리로 돌아와요.</p>
+                <p class="text-sm text-led-orange-soft">LED가 켜진 상태에서 무언가를 바꾸면, 그동안의 편집은 사라져요.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold"><span class="kbd">RESET CONTROLS</span> — 컨트롤 하나만 되돌리기</h3>
+                <p class="text-[15px] text-ink-soft">누른 채로 노브 · 슬라이더 · 스위치를 움직이면 그 컨트롤만 저장된 값(가운데)으로 돌아가요.</p>
+                <p class="text-sm text-ink-sub">벡터 조이스틱도 같은 방법으로 가운데로 되돌릴 수 있어요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 02 빠른 편집 -->
+          <section id="quick-edit" data-toc="노브로 빠르게 바꾸기" data-desc="RT 노브 1~4 · 5~8 · 믹서 노브" data-kw="필터 컷오프 cutoff 레조넌스 resonance 밝게 어둡게 릴리즈 release 노브 realtime knobs rt knobs 빠른 편집 리버브 양 코러스 양">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1"><span class="kbd kbd-o text-[.75em]">RT KNOBS/KARMA</span>를 누르면 노브 1~4가 필터 · 릴리즈 조절기가 돼요</h2>
+            <div class="mt-5 grid gap-6 lg:grid-cols-[1.1fr_1fr]">
+              <div class="metal-brushed rounded-2xl p-5">
+                <div class="grid grid-cols-4 gap-3" aria-label="RT 노브 1~8 기능">
+                  <div class="flex flex-col items-center gap-2 text-center"><div class="knob w-12 h-12" style="border:2px solid #FF9A3C"></div><span class="font-mono text-[11px] text-led-orange-soft">1</span><span class="text-[13px] font-bold">Cutoff</span><span class="text-[11px] text-ink-sub">밝기</span></div>
+                  <div class="flex flex-col items-center gap-2 text-center"><div class="knob w-12 h-12" style="border:2px solid #FF9A3C"></div><span class="font-mono text-[11px] text-led-orange-soft">2</span><span class="text-[13px] font-bold">Resonance</span><span class="text-[11px] text-ink-sub">강조 · 와우</span></div>
+                  <div class="flex flex-col items-center gap-2 text-center"><div class="knob w-12 h-12" style="border:2px solid #FF9A3C"></div><span class="font-mono text-[11px] text-led-orange-soft">3</span><span class="text-[13px] font-bold">Filter EG Int.</span><span class="text-[11px] text-ink-sub">밝기 변화량</span></div>
+                  <div class="flex flex-col items-center gap-2 text-center"><div class="knob w-12 h-12" style="border:2px solid #FF9A3C"></div><span class="font-mono text-[11px] text-led-orange-soft">4</span><span class="text-[13px] font-bold">Release</span><span class="text-[11px] text-ink-sub">여운 길이</span></div>
+                  <div class="flex flex-col items-center gap-2 text-center"><div class="knob w-12 h-12"></div><span class="font-mono text-[11px] text-ink-sub">5</span><span class="text-[13px] font-bold">User 1</span><span class="text-[11px] text-ink-sub">음색 변조</span></div>
+                  <div class="flex flex-col items-center gap-2 text-center"><div class="knob w-12 h-12"></div><span class="font-mono text-[11px] text-ink-sub">6</span><span class="text-[13px] font-bold">User 2</span><span class="text-[11px] text-ink-sub">음색 변조</span></div>
+                  <div class="flex flex-col items-center gap-2 text-center"><div class="knob w-12 h-12"></div><span class="font-mono text-[11px] text-ink-sub">7</span><span class="text-[13px] font-bold">User 3</span><span class="text-[11px] text-ink-sub">흔히 코러스 양</span></div>
+                  <div class="flex flex-col items-center gap-2 text-center"><div class="knob w-12 h-12"></div><span class="font-mono text-[11px] text-ink-sub">8</span><span class="text-[13px] font-bold">User 4</span><span class="text-[11px] text-ink-sub">흔히 리버브 양</span></div>
+                </div>
+                <p class="mt-4 text-sm text-ink-sub">5~8번은 Program마다 정해져 있어요. 정확한 기능은 P0 Play의 <b class="text-ink-soft">Control Surface</b> 탭에서 확인해요.</p>
+              </div>
+              <div class="flex flex-col gap-3.5">
+                <h3 class="text-lg font-bold">해 보기: 전기 피아노를 와우 신스로</h3>
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">전기 피아노 Program을 고르고 <span class="kbd kbd-o">RT KNOBS/KARMA</span>를 눌러요</span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">치면서 노브 1(Cutoff)을 오른쪽 3시 방향까지 천천히</span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">노브 2(Resonance)도 3시 방향 → 노브 1을 앞뒤로 움직이면 와우 페달 느낌</span></div>
+                <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">되돌리려면 <span class="kbd">RESET CONTROLS</span>를 누른 채 노브 1, 2를 움직여요</span></div>
+                <p class="text-sm text-ink-sub"><b class="text-ink-soft">노브는 '비율'이에요.</b> 가운데가 저장된 값이고, 오른쪽 끝은 최대, 왼쪽 끝은 최소예요. Write하면 바뀐 값이 소리에 저장되고 노브는 다시 가운데 기준이 돼요.</p>
+              </div>
+            </div>
+            <div id="mixer-knobs" class="mt-5 p-5 rounded-2xl bg-metal-700 border border-line" data-title="믹서 노브로 볼륨 · 팬 · EQ · 센드 조절" data-desc="TIMBRE/TRACK · INDIVIDUAL PAN · CHANNEL STRIP" data-kw="볼륨 팬 pan eq 이큐 3밴드 센드 send 믹스 timbre track mixer knobs channel strip individual pan">
+              <h3 class="font-bold">믹스 조절: <span class="kbd">TIMBRE/TRACK</span></h3>
+              <div class="mt-3 grid gap-3 md:grid-cols-2 text-[15px] text-ink-soft">
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">슬라이더 1 · 2 · 3 = <b>OSC1 · OSC2 · Drum Track</b> 볼륨</span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5"><span class="kbd">MIXER KNOBS</span>로 <b>INDIVIDUAL PAN</b> → 노브 1 · 2 = OSC1 · OSC2 팬</span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5"><b>CHANNEL STRIP</b>으로 바꾸면 노브 2~6 = 3밴드 EQ (노브 2는 EQ Trim)</span></div>
+                <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">SELECT 1로 OSC1을 고르고 노브 7 · 8 = 이펙트 Send 1 · 2</span></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 03 Tone Adjust -->
+          <section id="tone-adjust" data-toc="Tone Adjust" data-desc="슬라이더 · 노브 · 스위치로 상세 파라미터 조절" data-kw="tone adjust 톤 어드저스트 tone adj 슬라이더 어택 attack 디케이 엔벨로프 상세 편집 할당 바꾸기">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1"><span class="kbd text-[.75em]">TONE ADJ/EQ</span>를 누르면 슬라이더 · 노브 · 스위치 하나하나에 깊은 파라미터가 붙어요</h2>
+            <div class="mt-5 grid gap-6 lg:grid-cols-2">
+              <div class="flex flex-col gap-3.5">
+                <h3 class="text-lg font-bold">해 보기: 전기 피아노를 부드러운 패드로</h3>
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">CONTROL ASSIGN에서 <span class="kbd">TONE ADJ/EQ</span> → 화면의 <b>Control Surface</b> 탭에서 할당 확인</span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">예) 슬라이더 5 · 6 · 8이 Amp EG Attack · Decay · Release라면 셋 다 위로 4/5쯤 → 천천히 커지고 길게 남는 패드</span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">노브 2(Pitch LFO1 Intensity)를 아주 살짝, 노브 5(LFO1 Speed)를 2시 방향 → 은은한 떨림</span></div>
+                <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">SELECT 스위치에 필터 밝기가 붙어 있으면 눌러서 또렷함 더하기</span></div>
+                <p class="text-sm text-ink-sub">할당은 Program마다 달라요. 위 번호는 매뉴얼 예제 기준이니, 꼭 화면에서 확인하세요.</p>
+              </div>
+              <div class="flex flex-col gap-3.5 p-5 rounded-2xl bg-metal-700 border border-line">
+                <h3 class="text-lg font-bold">할당 바꾸기</h3>
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">P0 Play의 <b>Control Surface</b> 탭으로</span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">바꿀 컨트롤 옆 팝업 버튼 → 목록에서 파라미터 선택</span></div>
+                <ul class="flex flex-col gap-1.5 text-sm text-ink-sub">
+                  <li><span class="kbd">[OSC1]</span> <span class="kbd">[OSC2]</span> 한쪽 오실레이터만</li>
+                  <li><span class="kbd">[OSC1&amp;2]</span> 둘 다 (HD-1 전용)</li>
+                  <li><b class="text-ink-soft">Common</b> 대부분의 EXi와 HD-1 공통</li>
+                  <li>이미 다른 컨트롤에 붙은 파라미터는 회색으로 보여요</li>
+                </ul>
+                <p class="text-sm text-ink-sub">EXi는 Common 항목 뒤에 엔진 전용 항목이 이어져요(예: AL-1 OSC Morph). <b class="text-ink-soft">CX-3</b>는 Common을 쓰지 않고 드로바 등 자기 항목만 있어요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 04 HD-1 구조 -->
+          <section id="hd1-structure" data-toc="HD-1 구조 한눈에" data-desc="OSC → Filter → Driver → Amp → EQ → 이펙트" data-kw="hd-1 hd1 구조 신호 흐름 오실레이터 필터 앰프 페이지 p1 p2 p3 p4 p5 p6 single double 폴리포니 멀티샘플 웨이브 시퀀스">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">HD-1 소리는 '샘플 → 필터 → 앰프 → 이펙트' 한 줄로 흘러가요</h2>
+            <div class="mt-5 metal-brushed rounded-2xl p-5 overflow-x-auto">
+              <div class="flex items-stretch gap-2 min-w-[820px]">
+                <div class="node flex-1"><div class="k">P2 OSC/Pitch</div><div class="v">오실레이터</div><div class="text-[11px] text-ink-sub mt-1">멀티샘플 · 웨이브 시퀀스<br>벨로시티 구역 MS1~8</div></div>
+                <div class="arrow" aria-hidden="true">→</div>
+                <div class="node flex-1"><div class="k">P3 Filter</div><div class="v">필터 A/B</div><div class="text-[11px] text-ink-sub mt-1">밝기 · 음색</div></div>
+                <div class="arrow" aria-hidden="true">→</div>
+                <div class="node flex-1"><div class="k">P4 Amp/EQ</div><div class="v">드라이버 · 앰프</div><div class="text-[11px] text-ink-sub mt-1">일그러짐 · 볼륨 · 팬</div></div>
+                <div class="arrow" aria-hidden="true">→</div>
+                <div class="node flex-1"><div class="k">P4</div><div class="v">3밴드 EQ</div><div class="text-[11px] text-ink-sub mt-1">OSC1 · 2 공통</div></div>
+                <div class="arrow" aria-hidden="true">→</div>
+                <div class="node flex-1 on-o"><div class="k">P8 · P9</div><div class="v">이펙트</div><div class="text-[11px] text-ink-sub mt-1">IFX → MFX → TFX</div></div>
+              </div>
+              <div class="mt-3 flex flex-wrap gap-2 text-[12px] text-ink-sub min-w-[820px]">
+                <span class="px-2.5 py-1 rounded-md bg-metal-800 border border-line">흔들어 주는 것: <b class="text-ink-soft">P5 LFO</b> · EG · <b class="text-ink-soft">P6 AMS Mixer</b></span>
+                <span class="px-2.5 py-1 rounded-md bg-metal-800 border border-line">기본 설정: <b class="text-ink-soft">P1 Basic/Vector</b> (Single/Double, Poly/Mono, 컨트롤러, 벡터, Drum Track)</span>
+                <span class="px-2.5 py-1 rounded-md bg-metal-800 border border-line">자동 연주: <b class="text-ink-soft">P7 KARMA</b></span>
+              </div>
+            </div>
+            <div class="mt-5 grid gap-4 md:grid-cols-2">
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line">
+                <h3 class="font-bold">Oscillator Mode</h3>
+                <table class="tbl mt-2">
+                  <tbody>
+                    <tr><td><b>Single</b></td><td>오실레이터 1개 · 최대 140음</td></tr>
+                    <tr><td><b>Double</b></td><td>오실레이터 2개를 겹침 · 최대 70음</td></tr>
+                    <tr><td><b>Single / Double Drums</b></td><td>멀티샘플 대신 Drum Kit(Global에서 편집)</td></tr>
+                  </tbody>
+                </table>
+                <p class="mt-2 text-sm text-ink-sub">스테레오 멀티샘플 · 웨이브 시퀀스는 음을 2배로 써요.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold">편집 시간을 줄이는 두 가지</h3>
+                <p class="text-[15px] text-ink-soft"><b>Copy Oscillator</b> (페이지 메뉴): OSC1 설정을 OSC2로, 또는 다른 Program의 오실레이터에서 통째로 복사해요.</p>
+                <p class="text-[15px] text-ink-soft"><b>Voice Assign Mode</b> (P1): 화음이 필요하면 Poly, 신스 베이스 · 리드처럼 한 음씩이면 Mono.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 05 오실레이터 -->
+          <section id="hd1-osc" data-toc="오실레이터 · 벨로시티 구역" data-desc="MS1~8 · 세게 칠 때 다른 샘플" data-kw="오실레이터 osc 멀티샘플 multisample 벨로시티 velocity 구역 zone 크로스페이드 레이어 세게 약하게 ms1 웨이브시퀀스 wave sequence">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">오실레이터마다 벨로시티 구역이 8개(MS1~MS8). 세기에 따라 다른 샘플이 울려요</h2>
+            <div class="mt-5 grid gap-6 lg:grid-cols-2">
+              <div class="metal-card rounded-2xl p-5">
+                <div class="flex flex-col gap-1.5" aria-hidden="true">
+                  <div class="flex items-center gap-3"><span class="font-mono text-xs w-10 text-led-orange-soft">MS1</span><div class="flex-1 h-7 rounded-md bg-led-orange/80 text-[#1A1004] text-xs font-bold flex items-center px-3">세게 · 밝은 샘플</div></div>
+                  <div class="flex items-center gap-3"><span class="font-mono text-xs w-10 text-led-blue-soft">MS2</span><div class="flex-1 h-7 rounded-md bg-led-blue/70 text-[#04141F] text-xs font-bold flex items-center px-3">약하게 · 부드러운 샘플</div></div>
+                  <div class="flex items-center gap-3"><span class="font-mono text-xs w-10 text-ink-sub">MS3~8</span><div class="flex-1 h-7 rounded-md bg-metal-500 border border-line text-xs text-ink-sub flex items-center px-3">Off</div></div>
+                </div>
+                <p class="mt-3 text-sm text-ink-sub">MS1이 가장 센 쪽, MS8이 가장 약한 쪽이에요. 구역끼리 부드럽게 겹치게(크로스페이드) 하거나, 두 개씩 겹쳐(레이어) 울릴 수도 있어요.</p>
+              </div>
+              <div class="flex flex-col gap-3.5">
+                <h3 class="text-lg font-bold">해 보기: 두 샘플 벨로시티 크로스페이드</h3>
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5"><b>P2 OSC/Pitch</b> → <b>OSC1 Basic</b> 탭</span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">MS1 · MS2의 Type을 <b>Multi</b>(멀티샘플), MS3~8은 <b>Off</b></span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">MS1 · MS2의 Bank(예: ROM Stereo)와 멀티샘플을 각각 고르기</span></div>
+                <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">구역 경계와 크로스페이드 폭을 조절하며 세게 · 약하게 쳐 보기</span></div>
+                <p class="text-sm text-ink-sub"><b class="text-ink-soft">웨이브 시퀀스</b>를 고르면 여러 멀티샘플이 시간에 따라 바뀌며 리듬이나 변해 가는 음색을 만들어요. 내가 녹음 · 불러온 샘플도 Bank를 바꿔 여기서 쓸 수 있어요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 06 필터 -->
+          <section id="hd1-filter" data-toc="필터" data-desc="라우팅 4가지 · 타입 4가지" data-kw="필터 filter 로우패스 low pass 하이패스 high pass 밴드패스 band pass 노치 band reject 24db 4pole serial parallel 라우팅 컷오프">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">필터 A · B를 어떻게 잇느냐(Routing)와 어떤 소리를 깎느냐(Type) 두 가지만 고르면 돼요</h2>
+            <div class="mt-5 metal-card rounded-2xl p-5 sm:p-6">
+              <div class="flex flex-wrap gap-2" role="group" aria-label="필터 라우팅 고르기" id="flt-routes"></div>
+              <div class="mt-4 rounded-xl bg-metal-950 border border-line p-4">
+                <div id="flt-diagram" class="flex items-center gap-2 overflow-x-auto" aria-hidden="true"></div>
+                <p id="flt-desc" class="mt-3 text-[15px] text-ink-soft" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="mt-5 overflow-x-auto rounded-2xl border border-line">
+              <table class="tbl">
+                <thead><tr><th>TYPE</th><th>하는 일</th><th>이럴 때</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Low Pass</b></td><td>컷오프보다 높은 소리를 깎아요</td><td>밝은 소리를 어둡게. 가장 많이 써요</td></tr>
+                  <tr><td><b>High Pass</b></td><td>컷오프보다 낮은 소리를 깎아요</td><td>얇게, 버즈 느낌으로</td></tr>
+                  <tr><td><b>Band Pass</b></td><td>컷오프 근처만 남겨요</td><td>전화기 · 옛 축음기 소리, 레조넌스를 올리면 코맹맹이 소리</td></tr>
+                  <tr><td><b>Band Reject</b></td><td>컷오프 근처만 깎아요 (노치)</td><td>LFO로 컷오프를 흔들면 페이저 비슷한 효과</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="mt-3 text-sm text-ink-sub">설정 위치: <b class="text-ink-soft">P3 Filter</b>. 필터 EG(시간에 따른 밝기 변화)와 Key Track(높은음일수록 밝게 등)도 같은 페이지에 있어요.</p>
+          </section>
+
+          <!-- 07 앰프 · 드라이브 -->
+          <section id="hd1-amp" data-toc="앰프 · 드라이브 · 팬" data-desc="Amp EG · Drive · Low Boost · Pan" data-kw="앰프 amp 볼륨 엔벨로프 amp eg 드라이브 drive 디스토션 오버드라이브 low boost 저음 팬 pan 스테레오 넓게 random">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">Amp EG가 소리의 '모양'(피아노처럼 줄어들지, 오르간처럼 유지될지)을 정해요</h2>
+            <div class="mt-5 grid gap-4 md:grid-cols-3">
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold">Amp EG</h3>
+                <p class="text-[15px] text-ink-soft">피아노는 처음에 크고 점점 줄고, 오르간은 누르는 동안 그대로예요. 오르간 샘플에 스트링 같은 Amp EG를 주면 색다른 소리가 나요.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold">Drive · Low Boost</h3>
+                <p class="text-[15px] text-ink-soft">Drive는 음마다 따로 걸리는 일그러짐이라 화음을 많이 쳐도 지저분해지지 않아요. Low Boost를 같이 올리면 몸통이 두꺼워져요.</p>
+                <p class="text-sm text-ink-sub">Drive 0에서도 회로가 소리에 영향을 줘요. 완전히 깨끗하게는 <b class="text-ink-soft">Bypass</b>.</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold">Pan</h3>
+                <p class="text-[15px] text-ink-soft">보통 C064(가운데). Double 모드에서 Amp1은 <b>L001</b>, Amp2는 <b>R127</b>로 두면 넓은 스테레오.</p>
+                <p class="text-sm text-ink-sub"><b class="text-ink-soft">Random</b>은 칠 때마다 위치가 바뀌어요. AMS를 Note Number로 두면 음 높이에 따라 좌우로 퍼져요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 08 모듈레이션 -->
+          <section id="hd1-mod" data-toc="LFO · EG · AMS" data-desc="떨림 · 시간 변화 · 변조 연결" data-kw="lfo 비브라토 vibrato 트레몰로 tremolo 와우 오토팬 eg 엔벨로프 envelope ams 모듈레이션 modulation 변조 ams mixer 템포 싱크 피치벤드 조이스틱 리본">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">LFO는 '반복해서 흔들기', EG는 '시간에 따라 바꾸기', AMS는 '무엇으로 무엇을 움직일지 잇기'예요</h2>
+            <div class="mt-5 grid gap-4 lg:grid-cols-3">
+              <div id="lfo" class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2.5" data-title="LFO로 비브라토 · 트레몰로 · 와우" data-desc="P5 LFO · 파형 · Fade/Delay · 템포 싱크" data-kw="lfo 비브라토 트레몰로 와우 오토팬 파형 sine triangle square saw guitar fade delay 템포 싱크 common lfo">
+                <h3 class="font-bold">LFO <span class="text-sm font-normal text-ink-sub">· P5</span></h3>
+                <p class="text-[15px] text-ink-soft">오실레이터마다 LFO1 · LFO2, 그리고 모든 음이 함께 쓰는 <b>Common LFO</b> 1개.</p>
+                <ul class="flex flex-col gap-1.5 text-sm text-ink-sub">
+                  <li><b class="text-ink-soft">Triangle · Sine</b> 비브라토 · 트레몰로 · 팬 · 와우</li>
+                  <li><b class="text-ink-soft">Square</b> 끊기는 효과, 피치에 걸면 사이렌</li>
+                  <li><b class="text-ink-soft">Guitar</b> 위로만 휘는 기타 비브라토</li>
+                  <li><b class="text-ink-soft">Saw</b> 리듬감 있는 필터 · 볼륨</li>
+                </ul>
+                <p class="text-sm text-ink-sub">Frequency = 속도, Fade · Delay = 처음엔 없다가 서서히. <b class="text-ink-soft">MIDI/Tempo Sync</b>를 켜면 TEMPO에 맞춰 흔들려요. 실제로 소리에 거는 양은 Pitch · Filter · Amp 페이지의 LFO Intensity로 정해요.</p>
+              </div>
+              <div id="eg" class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2.5" data-title="EG(엔벨로프)로 시간 변화 만들기" data-desc="Pitch · Filter · Amp EG" data-kw="eg 엔벨로프 envelope 어택 디케이 서스테인 릴리즈 attack decay sustain release pitch eg filter eg amp eg">
+                <h3 class="font-bold">EG (엔벨로프)</h3>
+                <p class="text-[15px] text-ink-soft">HD-1에는 <b>Pitch · Filter · Amp</b> EG 3개. 음 높이 · 밝기 · 볼륨이 시간에 따라 어떻게 바뀔지 정해요.</p>
+                <svg viewBox="0 0 260 90" class="w-full h-auto" role="img" aria-label="EG 단계: 시작, 어택, 디케이, 브레이크, 슬로프, 서스테인, 릴리즈">
+                  <polyline points="8,82 40,10 80,40 120,50 200,50 248,82" fill="none" stroke="#3DB8FF" stroke-width="2.5" stroke-linejoin="round"/>
+                  <line x1="200" y1="4" x2="200" y2="86" stroke="#FF9A3C" stroke-dasharray="3 3"/>
+                  <text x="22" y="22" fill="#A2A8B0" font-size="9" font-family="JetBrains Mono">Attack</text>
+                  <text x="58" y="56" fill="#A2A8B0" font-size="9" font-family="JetBrains Mono">Decay</text>
+                  <text x="130" y="44" fill="#A2A8B0" font-size="9" font-family="JetBrains Mono">Sustain</text>
+                  <text x="206" y="64" fill="#A2A8B0" font-size="9" font-family="JetBrains Mono">Release</text>
+                  <text x="176" y="12" fill="#FFC08A" font-size="9" font-family="JetBrains Mono">손 뗌</text>
+                </svg>
+                <p class="text-sm text-ink-sub">어택 → 디케이 → (브레이크 · 슬로프) → 서스테인, 손을 떼면 릴리즈.</p>
+              </div>
+              <div id="ams" class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2.5" data-title="AMS · AMS Mixer로 변조 연결하기" data-desc="조이스틱 · 노브 · EG · LFO를 어디에든" data-kw="ams alternate modulation 변조 소스 intensity ams mixer 조이스틱 리본 노브 연결 모듈레이션">
+                <h3 class="font-bold">AMS · AMS Mixer <span class="text-sm font-normal text-ink-sub">· P6</span></h3>
+                <p class="text-[15px] text-ink-soft"><b>AMS</b>는 움직임의 출처(조이스틱 · 리본 · 노브 · MIDI CC · KARMA · EG · LFO)를 골라 원하는 파라미터에 잇는 기능이에요. <b>Intensity</b>로 양과 방향을 정해요.</p>
+                <p class="text-[15px] text-ink-soft"><b>AMS Mixer</b>는 두 소스를 더하거나, 하나로 다른 하나의 양을 조절하는 등 소스를 가공해요. 결과는 다시 AMS 목록에 나타나요.</p>
+                <p class="text-sm text-ink-sub">조이스틱 좌우 = 피치 벤드처럼 자주 쓰는 연결은 따로 준비돼 있어요(P2의 JS ±X, Ribbon: ±12면 1옥타브).</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 09 벡터 -->
+          <section id="vector" data-toc="벡터 신스" data-desc="벡터 조이스틱 · 벡터 EG" data-kw="벡터 vector 벡터 조이스틱 vector joystick 벡터 엔벨로프 vector eg 2차원 오실레이터 볼륨 섞기 cc">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">벡터는 한 점을 좌우(X) · 위아래(Y)로 움직여 두 값을 동시에 바꾸는 방식이에요</h2>
+            <div class="mt-5 grid gap-6 lg:grid-cols-[280px_1fr] items-start">
+              <div class="metal-brushed rounded-2xl p-5 flex flex-col items-center gap-3">
+                <div id="vec-pad" class="relative w-[220px] h-[220px] rounded-xl bg-metal-950 border border-line touch-none cursor-crosshair" role="img" aria-label="벡터 위치 모형: 누르고 끌어 보세요">
+                  <div class="absolute left-1/2 top-0 bottom-0 w-px bg-line" aria-hidden="true"></div>
+                  <div class="absolute top-1/2 left-0 right-0 h-px bg-line" aria-hidden="true"></div>
+                  <span class="absolute left-2 top-1/2 -translate-y-1/2 font-mono text-[10px] text-ink-sub">X−</span>
+                  <span class="absolute right-2 top-1/2 -translate-y-1/2 font-mono text-[10px] text-ink-sub">X+</span>
+                  <span class="absolute top-1 left-1/2 -translate-x-1/2 font-mono text-[10px] text-ink-sub">Y+</span>
+                  <span class="absolute bottom-1 left-1/2 -translate-x-1/2 font-mono text-[10px] text-ink-sub">Y−</span>
+                  <div id="vec-dot" class="absolute w-5 h-5 -ml-2.5 -mt-2.5 rounded-full led-o" style="left:50%;top:50%"></div>
+                </div>
+                <p id="vec-read" class="font-mono text-sm text-ink-soft">X 0 · Y 0</p>
+                <p class="text-xs text-ink-sub text-center">눌러서 끌어 보세요 (화면 모형)</p>
+              </div>
+              <div class="flex flex-col gap-3">
+                <p class="text-[15px] text-ink-soft"><b>벡터 조이스틱</b>으로 직접 움직이거나, <b>벡터 EG</b>로 시간에 따라 자동으로 움직여요. 둘을 함께 쓰면, 조이스틱이 가운데일 때는 EG가 전부 정하고, 조이스틱은 EG 위치를 축의 절반까지 밀어 줘요.</p>
+                <div class="grid gap-3 md:grid-cols-2">
+                  <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>볼륨 섞기</b><p class="text-sm text-ink-sub mt-1">Program에서는 OSC1 · OSC2(EXi 1 · 2)의 비율, Combination에서는 최대 16개 Program의 비율을 바꿔요.</p></div>
+                  <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>CC 만들기</b><p class="text-sm text-ink-sub mt-1">X · Y 위치를 MIDI CC로 내보내 음색 · 이펙트 파라미터를 움직여요.</p></div>
+                </div>
+                <p class="text-sm text-ink-sub">설정 위치: HD-1은 <b class="text-ink-soft">P1 Basic/Vector</b>, EXi는 <b class="text-ink-soft">P4 Basic/Vector</b>. 소리가 갑자기 작아졌다면 벡터 조이스틱이 한쪽에 가 있는지 확인하고, <span class="kbd">RESET CONTROLS</span>를 누른 채 움직여 가운데로 돌려요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 10 EXi -->
+          <section id="exi" data-toc="EXi 엔진 고르기" data-desc="EXi 1 · 2 Instrument Type" data-kw="exi 엔진 바꾸기 엔진 선택 instrument type exi1 exi2 두 엔진 겹치기 split layer basic vector">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">EXi Program은 엔진을 2개까지(EXi 1 · 2) 골라 겹치거나 나눌 수 있어요</h2>
+            <div class="mt-5 grid gap-6 lg:grid-cols-2">
+              <div class="flex flex-col gap-3.5">
+                <div class="flex items-start gap-3"><span class="num">1</span><span class="pt-0.5">EXi Program을 고르기 <span class="text-ink-sub text-sm">(EXi는 HD-1과 다른 'EXi 뱅크'에 있어요. INT-G 제외)</span></span></div>
+                <div class="flex items-start gap-3"><span class="num">2</span><span class="pt-0.5">화면 아래 <b>Common</b> → <b>Basic/Vector</b> 탭 → <b>P4 Program Basic</b></span></div>
+                <div class="flex items-start gap-3"><span class="num">3</span><span class="pt-0.5">왼쪽 위 <b>EXi 1 Instrument Type</b>에서 엔진 선택. 필요하면 EXi 2도</span></div>
+                <div class="flex items-start gap-3"><span class="num">4</span><span class="pt-0.5">아래 <b>EXi 1</b> 버튼을 누르면 탭이 그 엔진 전용 페이지로 바뀌어요</span></div>
+              </div>
+              <div class="p-5 rounded-2xl bg-metal-700 border border-line flex flex-col gap-2">
+                <h3 class="font-bold">알아두기</h3>
+                <p class="text-[15px] text-ink-soft">EXi 1 · 2를 같은 엔진으로 골라도 Tone Adjust의 엔진 전용 항목은 따로 조절돼요.</p>
+                <p class="text-[15px] text-ink-soft">P0 Main 화면의 그래픽을 누르면 해당 파라미터 페이지로 바로 이동해요. <span class="kbd">EXIT</span>을 몇 번 누르면 다시 Main으로 돌아와요.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 11 엔진별 -->
+          <section id="engines-deep" data-toc="엔진별 핵심 파라미터" data-desc="SGX-2 · EP-1 · CX-3 · AL-1 · MS-20EX · PolysixEX · MOD-7 · STR-1" data-kw="엔진별 엔진 파라미터 sgx-2 ep-1 cx-3 al-1 ms-20ex polysix mod-7 str-1 심화">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+            <h2 class="text-2xl sm:text-[28px] font-bold leading-snug tracking-tight mt-1">엔진마다 '이것만 알면 되는' 손잡이가 따로 있어요</h2>
+            <div class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="엔진 고르기" id="eng-tabs"></div>
+
+            <article id="eng-sgx2" class="eng-panel mt-4 metal-card rounded-2xl p-6" data-engine="sgx2" data-title="SGX-2 피아노: 현 공명 · 우나 코르다 · 노이즈" data-desc="String Resonance · Una Corda · Damper Resonance" data-kw="sgx-2 sgx2 피아노 piano 현 공명 string resonance 댐퍼 공명 damper resonance 우나코르다 una corda 소프트 페달 cc67 해머 노이즈 mechanical noise">
+              <div class="flex flex-wrap items-center gap-3"><h3 class="font-display text-2xl font-bold">SGX-2</h3><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">프리미엄 어쿠스틱 피아노</span></div>
+              <p class="mt-2 text-ink-soft">음마다 최대 12단계 세기를 스테레오 · 무루프로 녹음했어요. 최대 100음(듀얼 스테레오 = 모노 400보이스 상당).</p>
+              <div class="mt-4 grid gap-4 md:grid-cols-2">
+                <div class="p-4 rounded-xl bg-metal-700 border border-line flex flex-col gap-2">
+                  <b>String Resonance (현 공명)</b>
+                  <p class="text-sm text-ink-sub">페달을 안 밟아도, 누르고 있는 다른 음의 현이 은은하게 따라 울리는 현상을 모델링해요. 예) C2를 누른 채 C3를 짧게 치면 C3의 여운이 남아요.</p>
+                  <p class="text-sm text-ink-soft"><b>켜는 법:</b> P5–1 <b>String Resonance/Una Corda</b> 페이지 → String Resonance 체크 → Depth 조절. 예전 Program은 기본이 꺼짐이에요.</p>
+                </div>
+                <div class="p-4 rounded-xl bg-metal-700 border border-line flex flex-col gap-2">
+                  <b>Una Corda (소프트 페달)</b>
+                  <p class="text-sm text-ink-sub">소프트 페달(MIDI CC#67)을 밟으면 보통은 조금 약하게 친 것처럼 바뀌어요. 일부 피아노 타입은 <b class="text-ink-soft">전용 우나 코르다 샘플</b>로 바꿔 줘요.</p>
+                  <p class="text-sm text-ink-soft">같은 페이지의 Una Corda 그래픽이 활성화되어 있으면 전용 샘플이 있는 타입이에요(회색이면 없음).</p>
+                </div>
+              </div>
+              <p class="mt-3 text-sm text-ink-sub">그 밖의 손잡이: Damper Resonance · Damper Noise · Mechanical Noise · Note Release. 소프트 페달은 Global에서 풋스위치에 지정할 수 있어요(<a href="connect-setup.html#pedals" class="text-led-blue-soft underline underline-offset-4">페달 설정</a>).</p>
+            </article>
+
+            <article id="eng-ep1" class="eng-panel mt-4 metal-card rounded-2xl p-6 hidden" data-engine="ep1" data-title="EP-1 전기 피아노: 모델 6종 · 노이즈 · 빈티지 이펙트" data-desc="Tine · Reed 모델, 패널, Amp/Cabinet" data-kw="ep-1 ep1 전기피아노 일렉 로즈 와일리처 tine reed 모델 노이즈 attack noise release noise 해머 hammer 빈티지 이펙트 페이저 코러스 와우 앰프 캐비닛">
+              <div class="flex flex-wrap items-center gap-3"><h3 class="font-display text-2xl font-bold">EP-1</h3><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">MDS 전기 피아노</span></div>
+              <p class="mt-2 text-ink-soft">샘플 경계 없이 pp~ff까지 매끄럽게 이어지는 전기 피아노. 손을 뗄 때의 기계 소음은 릴리즈 세기로 조절돼요.</p>
+              <div class="mt-4 grid gap-4 md:grid-cols-3">
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>모델 6종</b><p class="text-sm text-ink-sub mt-1">Tine EP I · II · V · DMP (맑은 '띵'), Reed EP 200 · 200A (뭉근한 '웅'). P4 Basic/Oscillator 또는 P5에서 선택.</p></div>
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>오실레이터 손잡이</b><p class="text-sm text-ink-sub mt-1">Harmonic Level(본음), Attack · Release Noise, Attack Brightness, Hammer Width.</p></div>
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>P5 패널 · 이펙트 · 앰프</b><p class="text-sm text-ink-sub mt-1">프리앰프 볼륨, Treble · Bass, 비브라토, 빈티지 이펙트 9종(페이저 · 코러스 · 플랜저 · 컴프 · 와우), Amp/Cabinet Drive.</p></div>
+              </div>
+            </article>
+
+            <article id="eng-cx3" class="eng-panel mt-4 metal-card rounded-2xl p-6 hidden" data-engine="cx3" data-title="CX-3 오르간: 드로바 슬라이더 · 퍼커션 · 로터리" data-desc="Tone Adjust로 드로바 · 스위치 배치" data-kw="cx-3 cx3 오르간 organ 해먼드 드로바 drawbar 슬라이더 퍼커션 percussion 로터리 rotary 레슬리 leslie 빠르게 느리게 vibrato chorus 키클릭 ex mode">
+              <div class="flex flex-wrap items-center gap-3"><h3 class="font-display text-2xl font-bold">CX-3</h3><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">톤휠 오르간</span></div>
+              <p class="mt-2 text-ink-soft"><span class="kbd">TONE ADJ/EQ</span>를 누르면 컨트롤 서피스가 그대로 오르간 패널이 돼요.</p>
+              <div class="mt-4 overflow-x-auto rounded-xl border border-line">
+                <table class="tbl">
+                  <thead><tr><th>컨트롤</th><th>기능</th></tr></thead>
+                  <tbody>
+                    <tr><td>슬라이더 1~9</td><td><b>Upper 드로바 1~9</b></td></tr>
+                    <tr><td>노브</td><td>V/C Type · Amp Gain · Expression · Overtone · Key-On Click · EQ Bass/Mid/Treble</td></tr>
+                    <tr><td>스위치 1~4</td><td>퍼커션 On/Off · Loud/Soft · Fast/Slow · 2nd/3rd</td></tr>
+                    <tr><td>스위치 5~6</td><td>Vibrato/Chorus Lower · Upper On/Off</td></tr>
+                    <tr><td>스위치 7 · 8</td><td>Wheel Brake · Split On/Off</td></tr>
+                    <tr><td>스위치 14~16</td><td><b>로터리 스피커</b> On/Off · Rotate/Stop · Slow/Fast</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="mt-3 text-sm text-ink-sub">많은 오르간 Program은 조이스틱을 위로(JS+Y) 밀면 로터리 속도가 바뀌어요. 이건 AMS로 잠깐 바꾸는 거라 화면 그림은 그대로예요. <b class="text-ink-soft">EX 모드</b>는 드로바 4개와 퍼커션을 더 줘요. RT 노브의 필터 기능은 CX-3에 필터가 없어서 동작하지 않아요.</p>
+            </article>
+
+            <article id="eng-al1" class="eng-panel mt-4 metal-card rounded-2xl p-6 hidden" data-engine="al1" data-title="AL-1 아날로그 신스: 모핑 파형 · MultiFilter" data-desc="OSC Morph · Sync · FM · Ring · MultiFilter" data-kw="al-1 al1 아날로그 신스 virtual analog 모핑 morph 파형 sync 싱크 fm 링모듈레이션 ring multifilter 서브 오실레이터 노이즈 스텝 시퀀서">
+              <div class="flex flex-wrap items-center gap-3"><h3 class="font-display text-2xl font-bold">AL-1</h3><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">버추얼 아날로그</span></div>
+              <div class="mt-4 grid gap-4 md:grid-cols-3">
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>오실레이터</b><p class="text-sm text-ink-sub mt-1">OSC1 · 2 + 서브 오실레이터 + 노이즈. 파형을 실시간으로 <b class="text-ink-soft">모핑</b>(Tone Adjust의 OSC Morph), 하드 싱크 · FM · 링 모듈레이션.</p></div>
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>필터</b><p class="text-sm text-ink-sub mt-1">HD-1과 같은 4가지 라우팅 + <b class="text-ink-soft">MultiFilter</b>(Filter A의 LP · HP · BP · 원음 비율을 섞어 나만의 필터). Drive · Low Boost도 있어요.</p></div>
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>모듈레이션</b><p class="text-sm text-ink-sub mt-1">EG 5개, 음마다 LFO 4개, Key Track 2개, AMS Mixer 2개, 스텝 시퀀서. 외부 오디오를 필터에 통과시킬 수도 있어요.</p></div>
+              </div>
+            </article>
+
+            <article id="eng-ms20" class="eng-panel mt-4 metal-card rounded-2xl p-6 hidden" data-engine="ms20" data-title="MS-20EX: 패치 패널 · ESP" data-desc="패치 케이블로 신호 잇기" data-kw="ms-20ex ms20 ms-20 패치 패널 patch panel 케이블 vco vcf esp 외부 신호 샘플 앤 홀드 sample and hold 공격적">
+              <div class="flex flex-wrap items-center gap-3"><h3 class="font-display text-2xl font-bold">MS-20EX</h3><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">패치 패널 아날로그</span></div>
+              <div class="mt-4 grid gap-4 md:grid-cols-3">
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>소리의 개성</b><p class="text-sm text-ink-sub mt-1">VCO1 · 2, 링 모듈레이터, 핑크 · 화이트 노이즈. 12dB 자기 발진 HP · LP 필터가 거친 소리를 만들어요.</p></div>
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>패치 패널</b><p class="text-sm text-ink-sub mt-1">화면에서 케이블을 이어 오디오 · 변조를 오디오 속도로 연결해요. 원래 MS-20에 없던 연결 지점도 추가됐어요.</p></div>
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>ESP</b><p class="text-sm text-ink-sub mt-1">외부 오디오를 트리거나 제어 신호(CV)로 써요. 노래 · 기타로 신스를 움직일 수 있어요.</p></div>
+              </div>
+            </article>
+
+            <article id="eng-polysix" class="eng-panel mt-4 metal-card rounded-2xl p-6 hidden" data-engine="polysix" data-title="PolysixEX: 쉬운 폴리 신스 · 아르페지에이터" data-desc="Tone Adjust로 원래 패널처럼" data-kw="polysixex polysix 폴리식스 패드 스트링 코러스 앙상블 ensemble 아르페지에이터 arpeggiator 서브 오실레이터 24db">
+              <div class="flex flex-wrap items-center gap-3"><h3 class="font-display text-2xl font-bold">PolysixEX</h3><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">클래식 폴리 신스</span></div>
+              <div class="mt-4 grid gap-4 md:grid-cols-3">
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>구성</b><p class="text-sm text-ink-sub mt-1">Saw · Pulse · PWM 파형, 서브 오실레이터(1 · 2옥타브 아래), 24dB 로우패스, 코러스 · 페이즈 · 앙상블 내장. 최대 180음.</p></div>
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>Tone Adjust와 찰떡</b><p class="text-sm text-ink-sub mt-1">예) INT-C085 Polysix Strings → <span class="kbd">TONE ADJ/EQ</span> → 슬라이더 1~4 = 엔벨로프, 노브 1~2 = 컷오프 · 레조넌스.</p></div>
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>자체 아르페지에이터</b><p class="text-sm text-ink-sub mt-1">Range · Mode · Latch를 조절하고 MIDI 템포에 맞춰 돌아가요.</p></div>
+              </div>
+            </article>
+
+            <article id="eng-mod7" class="eng-panel mt-4 metal-card rounded-2xl p-6 hidden" data-engine="mod7" data-title="MOD-7: VPM · 웨이브셰이핑 · DX 불러오기" data-desc="알고리즘 78종 · 자유 패치 · SYX 변환" data-kw="mod-7 mod7 vpm fm dx dx7 syx 불러오기 웨이브셰이퍼 waveshaper 알고리즘 algorithm 벨 금속성 링모듈">
+              <div class="flex flex-wrap items-center gap-3"><h3 class="font-display text-2xl font-bold">MOD-7</h3><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">VPM · 웨이브셰이핑</span></div>
+              <div class="mt-4 grid gap-4 md:grid-cols-3">
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>오실레이터 6개</b><p class="text-sm text-ink-sub mt-1">VPM(FM 계열) · 웨이브셰이퍼(테이블 101종) · 링 모듈레이터로 쓸 수 있어요. PCM 샘플도 FM 소스로.</p></div>
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>패치 패널</b><p class="text-sm text-ink-sub mt-1">알고리즘 78종 중 고르거나 자유롭게 연결. 믹서와 필터까지 이어서 복잡한 소리를 만들어요.</p></div>
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>DX 소리 가져오기</b><p class="text-sm text-ink-sub mt-1">빈티지 DX 신스의 <b class="text-ink-soft">.SYX</b> 파일을 DISK 모드에서 변환해 불러와요.</p></div>
+              </div>
+            </article>
+
+            <article id="eng-str1" class="eng-panel mt-4 metal-card rounded-2xl p-6 hidden" data-engine="str1" data-title="STR-1: 현 물리 모델링 · 들뜸 소스" data-desc="Pluck · Noise · PCM으로 현을 튕기기" data-kw="str-1 str1 현 물리 모델링 physical modeling 기타 하프 클라비 하프시코드 pluck 들뜸 excitation 피드백 픽업">
+              <div class="flex flex-wrap items-center gap-3"><h3 class="font-display text-2xl font-bold">STR-1</h3><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">현 물리 모델링</span></div>
+              <div class="mt-4 grid gap-4 md:grid-cols-3">
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>무엇으로 튕길까</b><p class="text-sm text-ink-sub mt-1">Pluck(16종) · Noise · PCM 세 가지를 동시에 써서 현을 들뜨게 해요. 전용 필터로 들뜸 소리를 다듬어요.</p></div>
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>현의 성질</b><p class="text-sm text-ink-sub mt-1">Damping(감쇠) · Decay · Dispersion · Nonlinearity · 하모닉스 · 픽업 2개. 대부분 실시간으로 바꿀 수 있어요.</p></div>
+                <div class="p-4 rounded-xl bg-metal-700 border border-line"><b>실험적으로</b><p class="text-sm text-ink-sub mt-1">외부 오디오를 현에 통과시키고, 이펙트를 거친 피드백까지 걸 수 있어요. 기타 · 하프 · 클라비부터 상상 속 악기까지.</p></div>
+              </div>
+            </article>
+
+            <p class="mt-4 text-sm text-ink-sub">HD-1은 위의 <a href="#hd1-structure" class="text-led-blue-soft underline underline-offset-4">HD-1 구조</a>부터 읽어 보세요. 엔진 한 줄 요약은 <a href="index.html#engines" class="text-led-blue-soft underline underline-offset-4">첫걸음 2단계</a>에 있어요.</p>
+          </section>
+
+          <!-- 12 저장 -->
+          <section id="save-edit" data-toc="편집 저장하기" data-desc="Write Program · 저장 위치" data-kw="저장 write program 편집 저장 user 뱅크 덮어쓰기 이름 카테고리">
+            <div class="p-6 rounded-2xl border border-led-orange/45 bg-gradient-to-b from-[#2A1F14] to-[#17120D] flex flex-col gap-3">
+              <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">핵심</div>
+              <h2 class="text-2xl font-bold">마음에 들면 바로 Write. 원본을 지키려면 빈 USER 자리에</h2>
+              <div class="grid gap-3 md:grid-cols-2 text-[#E6DACB]">
+                <div class="flex items-start gap-3"><span class="num num-o">1</span><span class="pt-0.5">페이지 메뉴 <b>Write Program</b> (<span class="kbd kbd-o">ENTER</span> + <span class="kbd kbd-o">0</span>)</span></div>
+                <div class="flex items-start gap-3"><span class="num num-o">2</span><span class="pt-0.5">이름 · Category 정하기 → <b>To</b>에서 빈 자리 선택</span></div>
+                <div class="flex items-start gap-3"><span class="num num-o">3</span><span class="pt-0.5">OK → 확인창에서 OK. 저장 후 약 10초는 전원 끄지 않기</span></div>
+                <div class="flex items-start gap-3"><span class="num num-o">4</span><span class="pt-0.5">안 되면 Global의 <b>Memory Protect</b> 확인 (<a href="index.html#write" class="underline underline-offset-4">저장 체크리스트</a>)</span></div>
+              </div>
+            </div>
+          </section>
+
+<!-- page-script -->
+<script>
+(function () {
+  'use strict';
+  /* 필터 라우팅 */
+  const ROUTES = {
+    single: { label: 'Single', html: ['OSC', 'Filter A', 'OUT'], desc: '<b>Single</b> — Filter A 하나만 써요. 12dB/oct(밴드 패스 · 리젝트는 6dB). 가볍고 기본적인 필터.' },
+    serial: { label: 'Serial', html: ['OSC', 'Filter A', 'Filter B', 'OUT'], desc: '<b>Serial</b> — A를 지난 소리가 다시 B를 지나요. 예) A = 로우패스, B = 하이패스로 위아래를 함께 깎기.' },
+    parallel: { label: 'Parallel', html: ['OSC', ['Filter A', 'Filter B'], 'OUT'], desc: '<b>Parallel</b> — 같은 소리를 A와 B에 동시에 보내 결과를 합쳐요. 서로 다른 두 음색을 섞을 때.' },
+    db24: { label: '24dB (4-pole)', html: ['OSC', 'Filter A+B 24dB', 'OUT'], desc: '<b>24dB/4-pole</b> — 두 필터를 하나로 합친 더 가파른 필터(밴드 패스 · 리젝트는 12dB). 클래식 아날로그 신스 느낌, 레조넌스가 섬세해요.' }
+  };
+  let route = 'single';
+  const node = (t, on) => `<div class="node ${on ? 'on' : ''} min-w-[96px]"><div class="v text-sm">${t}</div></div>`;
+  const arr = '<div class="arrow px-1">→</div>';
+  function renderRoute() {
+    document.getElementById('flt-routes').innerHTML = Object.entries(ROUTES).map(([k, v]) =>
+      `<button type="button" class="chip" data-r="${k}" aria-pressed="${k === route}">${v.label}</button>`).join('');
+    const r = ROUTES[route];
+    document.getElementById('flt-diagram').innerHTML = r.html.map((x) => Array.isArray(x)
+      ? `<div class="flex flex-col gap-2">${x.map((y) => node(y, true)).join('')}</div>`
+      : node(x, x.startsWith('Filter'))).join(arr);
+    document.getElementById('flt-desc').innerHTML = r.desc;
+  }
+  document.getElementById('flt-routes').addEventListener('click', (e) => { const b = e.target.closest('[data-r]'); if (b) { route = b.dataset.r; renderRoute(); } });
+  renderRoute();
+
+  /* 벡터 패드 */
+  const pad = document.getElementById('vec-pad'), dot = document.getElementById('vec-dot'), read = document.getElementById('vec-read');
+  function setVec(e) {
+    const r = pad.getBoundingClientRect();
+    const x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    const y = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
+    dot.style.left = (x * 100) + '%'; dot.style.top = (y * 100) + '%';
+    read.textContent = 'X ' + Math.round((x - 0.5) * 128) + ' · Y ' + Math.round((0.5 - y) * 128);
+  }
+  let drag = false;
+  pad.addEventListener('pointerdown', (e) => { drag = true; pad.setPointerCapture(e.pointerId); setVec(e); });
+  pad.addEventListener('pointermove', (e) => { if (drag) setVec(e); });
+  pad.addEventListener('pointerup', () => { drag = false; });
+  pad.addEventListener('pointercancel', () => { drag = false; });
+
+  /* 엔진 탭 */
+  const ENG = [['sgx2', 'SGX-2'], ['ep1', 'EP-1'], ['cx3', 'CX-3'], ['al1', 'AL-1'], ['ms20', 'MS-20EX'], ['polysix', 'PolysixEX'], ['mod7', 'MOD-7'], ['str1', 'STR-1']];
+  const tabs = document.getElementById('eng-tabs');
+  let eng = 'sgx2';
+  function renderEng() {
+    tabs.innerHTML = ENG.map(([k, l]) => `<button type="button" role="tab" class="chip font-mono" data-e="${k}" aria-selected="${k === eng}" aria-controls="eng-${k === 'ms20' ? 'ms20' : k}">${l}</button>`).join('');
+    document.querySelectorAll('.eng-panel').forEach((p) => p.classList.toggle('hidden', p.dataset.engine !== eng));
+  }
+  tabs.addEventListener('click', (e) => { const b = e.target.closest('[data-e]'); if (b) { eng = b.dataset.e; renderEng(); } });
+  renderEng();
+  window.KRONOS_REVEAL = function (id) {
+    const el = document.getElementById(id);
+    if (el && el.classList.contains('eng-panel')) { eng = el.dataset.engine; renderEng(); }
+  };
+})();
+</script>

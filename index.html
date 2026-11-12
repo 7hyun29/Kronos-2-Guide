@@ -125,6 +125,11 @@
   details[open] .chev { transform: rotate(180deg); }
   details[open] .faq-led { background: #3DB8FF; box-shadow: 0 0 10px 2px rgba(61,184,255,.7); }
 
+  .mode-switch a { color: #A2A8B0; }
+  .mode-switch a:hover { color: #ECEEF1; }
+  .mode-switch a[aria-current="page"] { background: #3DB8FF; color: #04141F; box-shadow: 0 0 14px rgba(61,184,255,.45); }
+  [id] { scroll-margin-top: 96px; }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .led-blink, .flash { animation: none; }
@@ -142,6 +147,10 @@
       <!-- ================= 헤더 + 검색 ================= -->
       <header class="flex flex-wrap gap-6 items-end justify-between pt-8 pb-6">
         <div class="flex flex-col gap-1.5 min-w-[260px]">
+          <nav aria-label="가이드 전환" class="mode-switch inline-flex self-start p-1 mb-1.5 rounded-full bg-metal-700 border border-line">
+            <a href="index.html" aria-current="page" class="px-3.5 py-1.5 rounded-full text-[13px] font-bold">첫걸음 가이드</a>
+            <a href="advanced.html" class="px-3.5 py-1.5 rounded-full text-[13px] font-bold">심화 레퍼런스</a>
+          </nav>
           <div class="flex items-center gap-2.5 font-display font-bold text-xs tracking-[.22em] text-led-orange">
             <span class="w-2 h-2 rounded-full led-b" aria-hidden="true"></span>
             KORG KRONOS 2 · 시스템 v3.1 기준
@@ -851,8 +860,9 @@
         <div class="mt-6 flex flex-wrap gap-2" id="faq-filters" role="group" aria-label="FAQ 분류"></div>
         <div id="faq-list" class="mt-4 flex flex-col gap-3"></div>
 
-        <div class="mt-10 flex justify-start">
+        <div class="mt-10 flex flex-wrap justify-between gap-3">
           <button type="button" data-goto="5" class="min-h-[48px] px-5 rounded-[10px] bg-metal-600 border border-[#343A42] text-ink-soft font-bold hover:border-led-blue">← 이전: 샘플 &amp; 샘플링</button>
+          <a href="advanced.html" class="min-h-[48px] inline-flex items-center px-6 rounded-[10px] bg-led-blue text-[#04141F] font-bold shadow-[0_0_20px_rgba(61,184,255,.45)] hover:brightness-110">첫걸음 끝! 심화 레퍼런스로 →</a>
         </div>
       </section>
 
@@ -868,6 +878,7 @@
   <div class="wood wood-r hidden md:block w-7 flex-none" aria-hidden="true"></div>
 </div>
 
+<script src="assets/search-index.js"></script>
 <script>
 (function () {
   'use strict';
@@ -898,6 +909,10 @@
   $$('[data-goto]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.goto)));
   function fromHash() {
     const m = /^#step-([1-6])$/.exec(location.hash);
+    if (!m && /^#[A-Za-z0-9-]+$/.test(location.hash) && typeof INDEX !== 'undefined') {
+      const hit = INDEX.find((e) => e.page === undefined && e.id === location.hash.slice(1));
+      if (hit) { go(hit, true); return; }
+    }
     showTab(m ? m[1] : '1', { updateHash: false, scroll: false });
   }
   window.addEventListener('hashchange', fromHash);
@@ -1327,6 +1342,10 @@
   ];
   FAQ.forEach((f) => INDEX.push({ tab: 6, id: f.id, title: f.q, desc: f.a, kw: f.steps.join(' ').replace(/<[^>]+>/g, ' ') + (f.id === 'faq-touch' ? ' 터치 보정 캘리브레이션 calibration 화면터치보정' : '') + (f.id === 'faq-nosound' ? ' 무음 소리안남 음소거' : '') + (f.id === 'faq-backup' ? ' 백업 usb 저장 save all 데이터 보관' : '') + (f.id === 'faq-factory' ? ' 초기화 공장 리셋 reset' : '') }));
 
+  /* 심화 레퍼런스 항목도 함께 검색 (assets/search-index.js) */
+  const PAGE_LABEL = { 'advanced.html': '심화 · 허브', 'sound-editing.html': '심화 · 음색 편집', 'effects.html': '심화 · 이펙트', 'connect-setup.html': '심화 · 연결 · 설정' };
+  (window.KRONOS_INDEX || []).forEach((e) => { if (e.page && e.page !== 'index.html') INDEX.push(e); });
+
   const norm = (s) => String(s).toLowerCase().replace(/[\s·\-_/()]+/g, '');
   INDEX.forEach((it) => { it._h = norm(it.title + it.desc + it.kw); });
   const input = $('#search'), box = $('#search-results'), clr = $('#search-clear');
@@ -1346,13 +1365,13 @@
     const words = raw.split(/\s+/).map(norm).filter(Boolean);
     const whole = norm(raw);
     results = INDEX.map((it) => {
-      let score = 0;
+      let score = it.page ? 0 : 1;
       if (it._h.includes(whole)) score += 10;
       if (norm(it.title).includes(whole)) score += 5;
       words.forEach((w) => { if (it._h.includes(w)) score += 2; });
       const allHit = words.every((w) => it._h.includes(w));
       return { it, score: allHit || it._h.includes(whole) ? score : 0 };
-    }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 8).map((r) => r.it);
+    }).filter((r) => r.score > 0).sort((a, b) => b.score - a.score).slice(0, 10).map((r) => r.it);
     active = results.length ? 0 : -1;
     renderBox(raw);
   }
@@ -1364,7 +1383,7 @@
         <button type="button" role="option" id="sr-${i}" data-i="${i}" aria-selected="${i === active}"
           class="sr w-full text-left flex flex-col gap-0.5 px-4 py-3 border-t border-line first:border-t-0 ${i === active ? 'bg-[#12293A]' : 'hover:bg-metal-600'}">
           <span class="font-bold text-[15px] text-ink">${hl(r.title, q)}</span>
-          <span class="text-[13px] ${i === active ? 'text-led-blue-soft' : 'text-ink-sub'}">${TABNAME[r.tab]} · ${esc(r.desc)}</span>
+          <span class="text-[13px] ${i === active ? 'text-led-blue-soft' : 'text-ink-sub'}">${r.page ? PAGE_LABEL[r.page] || '심화' : TABNAME[r.tab]} · ${esc(r.desc)}</span>
         </button>`).join('');
     }
     box.classList.remove('hidden');
@@ -1372,9 +1391,10 @@
     input.setAttribute('aria-activedescendant', active >= 0 ? 'sr-' + active : '');
   }
   function closeBox() { box.classList.add('hidden'); input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); }
-  function go(it) {
+  function go(it, fromUrl) {
     closeBox();
-    showTab(it.tab, { scroll: false });
+    if (it.page) { location.href = it.page + '#' + it.id; return; }
+    showTab(it.tab, { scroll: false, updateHash: !fromUrl });
     if (it.tab === 6) { faqCat = 'all'; renderFaq(it.id); }
     if (it.id === 'engines' || it.id === 'engine-pick') { engFilter = 'all'; engFocus = null; renderEngines(); }
     requestAnimationFrame(() => {

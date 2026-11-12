@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KRONOS 2 심화 레퍼런스</title>
+<meta name="description" content="KORG KRONOS 2 비공식 심화 레퍼런스 (시스템 v3.1 기준)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="assets/tw-config.js"></script>
+<link rel="stylesheet" href="assets/common.css">
+<link rel="stylesheet" href="assets/advanced.css">
+</head>
+<body class="min-h-screen">
+<a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-led-blue focus:text-[#04141F] focus:font-bold">본문으로 건너뛰기</a>
+<div class="flex min-h-screen">
+  <div class="wood wood-l hidden md:block w-7 flex-none" aria-hidden="true"></div>
+  <div class="flex-1 min-w-0">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 pb-16">
+      <header class="flex flex-wrap gap-6 items-end justify-between pt-8 pb-6">
+        <div class="flex flex-col gap-2 min-w-[260px]">
+          <nav aria-label="가이드 전환" class="mode-switch inline-flex self-start p-1 rounded-full bg-metal-700 border border-line">
+            <a href="index.html" class="px-3.5 py-1.5 rounded-full text-[13px] font-bold">첫걸음 가이드</a>
+            <a href="advanced.html" aria-current="page" class="px-3.5 py-1.5 rounded-full text-[13px] font-bold">심화 레퍼런스</a>
+          </nav>
+          <div class="flex items-center gap-2.5 font-display font-bold text-xs tracking-[.22em] text-led-orange mt-1">
+            <span class="w-2 h-2 rounded-full led-b" aria-hidden="true"></span>
+            KORG KRONOS 2 · 시스템 v3.1 기준 · 심화 레퍼런스
+          </div>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">더 깊이 쓰고 싶을 때 펼쳐 보는 KRONOS 2</h1>
+          <p class="text-ink-sub text-[15px] max-w-2xl">첫걸음을 마쳤다면, 여기서 음색 편집 · 이펙트 · 연결과 설정을 필요한 만큼만 찾아보세요.</p>
+        </div>
+
+        <div class="relative flex-1 basis-[340px] max-w-xl flex flex-col gap-2.5">
+          <label for="search" class="text-[13px] text-ink-sub">사이트 전체에서 검색</label>
+          <div class="flex items-center gap-3 h-[52px] px-4 rounded-xl bg-metal-700 border border-line-strong shadow-[inset_0_2px_6px_rgba(0,0,0,.5)] focus-within:border-led-blue focus-within:shadow-[inset_0_2px_6px_rgba(0,0,0,.5),0_0_0_3px_rgba(61,184,255,.18)] transition">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3DB8FF" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+            <input id="search" type="search" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-results" aria-autocomplete="list"
+              placeholder="예: 리버브 길게, 필터 컷오프, DAW 연결"
+              class="flex-1 min-w-0 h-full bg-transparent outline-none text-ink text-[15px] placeholder:text-[#7D848D]">
+            <button id="search-clear" type="button" class="hidden text-ink-sub hover:text-ink text-sm px-1" aria-label="검색어 지우기">✕</button>
+          </div>
+          <div id="search-results" role="listbox" aria-label="검색 결과"
+            class="hidden absolute left-0 right-0 top-[86px] z-30 rounded-xl overflow-hidden bg-metal-700 border border-line-strong shadow-[0_20px_40px_rgba(0,0,0,.6)] max-h-[60vh] overflow-y-auto"></div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="quick-q min-h-[36px] px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-ink-soft text-[13px] hover:border-led-blue">필터 컷오프</button>
+            <button type="button" class="quick-q min-h-[36px] px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-ink-soft text-[13px] hover:border-led-blue">리버브 길게</button>
+            <button type="button" class="quick-q min-h-[36px] px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-ink-soft text-[13px] hover:border-led-blue">드로바</button>
+            <button type="button" class="quick-q min-h-[36px] px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-ink-soft text-[13px] hover:border-led-blue">DAW 연결</button>
+            <button type="button" class="quick-q min-h-[36px] px-3.5 rounded-full bg-metal-600 border border-[#343A42] text-ink-soft text-[13px] hover:border-led-blue">벨로시티 커브</button>
+          </div>
+        </div>
+      </header>
+
+      <nav aria-label="심화 레퍼런스 주제" class="sticky top-0 z-20 -mx-4 sm:mx-0 px-4 sm:px-0 py-2 bg-metal-950/90 backdrop-blur">
+        <div class="flex gap-2.5 p-2.5 rounded-2xl bg-gradient-to-b from-[#1C1F23] to-metal-900 border border-line overflow-x-auto">
+          <a href="advanced.html" aria-current="page" class="topic-link flex-1 basis-[170px] min-w-[160px] min-h-[52px] flex items-center gap-3 px-4 rounded-[10px] bg-[#181B1F] border border-line text-[#B7BDC5] transition"><span class="tab-num flex-none w-7 h-7 inline-flex items-center justify-center rounded-full font-mono font-bold text-[13px] bg-line text-ink-soft">★</span><span class="text-sm font-bold leading-snug">허브</span></a>
+          <a href="sound-editing.html" class="topic-link flex-1 basis-[170px] min-w-[160px] min-h-[52px] flex items-center gap-3 px-4 rounded-[10px] bg-[#181B1F] border border-line text-[#B7BDC5] transition"><span class="tab-num flex-none w-7 h-7 inline-flex items-center justify-center rounded-full font-mono font-bold text-[13px] bg-line text-ink-soft">1</span><span class="text-sm font-bold leading-snug">음색 편집 · 엔진</span></a>
+          <a href="effects.html" class="topic-link flex-1 basis-[170px] min-w-[160px] min-h-[52px] flex items-center gap-3 px-4 rounded-[10px] bg-[#181B1F] border border-line text-[#B7BDC5] transition"><span class="tab-num flex-none w-7 h-7 inline-flex items-center justify-center rounded-full font-mono font-bold text-[13px] bg-line text-ink-soft">2</span><span class="text-sm font-bold leading-snug">이펙트</span></a>
+          <a href="connect-setup.html" class="topic-link flex-1 basis-[170px] min-w-[160px] min-h-[52px] flex items-center gap-3 px-4 rounded-[10px] bg-[#181B1F] border border-line text-[#B7BDC5] transition"><span class="tab-num flex-none w-7 h-7 inline-flex items-center justify-center rounded-full font-mono font-bold text-[13px] bg-line text-ink-soft">3</span><span class="text-sm font-bold leading-snug">연결 · 설정</span></a>
+        </div>
+      </nav>
+      <main id="main" class="mt-8">
+<div class="flex flex-wrap gap-6">
+          <div class="flex-1 basis-[480px] flex flex-col gap-3.5 p-7 sm:p-8 rounded-[18px] border border-line bg-[radial-gradient(120%_140%_at_0%_0%,rgba(61,184,255,.12),transparent_55%),linear-gradient(180deg,#181B1F,#101214)]">
+            <div class="font-mono font-bold text-xs tracking-[.2em] text-led-orange">이 레퍼런스 쓰는 법</div>
+            <h2 class="text-2xl sm:text-[30px] font-bold leading-snug tracking-tight">처음부터 다 읽을 필요 없어요.<br class="hidden sm:block"> 하고 싶은 걸 검색하거나, 주제 하나만 골라 보세요</h2>
+            <p class="text-ink-soft">각 항목은 <b>핵심 한 줄 → 단계별 순서 → 알아두기</b> 순서로 되어 있어요. 화면 이름(P0, P8 같은 페이지 번호)도 함께 적어 두었으니 실제 기기에서 그대로 따라가면 돼요.</p>
+          </div>
+          <div class="flex-1 basis-[320px] p-7 rounded-[18px] bg-metal-700 border border-line flex flex-col gap-3">
+            <h3 class="text-lg font-bold">아직 첫걸음 전이라면</h3>
+            <p class="text-[15px] text-ink-soft">모드 · 저장(Write) · Set List · KARMA 같은 기본은 <a href="index.html" class="text-led-blue-soft font-bold underline underline-offset-4 hover:text-led-blue">첫걸음 가이드</a>에 있어요. 심화 내용은 그 기본을 안다고 보고 설명해요.</p>
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-led-orange/10 border border-led-orange/40 text-sm text-led-orange-soft">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FF9A3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="flex-none mt-0.5"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5M12 18h.01"/></svg>
+              <span>편집한 소리는 <b>Write</b>로, Global 설정은 <b>Write Global Setting</b>으로 저장해야 남아요.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 grid gap-5 lg:grid-cols-3">
+          <a href="sound-editing.html" class="group metal-card rounded-2xl p-6 flex flex-col gap-3 hover:border-led-blue transition">
+            <div class="flex items-center justify-between"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">01</span><span class="w-2.5 h-2.5 rounded-full led-b" aria-hidden="true"></span></div>
+            <h3 class="text-2xl font-bold">음색 편집 · 엔진별 심화</h3>
+            <p class="text-[15px] text-ink-soft">노브로 빠르게 바꾸는 법부터 HD-1 구조, 9개 엔진의 핵심 파라미터까지.</p>
+            <ul class="mt-1 flex flex-col gap-1.5 text-sm text-ink-sub">
+              <li>· RT 노브 · Tone Adjust · COMPARE</li>
+              <li>· 오실레이터 · 필터 · 앰프 · LFO · EG · AMS</li>
+              <li>· 벡터 신스, EXi 고르기</li>
+              <li>· SGX-2 · EP-1 · CX-3 · AL-1 등 엔진별 포인트</li>
+            </ul>
+            <span class="mt-auto pt-2 text-sm font-bold text-led-blue-soft group-hover:text-led-blue">열어 보기 →</span>
+          </a>
+          <a href="effects.html" class="group metal-card rounded-2xl p-6 flex flex-col gap-3 hover:border-led-blue transition">
+            <div class="flex items-center justify-between"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">02</span><span class="w-2.5 h-2.5 rounded-full led-o" aria-hidden="true"></span></div>
+            <h3 class="text-2xl font-bold">이펙트</h3>
+            <p class="text-[15px] text-ink-soft">소리가 어떤 길로 이펙트를 지나는지 그림으로 이해하고, 원하는 곳에 정확히 걸기.</p>
+            <ul class="mt-1 flex flex-col gap-1.5 text-sm text-ink-sub">
+              <li>· IFX · MFX · TFX 구조와 197가지 종류</li>
+              <li>· Bus Select 라우팅 · Send · Return</li>
+              <li>· 조이스틱으로 이펙트 조절(Dmod) · 템포 싱크</li>
+              <li>· 이펙트 프리셋 · 외부 입력 · 보코더</li>
+            </ul>
+            <span class="mt-auto pt-2 text-sm font-bold text-led-blue-soft group-hover:text-led-blue">열어 보기 →</span>
+          </a>
+          <a href="connect-setup.html" class="group metal-card rounded-2xl p-6 flex flex-col gap-3 hover:border-led-blue transition">
+            <div class="flex items-center justify-between"><span class="font-mono font-bold text-xs px-2.5 py-1 rounded-md bg-[#0F3A55] text-led-blue-soft">03</span><span class="w-2.5 h-2.5 rounded-full led-b" aria-hidden="true"></span></div>
+            <h3 class="text-2xl font-bold">연결 · 설정</h3>
+            <p class="text-[15px] text-ink-soft">뒷면 단자 하나하나, 컴퓨터와 연결하기, 내 연주 습관에 맞추는 Global 설정.</p>
+            <ul class="mt-1 flex flex-col gap-1.5 text-sm text-ink-sub">
+              <li>· 뒷면 단자 지도 (눌러서 설명 보기)</li>
+              <li>· USB로 DAW 연결 · Local Control · MIDI Clock</li>
+              <li>· 메인 · 개별 출력, S/P DIF</li>
+              <li>· 튜닝 · 벨로시티 커브 · 페달 설정</li>
+            </ul>
+            <span class="mt-auto pt-2 text-sm font-bold text-led-blue-soft group-hover:text-led-blue">열어 보기 →</span>
+          </a>
+        </div>
+
+        <div class="mt-10">
+          <h3 class="text-xl font-bold">자주 찾는 것 바로가기</h3>
+          <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="sound-editing.html#quick-edit" class="flex flex-col gap-1 p-4 rounded-xl bg-metal-700 border border-line hover:border-led-blue"><b>노브로 소리 밝게 · 어둡게</b><span class="text-sm text-ink-sub">RT 노브 1~4 · RESET CONTROLS</span></a>
+            <a href="sound-editing.html#eng-cx3" class="flex flex-col gap-1 p-4 rounded-xl bg-metal-700 border border-line hover:border-led-blue"><b>오르간 드로바를 슬라이더로</b><span class="text-sm text-ink-sub">CX-3 · Tone Adjust</span></a>
+            <a href="sound-editing.html#eng-sgx2" class="flex flex-col gap-1 p-4 rounded-xl bg-metal-700 border border-line hover:border-led-blue"><b>피아노 현 공명 켜기</b><span class="text-sm text-ink-sub">SGX-2 · String Resonance</span></a>
+            <a href="effects.html#fx-routing" class="flex flex-col gap-1 p-4 rounded-xl bg-metal-700 border border-line hover:border-led-blue"><b>이펙트가 안 걸려요</b><span class="text-sm text-ink-sub">Bus Select · Send · Return 확인</span></a>
+            <a href="effects.html#fx-tempo" class="flex flex-col gap-1 p-4 rounded-xl bg-metal-700 border border-line hover:border-led-blue"><b>딜레이를 템포에 맞추기</b><span class="text-sm text-ink-sub">BPM = MIDI · 음표 길이</span></a>
+            <a href="connect-setup.html#daw-local" class="flex flex-col gap-1 p-4 rounded-xl bg-metal-700 border border-line hover:border-led-blue"><b>DAW에서 소리가 두 번 나요</b><span class="text-sm text-ink-sub">Local Control Off · Echo Back</span></a>
+          </div>
+        </div>
+      </main>
+      <footer class="mt-16 pt-6 border-t border-line text-[13px] text-ink-sub flex flex-wrap gap-3 justify-between">
+        <span>비공식 학습 가이드 · KORG KRONOS 시스템 소프트웨어 v3.1 매뉴얼(Operation Guide · Parameter Guide)을 바탕으로 정리했어요.</span>
+        <span>자세한 내용은 Korg 공식 매뉴얼을 확인하세요. KORG, KRONOS, KARMA는 각 소유자의 상표예요.</span>
+      </footer>
+    </div>
+  </div>
+  <div class="wood wood-r hidden md:block w-7 flex-none" aria-hidden="true"></div>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

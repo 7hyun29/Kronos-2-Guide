@@ -16,9 +16,30 @@ KORG KRONOS 2를 처음 쓰는 연주자를 위한 6단계 인터랙티브 학�
 
 헤더의 검색창에서 "음색 합치기", "세트리스트 저장", "화면 터치 보정"처럼 하고 싶은 일을 입력하면 해당 내용으로 바로 이동해요.
 
+## 심화 레퍼런스
+
+첫걸음을 마친 뒤 필요한 만큼 찾아보는 상세 페이지예요. 헤더의 **첫걸음 가이드 / 심화 레퍼런스** 버튼으로 오가요.
+
+| 페이지 | 내용 |
+| --- | --- |
+| `advanced.html` | 허브 · 자주 찾는 것 바로가기 |
+| `sound-editing.html` | RT 노브 · Tone Adjust · COMPARE, HD-1 구조(오실레이터 · 필터 · 앰프 · LFO · EG · AMS), 벡터, EXi 고르기, 엔진별 핵심 파라미터 |
+| `effects.html` | IFX · MFX · TFX 구조, Bus Select 라우팅, 197가지 종류, Dmod, 템포 싱크, Common FX LFO, 프리셋, 사이드체인, 외부 입력 · 보코더 |
+| `connect-setup.html` | 뒷면 단자 지도, USB로 DAW 연결, Local Control, MIDI 채널 · 클럭, 오디오 입출력 · S/P DIF, 튜닝 · 벨로시티 커브 · 페달, Global 설정 |
+
+헤더 검색은 첫걸음과 심화 레퍼런스 전체를 한 번에 찾아요.
+
+## 파일 구조
+
+- `index.html` — 첫걸음 가이드 (단독 실행 가능, 인라인 스타일)
+- `advanced.html` 외 3개 — 심화 레퍼런스 (빌드 결과물)
+- `content/*.html` — 심화 페이지 본문 원본. **심화 페이지는 이 파일을 고친 뒤 `python3 tools/build.py`로 다시 만들어요**
+- `assets/` — 공통 스타일(`common.css`, `advanced.css`), Tailwind 설정(`tw-config.js`), 공통 스크립트(`site.js`), 전체 검색 색인(`search-index.js`, 자동 생성)
+- `tools/build.py` — 심화 페이지 · 검색 색인 빌드, `tools/beginner-index.json` — 첫걸음 검색 항목
+
 ## 실행
 
-`index.html` 파일 하나로 되어 있어요. 브라우저로 열면 바로 볼 수 있어요.
+`index.html`을 브라우저로 열면 바로 볼 수 있어요. 심화 페이지는 `assets/` 폴더가 같은 위치에 있어야 해요.
 Tailwind CSS와 Google Fonts를 CDN으로 불러오므로 인터넷 연결이 필요해요.
 
 GitHub Pages로 공개하려면 저장소 **Settings → Pages**에서 `main` 브랜치의 루트(`/`)를 선택하세요.
