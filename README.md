@@ -56,8 +56,13 @@ Tailwind CSS와 Google Fonts를 CDN으로 불러오므로 인터넷 연결이 �
 
 ## GitHub Pages
 
-GitHub Pages로 공개하려면 저장소 **Settings → Pages**에서 `main` 브랜치의 루트(`/`)를 선택하세요.
-(비공개 저장소의 Pages는 유료 플랜에서만 쓸 수 있어요.)
+공개 주소: **https://7hyun29.github.io/Kronos-2-Guide/** (Pages를 켠 뒤부터 열려요)
+
+1. 저장소 **Settings → General → Danger Zone → Change visibility → Public** (무료 계정에서 Pages를 쓰려면 공개 저장소여야 해요)
+2. **Settings → Pages → Build and deployment**에서 Source = **Deploy from a branch**, Branch = **main**, 폴더 = **/ (root)** → Save
+3. 1~2분 뒤 위 주소로 열려요. 특정 단계는 `#step-3`처럼 뒤에 붙여 북마크할 수 있어요.
+
+저장소 루트의 `.nojekyll`은 GitHub Pages가 파일을 가공하지 않고 그대로 올리게 해요.
 
 ## 안내
 
