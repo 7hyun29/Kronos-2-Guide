@@ -14,13 +14,13 @@ section[data-toc] { scroll-margin-top: 96px; }
 /* 표 */
 .tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 15px; }
 .tbl th, .tbl td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid #2A2E34; }
-.tbl thead th { font-size: 12px; font-family: 'JetBrains Mono', monospace; letter-spacing: .08em; color: #A2A8B0; background: #131518; position: sticky; top: 0; }
+.tbl thead th { font-size: 12px; font-family: 'Noto Sans KR', system-ui, sans-serif; letter-spacing: .08em; color: #A2A8B0; background: #131518; position: sticky; top: 0; }
 .tbl tbody tr:hover td { background: rgba(61,184,255,.04); }
 .tbl td:first-child { white-space: nowrap; }
 
 /* 신호 흐름 노드 */
 .node { border-radius: 12px; background: #131518; border: 1px solid #2A2E34; padding: 12px 14px; text-align: center; transition: border-color .2s, box-shadow .2s, opacity .2s; }
-.node .k { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A2A8B0; }
+.node .k { font-family: 'Noto Sans KR', system-ui, sans-serif; font-size: 11px; color: #A2A8B0; }
 .node .v { font-weight: 700; margin-top: 2px; }
 .node.on { border-color: #3DB8FF; box-shadow: 0 0 0 1px #3DB8FF, 0 0 20px rgba(61,184,255,.3); }
 .node.on-o { border-color: #FF9A3C; box-shadow: 0 0 0 1px #FF9A3C, 0 0 20px rgba(255,154,60,.25); }
@@ -40,4 +40,4 @@ section[data-toc] { scroll-margin-top: 96px; }
 .jack .hole { width: 22px; height: 22px; border-radius: 9999px; background: radial-gradient(circle, #050607 35%, #4A4F57 40%, #2A2E34 62%, #15171A 66%); }
 .jack .hole.sq { border-radius: 4px; width: 26px; height: 16px; background: linear-gradient(#050607, #050607) center/60% 45% no-repeat, #3A3F46; }
 .jack .hole.din { width: 26px; height: 26px; background: radial-gradient(circle, #050607 48%, #4A4F57 52%, #2A2E34 64%, #15171A 68%); }
-.jack .lbl { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #C3C8CE; text-align: center; line-height: 1.25; }
+.jack .lbl { font-family: 'Noto Sans KR', system-ui, sans-serif; font-size: 10px; color: #C3C8CE; text-align: center; line-height: 1.25; }

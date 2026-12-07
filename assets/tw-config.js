@@ -11,8 +11,8 @@ if (window.tailwind) tailwind.config = {
         },
         fontFamily: {
           sans: ['"Noto Sans KR"', 'system-ui', 'sans-serif'],
-          display: ['"Space Grotesk"', '"Noto Sans KR"', 'sans-serif'],
-          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+          display: ['"Noto Sans KR"', 'system-ui', 'sans-serif'],
+          mono: ['"Noto Sans KR"', 'system-ui', 'sans-serif']
         }
       }
     }

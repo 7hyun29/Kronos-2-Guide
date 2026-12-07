@@ -44,7 +44,7 @@ HEAD = """<!DOCTYPE html>
 <meta name="description" content="KORG KRONOS 2 비공식 심화 레퍼런스 (시스템 v3.1 기준)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="assets/tw-config.js"></script>
 <link rel="stylesheet" href="assets/common.css">
